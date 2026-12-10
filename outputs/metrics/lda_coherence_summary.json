@@ -1,0 +1,282 @@
+{
+  "stage": "lda",
+  "seed": 42,
+  "smoke_test": false,
+  "gold_csv": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\data\\processed\\gold_standard_labeled.csv",
+  "n_positive_docs": 1624,
+  "vocab_size": 964,
+  "k_range": [
+    2,
+    8
+  ],
+  "best_k": 7,
+  "best_coherence_cv": 0.464627,
+  "sweep_scores": [
+    {
+      "k": 2,
+      "coherence_cv": 0.408306,
+      "log_perplexity": -6.2998
+    },
+    {
+      "k": 3,
+      "coherence_cv": 0.374343,
+      "log_perplexity": -6.388355
+    },
+    {
+      "k": 4,
+      "coherence_cv": 0.426755,
+      "log_perplexity": -6.447264
+    },
+    {
+      "k": 5,
+      "coherence_cv": 0.399837,
+      "log_perplexity": -6.448245
+    },
+    {
+      "k": 6,
+      "coherence_cv": 0.449771,
+      "log_perplexity": -6.482213
+    },
+    {
+      "k": 7,
+      "coherence_cv": 0.464627,
+      "log_perplexity": -6.486028
+    },
+    {
+      "k": 8,
+      "coherence_cv": 0.457134,
+      "log_perplexity": -6.515763
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": 0,
+      "top_words": [
+        "pulauwin",
+        "gara",
+        "cuan",
+        "tidak",
+        "kenal",
+        "betah",
+        "7",
+        "main",
+        "banget",
+        "20"
+      ],
+      "top_weights": [
+        0.135893,
+        0.055583,
+        0.03251,
+        0.029399,
+        0.026655,
+        0.021938,
+        0.021903,
+        0.021529,
+        0.020993,
+        0.020833
+      ],
+      "dominant_doc_count": 228,
+      "dominant_doc_share": 0.140394,
+      "modus_interpretation": "Spam Merek Situs & Komentar Palsu Umum",
+      "representative_comment_id": "UgwOlhlE7wrAlWri43h4AaABAg",
+      "representative_raw_text": "Grup WA keluarga tiba-tiba rame gara-gara ada yang share 𝓟𝓤𝓛𝓐𝓤𝓦𝓘𝓝."
+    },
+    {
+      "topic_id": 1,
+      "top_words": [
+        "pulau777",
+        "main",
+        "menang",
+        "mandalika77",
+        "sukses",
+        "temen",
+        "ambil4d",
+        "tidak",
+        "seru",
+        "bikin"
+      ],
+      "top_weights": [
+        0.087269,
+        0.056057,
+        0.047793,
+        0.03109,
+        0.031031,
+        0.028231,
+        0.027909,
+        0.026004,
+        0.02533,
+        0.025068
+      ],
+      "dominant_doc_count": 212,
+      "dominant_doc_share": 0.130542,
+      "modus_interpretation": "Promosi Togel & Prediksi Angka",
+      "representative_comment_id": "Ugwp2dkuL-YEq87ksMZ4AaABAg",
+      "representative_raw_text": "Pecah wild satu layar langsung 500k! 𝗞 𝗢 𝗜 𝗦 𝗟 𝗢 𝗧 🔥 emang gak ada lawan!"
+    },
+    {
+      "topic_id": 2,
+      "top_words": [
+        "tidak",
+        "pulauwin",
+        "gue",
+        "super",
+        "rudahoki",
+        "banget",
+        "rezeki",
+        "tau",
+        "daftar",
+        "alexis17"
+      ],
+      "top_weights": [
+        0.138231,
+        0.05476,
+        0.05108,
+        0.032425,
+        0.025595,
+        0.020775,
+        0.020407,
+        0.018989,
+        0.017671,
+        0.016703
+      ],
+      "dominant_doc_count": 248,
+      "dominant_doc_share": 0.152709,
+      "modus_interpretation": "Ajakan Registrasi & CTA Link Situs",
+      "representative_comment_id": "UgxmrZAwg83G6ENKTP14AaABAg",
+      "representative_raw_text": "Nama nya Rejeki kaga ada yg tau Kalo kaga dicoba! ＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ.. Gudang nya kemenang4n 🔥"
+    },
+    {
+      "topic_id": 3,
+      "top_words": [
+        "bagus",
+        "siap46",
+        "pulauwin",
+        "hasil",
+        "dora77",
+        "10",
+        "21",
+        "nyangka",
+        "iseng",
+        "tidak"
+      ],
+      "top_weights": [
+        0.050925,
+        0.049392,
+        0.041034,
+        0.038888,
+        0.03681,
+        0.03256,
+        0.028516,
+        0.025874,
+        0.025652,
+        0.02395
+      ],
+      "dominant_doc_count": 158,
+      "dominant_doc_share": 0.097291,
+      "modus_interpretation": "Promosi Togel & Prediksi Angka",
+      "representative_comment_id": "UgzyK9henBxT6eenDcF4AaABAg",
+      "representative_raw_text": "Lampu koridor berkedip, menampilkan bayangan hitam yang makin mendekat 🕯️ 𝗦𝗜𝗔𝗣 𝟰𝟲 🕯️"
+    },
+    {
+      "topic_id": 4,
+      "top_words": [
+        "bikin",
+        "berkah99",
+        "mona4d",
+        "siap46",
+        "tidak",
+        "tagih",
+        "banget",
+        "cerita",
+        "tuh",
+        "kayak"
+      ],
+      "top_weights": [
+        0.076335,
+        0.058071,
+        0.029033,
+        0.028632,
+        0.025764,
+        0.024499,
+        0.022994,
+        0.021609,
+        0.021229,
+        0.019943
+      ],
+      "dominant_doc_count": 287,
+      "dominant_doc_share": 0.176724,
+      "modus_interpretation": "Promosi Togel & Prediksi Angka",
+      "representative_comment_id": "UgxF7QTLToOjLUrK5kd4AaABAg",
+      "representative_raw_text": "13:17 ❤ 𝘽𝙀𝙍𝙆𝘼𝙃99 🔴, apa rahasia kamu bikin ketagihan? 😍 Cerita mengalir, gameplay seru, hadiah top! 💖"
+    },
+    {
+      "topic_id": 5,
+      "top_words": [
+        "pulauwin",
+        "jamin",
+        "main",
+        "rb",
+        "hoki",
+        "menang",
+        "udah",
+        "bareng",
+        "depo",
+        "wd"
+      ],
+      "top_weights": [
+        0.054278,
+        0.030471,
+        0.026011,
+        0.025336,
+        0.024542,
+        0.021761,
+        0.021167,
+        0.020055,
+        0.017917,
+        0.01743
+      ],
+      "dominant_doc_count": 227,
+      "dominant_doc_share": 0.139778,
+      "modus_interpretation": "Testimoni Deposit/WD & Pancingan Saldo Cair",
+      "representative_comment_id": "UgwEX1WKzw3_BOZXhGd4AaABAg",
+      "representative_raw_text": "Pagi-pagi buka laptop, wallpaper teman ada logo 🅿️🆄🅻🅰️🆄🆆🅸🅽."
+    },
+    {
+      "topic_id": 6,
+      "top_words": [
+        "alexis17",
+        "gacor",
+        "aja",
+        "wd",
+        "gua",
+        "maxwin",
+        "udah",
+        "main",
+        "banget",
+        "bang"
+      ],
+      "top_weights": [
+        0.050418,
+        0.046585,
+        0.038216,
+        0.037432,
+        0.034904,
+        0.031394,
+        0.025688,
+        0.024367,
+        0.021623,
+        0.021226
+      ],
+      "dominant_doc_count": 264,
+      "dominant_doc_share": 0.162562,
+      "modus_interpretation": "Testimoni Deposit/WD & Pancingan Saldo Cair",
+      "representative_comment_id": "UgwfF7Io8QY9UEjS5nt4AaABAg",
+      "representative_raw_text": "eror kali ya  ⚜️G A R U D A H O K I masa main ber 5,  5 5nya naek semua, auto buka joki win nih gua wkwkwkw"
+    }
+  ],
+  "figures": {
+    "lda_coherence_curve": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\lda_coherence_curve.png",
+    "lda_pyldavis": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\lda_pyldavis.html"
+  },
+  "generated_at": "2026-12-10T14:26:30.032294+00:00"
+}

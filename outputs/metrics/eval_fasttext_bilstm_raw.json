@@ -1,0 +1,210 @@
+{
+  "model": "fasttext_bilstm",
+  "variant": "raw",
+  "seed": 42,
+  "best_hyperparams": {
+    "vector_size": 200,
+    "num_layers": 2,
+    "hidden_size": 128,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "batch_size": 32,
+    "max_len": 96,
+    "grad_clip": 1.0
+  },
+  "per_fold": [
+    {
+      "mcc": 0.8576507423528694,
+      "f1_pos": 0.9028213166144201,
+      "f1_macro": 0.9286500121985464,
+      "precision_pos": 0.9201277955271565,
+      "recall_pos": 0.8861538461538462,
+      "pr_auc": 0.9641621817408599,
+      "roc_auc": 0.9768296296296296,
+      "confusion_matrix": [
+        [
+          650,
+          25
+        ],
+        [
+          37,
+          288
+        ]
+      ],
+      "fold": 0,
+      "best_epoch": 3,
+      "pos_weight": 2.0721966205837172,
+      "vocab_size": 15323,
+      "oov_rate": 0.2684563758389262
+    },
+    {
+      "mcc": 0.8900166739412771,
+      "f1_pos": 0.9240506329113924,
+      "f1_macro": 0.9445070682805137,
+      "precision_pos": 0.954248366013072,
+      "recall_pos": 0.8957055214723927,
+      "pr_auc": 0.96321034559183,
+      "roc_auc": 0.9736718927516472,
+      "confusion_matrix": [
+        [
+          661,
+          14
+        ],
+        [
+          34,
+          292
+        ]
+      ],
+      "fold": 1,
+      "best_epoch": 10,
+      "pos_weight": 2.073789392774789,
+      "vocab_size": 15394,
+      "oov_rate": 0.2571356825981418
+    },
+    {
+      "mcc": 0.8920609315846318,
+      "f1_pos": 0.9252782193958664,
+      "f1_macro": 0.9454732952348215,
+      "precision_pos": 0.9572368421052632,
+      "recall_pos": 0.8953846153846153,
+      "pr_auc": 0.9711796661527986,
+      "roc_auc": 0.9777995891349007,
+      "confusion_matrix": [
+        [
+          661,
+          13
+        ],
+        [
+          34,
+          291
+        ]
+      ],
+      "fold": 2,
+      "best_epoch": 5,
+      "pos_weight": 2.0729646697388633,
+      "vocab_size": 15681,
+      "oov_rate": 0.24445041174364482
+    },
+    {
+      "mcc": 0.8970838927557798,
+      "f1_pos": 0.9302325581395349,
+      "f1_macro": 0.948511113018107,
+      "precision_pos": 0.9375,
+      "recall_pos": 0.9230769230769231,
+      "pr_auc": 0.9765471290567955,
+      "roc_auc": 0.9833549857549858,
+      "confusion_matrix": [
+        [
+          655,
+          20
+        ],
+        [
+          25,
+          300
+        ]
+      ],
+      "fold": 3,
+      "best_epoch": 4,
+      "pos_weight": 2.0721966205837172,
+      "vocab_size": 15251,
+      "oov_rate": 0.2733108386141058
+    },
+    {
+      "mcc": 0.8552727483722521,
+      "f1_pos": 0.9004739336492891,
+      "f1_macro": 0.9271938066198164,
+      "precision_pos": 0.9283387622149837,
+      "recall_pos": 0.8742331288343558,
+      "pr_auc": 0.9632578463889429,
+      "roc_auc": 0.9747956527279679,
+      "confusion_matrix": [
+        [
+          652,
+          22
+        ],
+        [
+          41,
+          285
+        ]
+      ],
+      "fold": 4,
+      "best_epoch": 4,
+      "pos_weight": 2.074558032282859,
+      "vocab_size": 15387,
+      "oov_rate": 0.25950554134697357
+    }
+  ],
+  "summary_mean_std": {
+    "mcc": {
+      "mean": 0.8784169978013621,
+      "std": 0.02022409472548364
+    },
+    "f1_pos": {
+      "mean": 0.9165713321421005,
+      "std": 0.013843483003277379
+    },
+    "f1_macro": {
+      "mean": 0.9388670590703609,
+      "std": 0.01011326735349745
+    },
+    "precision_pos": {
+      "mean": 0.9394903531720951,
+      "std": 0.016093204603554432
+    },
+    "recall_pos": {
+      "mean": 0.8949108069844266,
+      "std": 0.018016914954562147
+    },
+    "pr_auc": {
+      "mean": 0.9676714337862453,
+      "std": 0.005974562167711951
+    },
+    "roc_auc": {
+      "mean": 0.9772903499998262,
+      "std": 0.0037605897786810744
+    }
+  },
+  "oof_overall": {
+    "mcc": 0.8783362061594294,
+    "f1_pos": 0.9165879760780611,
+    "f1_macro": 0.9388743778968643,
+    "precision_pos": 0.9393548387096774,
+    "recall_pos": 0.8948985863552551,
+    "pr_auc": 0.9615049573002064,
+    "roc_auc": 0.9710642797543891,
+    "confusion_matrix": [
+      [
+        3279,
+        94
+      ],
+      [
+        171,
+        1456
+      ]
+    ],
+    "n_samples": 5000
+  },
+  "extra": {
+    "vocab_size": 15251,
+    "mean_vocab_size": 15407.2,
+    "vector_size": 200,
+    "oov_rate": 0.2605717700283584,
+    "fasttext_vocab_oov_rate": 0.10725331477199548,
+    "fasttext_vocab_size": 40766,
+    "unsupervised_corpus_rows": 81044,
+    "unsupervised_corpus_kept_rows": 81044,
+    "unsupervised_corpus_dropped_empty": 22,
+    "max_len": 96,
+    "max_epochs": 25,
+    "patience": 5,
+    "grad_clip": 1.0,
+    "best_fold": 3,
+    "device": "cuda",
+    "smoke_test": false,
+    "tuned": false,
+    "checkpoint_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\fasttext_bilstm_raw.pt",
+    "vocab_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\fasttext_bilstm_raw_vocab.json",
+    "fasttext_model_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\fasttext_raw.model"
+  },
+  "generated_at": "2026-12-10T12:06:05.576166+00:00"
+}

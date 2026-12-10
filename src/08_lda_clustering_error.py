@@ -396,7 +396,7 @@ def run_lda_topic_modeling(
             vis_data = gensimvis.prepare(best_model, corpus, dictionary, sort_topics=False)
         except Exception:
             vis_data = gensimvis.prepare(best_model, corpus, dictionary, mds="mmds", sort_topics=False)
-        pyLDAvis.save_html(vis_data, str(pyldavis_html_path))
+            pyLDAvis.save_html(vis_data, str(pyldavis_html_path))
         figures_status["lda_pyldavis"] = str(pyldavis_html_path)
     except ImportError:
         figures_status["lda_pyldavis"] = "skipped_pyldavis_not_installed"

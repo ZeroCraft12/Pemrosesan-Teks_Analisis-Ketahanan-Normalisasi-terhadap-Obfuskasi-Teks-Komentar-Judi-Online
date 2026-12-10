@@ -1,0 +1,26 @@
+{
+  "max_features_per_branch": 12500,
+  "raw": {
+    "n_docs": 5000,
+    "n_features": 25000,
+    "word_n_features": 12500,
+    "char_n_features": 12500,
+    "nnz": 551571,
+    "density_pct": 0.44125680000000006,
+    "sparsity_pct": 99.5587432,
+    "avg_nonzero_per_doc": 110.3142
+  },
+  "normalized_lexical": {
+    "n_docs": 5000,
+    "n_features": 25000,
+    "word_n_features": 12500,
+    "char_n_features": 12500,
+    "nnz": 393364,
+    "density_pct": 0.3146912,
+    "sparsity_pct": 99.6853088,
+    "avg_nonzero_per_doc": 78.6728
+  },
+  "sparsity_delta_pp": 0.12656560000000638,
+  "density_ratio_norm_over_raw": 0.713170199303444,
+  "feature_count_reduction_pct": 0.0
+}

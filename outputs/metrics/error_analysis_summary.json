@@ -1,0 +1,730 @@
+{
+  "stage": "error",
+  "seed": 42,
+  "source_metrics_dir": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\metrics",
+  "gold_csv": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\data\\processed\\gold_standard_labeled.csv",
+  "n_ablation_entries": 8,
+  "ablation_entries": [
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.88869,
+      "mcc_std": 0.016402,
+      "mcc_mean_sd": "0.8887 +/- 0.0164",
+      "f1_pos_mean": 0.924074,
+      "f1_pos_std": 0.011314,
+      "f1_pos_mean_sd": "0.9241 +/- 0.0113",
+      "f1_macro_mean": 0.944168,
+      "f1_macro_std": 0.008263,
+      "precision_mean": 0.939766,
+      "precision_std": 0.01302,
+      "precision_mean_sd": "0.9398 +/- 0.0130",
+      "recall_mean": 0.909033,
+      "recall_std": 0.015493,
+      "recall_mean_sd": "0.9090 +/- 0.0155",
+      "pr_auc_mean": 0.974109,
+      "pr_auc_std": 0.00859,
+      "pr_auc_mean_sd": "0.9741 +/- 0.0086",
+      "roc_auc_mean": 0.983922,
+      "roc_auc_std": 0.004816,
+      "oof_mcc": 0.888624,
+      "oof_f1_pos": 0.924086,
+      "oof_precision": 0.939644,
+      "oof_recall": 0.909035,
+      "oof_pr_auc": 0.973561,
+      "delta_mcc": null,
+      "delta_f1": null,
+      "unk_token_rate": null
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.940633,
+      "mcc_std": 0.00812,
+      "mcc_mean_sd": "0.9406 +/- 0.0081",
+      "f1_pos_mean": 0.959675,
+      "f1_pos_std": 0.005526,
+      "f1_pos_mean_sd": "0.9597 +/- 0.0055",
+      "f1_macro_mean": 0.970245,
+      "f1_macro_std": 0.004061,
+      "precision_mean": 0.968787,
+      "precision_std": 0.009193,
+      "precision_mean_sd": "0.9688 +/- 0.0092",
+      "recall_mean": 0.950826,
+      "recall_std": 0.009493,
+      "recall_mean_sd": "0.9508 +/- 0.0095",
+      "pr_auc_mean": 0.989893,
+      "pr_auc_std": 0.002871,
+      "pr_auc_mean_sd": "0.9899 +/- 0.0029",
+      "roc_auc_mean": 0.99379,
+      "roc_auc_std": 0.002176,
+      "oof_mcc": 0.940583,
+      "oof_f1_pos": 0.959677,
+      "oof_precision": 0.968691,
+      "oof_recall": 0.95083,
+      "oof_pr_auc": 0.989723,
+      "delta_mcc": 0.051943,
+      "delta_f1": 0.035601,
+      "unk_token_rate": null
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.865738,
+      "mcc_std": 0.014223,
+      "mcc_mean_sd": "0.8657 +/- 0.0142",
+      "f1_pos_mean": 0.908392,
+      "f1_pos_std": 0.010345,
+      "f1_pos_mean_sd": "0.9084 +/- 0.0103",
+      "f1_macro_mean": 0.932541,
+      "f1_macro_std": 0.007332,
+      "precision_mean": 0.921228,
+      "precision_std": 0.020442,
+      "precision_mean_sd": "0.9212 +/- 0.0204",
+      "recall_mean": 0.896753,
+      "recall_std": 0.027507,
+      "recall_mean_sd": "0.8968 +/- 0.0275",
+      "pr_auc_mean": 0.967832,
+      "pr_auc_std": 0.00713,
+      "pr_auc_mean_sd": "0.9678 +/- 0.0071",
+      "roc_auc_mean": 0.977807,
+      "roc_auc_std": 0.00545,
+      "oof_mcc": 0.865328,
+      "oof_f1_pos": 0.908468,
+      "oof_precision": 0.920505,
+      "oof_recall": 0.896742,
+      "oof_pr_auc": 0.962552,
+      "delta_mcc": null,
+      "delta_f1": null,
+      "unk_token_rate": null
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.914218,
+      "mcc_std": 0.009844,
+      "mcc_mean_sd": "0.9142 +/- 0.0098",
+      "f1_pos_mean": 0.94179,
+      "f1_pos_std": 0.00639,
+      "f1_pos_mean_sd": "0.9418 +/- 0.0064",
+      "f1_macro_mean": 0.957009,
+      "f1_macro_std": 0.004863,
+      "precision_mean": 0.949722,
+      "precision_std": 0.016393,
+      "precision_mean_sd": "0.9497 +/- 0.0164",
+      "recall_mean": 0.934226,
+      "recall_std": 0.009936,
+      "recall_mean_sd": "0.9342 +/- 0.0099",
+      "pr_auc_mean": 0.982548,
+      "pr_auc_std": 0.003815,
+      "pr_auc_mean_sd": "0.9825 +/- 0.0038",
+      "roc_auc_mean": 0.987909,
+      "roc_auc_std": 0.00332,
+      "oof_mcc": 0.914066,
+      "oof_f1_pos": 0.94176,
+      "oof_precision": 0.949407,
+      "oof_recall": 0.934235,
+      "oof_pr_auc": 0.98024,
+      "delta_mcc": 0.04848,
+      "delta_f1": 0.033398,
+      "unk_token_rate": null
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.878417,
+      "mcc_std": 0.020224,
+      "mcc_mean_sd": "0.8784 +/- 0.0202",
+      "f1_pos_mean": 0.916571,
+      "f1_pos_std": 0.013843,
+      "f1_pos_mean_sd": "0.9166 +/- 0.0138",
+      "f1_macro_mean": 0.938867,
+      "f1_macro_std": 0.010113,
+      "precision_mean": 0.93949,
+      "precision_std": 0.016093,
+      "precision_mean_sd": "0.9395 +/- 0.0161",
+      "recall_mean": 0.894911,
+      "recall_std": 0.018017,
+      "recall_mean_sd": "0.8949 +/- 0.0180",
+      "pr_auc_mean": 0.967671,
+      "pr_auc_std": 0.005975,
+      "pr_auc_mean_sd": "0.9677 +/- 0.0060",
+      "roc_auc_mean": 0.97729,
+      "roc_auc_std": 0.003761,
+      "oof_mcc": 0.878336,
+      "oof_f1_pos": 0.916588,
+      "oof_precision": 0.939355,
+      "oof_recall": 0.894899,
+      "oof_pr_auc": 0.961505,
+      "delta_mcc": null,
+      "delta_f1": null,
+      "unk_token_rate": null
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.929119,
+      "mcc_std": 0.017495,
+      "mcc_mean_sd": "0.9291 +/- 0.0175",
+      "f1_pos_mean": 0.951378,
+      "f1_pos_std": 0.012503,
+      "f1_pos_mean_sd": "0.9514 +/- 0.0125",
+      "f1_macro_mean": 0.964313,
+      "f1_macro_std": 0.008995,
+      "precision_mean": 0.969431,
+      "precision_std": 0.005992,
+      "precision_mean_sd": "0.9694 +/- 0.0060",
+      "recall_mean": 0.934243,
+      "recall_std": 0.023663,
+      "recall_mean_sd": "0.9342 +/- 0.0237",
+      "pr_auc_mean": 0.982194,
+      "pr_auc_std": 0.007436,
+      "pr_auc_mean_sd": "0.9822 +/- 0.0074",
+      "roc_auc_mean": 0.987613,
+      "roc_auc_std": 0.004463,
+      "oof_mcc": 0.929063,
+      "oof_f1_pos": 0.951487,
+      "oof_precision": 0.969388,
+      "oof_recall": 0.934235,
+      "oof_pr_auc": 0.978134,
+      "delta_mcc": 0.050702,
+      "delta_f1": 0.034807,
+      "unk_token_rate": null
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.913003,
+      "mcc_std": 0.019306,
+      "mcc_mean_sd": "0.9130 +/- 0.0193",
+      "f1_pos_mean": 0.941081,
+      "f1_pos_std": 0.013411,
+      "f1_pos_mean_sd": "0.9411 +/- 0.0134",
+      "f1_macro_mean": 0.956409,
+      "f1_macro_std": 0.00972,
+      "precision_mean": 0.943336,
+      "precision_std": 0.011118,
+      "precision_mean_sd": "0.9433 +/- 0.0111",
+      "recall_mean": 0.93916,
+      "recall_std": 0.024693,
+      "recall_mean_sd": "0.9392 +/- 0.0247",
+      "pr_auc_mean": 0.979353,
+      "pr_auc_std": 0.012092,
+      "pr_auc_mean_sd": "0.9794 +/- 0.0121",
+      "roc_auc_mean": 0.987442,
+      "roc_auc_std": 0.008408,
+      "oof_mcc": 0.912898,
+      "oof_f1_pos": 0.941176,
+      "oof_precision": 0.94321,
+      "oof_recall": 0.939152,
+      "oof_pr_auc": 0.973263,
+      "delta_mcc": null,
+      "delta_f1": null,
+      "unk_token_rate": 0.06900075361800509
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "n_folds": 5,
+      "n_samples": 5000,
+      "mcc_mean": 0.953916,
+      "mcc_std": 0.01277,
+      "mcc_mean_sd": "0.9539 +/- 0.0128",
+      "f1_pos_mean": 0.968714,
+      "f1_pos_std": 0.008906,
+      "f1_pos_mean_sd": "0.9687 +/- 0.0089",
+      "f1_macro_mean": 0.976899,
+      "f1_macro_std": 0.006461,
+      "precision_mean": 0.974522,
+      "precision_std": 0.003866,
+      "precision_mean_sd": "0.9745 +/- 0.0039",
+      "recall_mean": 0.963122,
+      "recall_std": 0.017809,
+      "recall_mean_sd": "0.9631 +/- 0.0178",
+      "pr_auc_mean": 0.99173,
+      "pr_auc_std": 0.002253,
+      "pr_auc_mean_sd": "0.9917 +/- 0.0023",
+      "roc_auc_mean": 0.994249,
+      "roc_auc_std": 0.00165,
+      "oof_mcc": 0.953886,
+      "oof_f1_pos": 0.968779,
+      "oof_precision": 0.974502,
+      "oof_recall": 0.963122,
+      "oof_pr_auc": 0.983325,
+      "delta_mcc": 0.040913,
+      "delta_f1": 0.027633,
+      "unk_token_rate": 2.933583665806149e-05
+    }
+  ],
+  "total_error_rows": 1567,
+  "taxonomy_breakdown": [
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 29
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 67
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 11
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 7
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 3
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 21
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 11
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 6
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 39
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 121
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 11
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 17
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 7
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 46
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 19
+    },
+    {
+      "model": "fasttext_bilstm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 5
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 37
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 15
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 8
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 7
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 5
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 10
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 11
+    },
+    {
+      "model": "indobert",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 8
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 32
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 57
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 10
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 9
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 19
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 35
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 22
+    },
+    {
+      "model": "indobert",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 7
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 37
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 64
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 6
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 12
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 9
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 34
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 21
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 5
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 38
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 121
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 9
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 10
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 7
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 79
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 26
+    },
+    {
+      "model": "tfidf_mlp",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 4
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 31
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 42
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 7
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 15
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 5
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 12
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 13
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "normalized",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 5
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "implicit_context_fn",
+      "count": 29
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "obfuscated_fn",
+      "count": 108
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FN",
+      "error_taxonomy": "short_text_fn",
+      "count": 11
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "anti_judol_negation",
+      "count": 15
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "bot_template_fp",
+      "count": 10
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "other_fp",
+      "count": 46
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "slang_hard_negative",
+      "count": 18
+    },
+    {
+      "model": "tfidf_svm",
+      "variant": "raw",
+      "error_type": "FP",
+      "error_taxonomy": "unicode_style_benign",
+      "count": 6
+    }
+  ],
+  "ablation_figure": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\ablation_mcc_f1_comparison.png",
+  "artifacts": {
+    "ablation_summary_table_csv": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\metrics\\ablation_summary_table.csv",
+    "error_analysis_report_csv": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\metrics\\error_analysis_report.csv"
+  },
+  "generated_at": "2026-12-10T14:27:07.919640+00:00"
+}

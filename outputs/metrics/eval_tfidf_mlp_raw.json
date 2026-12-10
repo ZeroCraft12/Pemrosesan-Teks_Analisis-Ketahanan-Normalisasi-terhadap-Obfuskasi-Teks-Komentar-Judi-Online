@@ -1,0 +1,219 @@
+{
+  "model": "tfidf_mlp",
+  "variant": "raw",
+  "seed": 42,
+  "best_hyperparams": {
+    "backend": "pytorch",
+    "hidden_dims": [
+      256,
+      128
+    ],
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "best_epoch": 2,
+    "per_fold_best_epoch": {
+      "0": 3,
+      "1": 5,
+      "2": 3,
+      "3": 2,
+      "4": 10
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "mcc": 0.8502961545253833,
+      "f1_pos": 0.8963317384370016,
+      "f1_macro": 0.9244950753364907,
+      "precision_pos": 0.9304635761589404,
+      "recall_pos": 0.8646153846153846,
+      "pr_auc": 0.9602711787188976,
+      "roc_auc": 0.969745868945869,
+      "confusion_matrix": [
+        [
+          654,
+          21
+        ],
+        [
+          44,
+          281
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "mcc": 0.8697422608254646,
+      "f1_pos": 0.9116279069767442,
+      "f1_macro": 0.9348117427293449,
+      "precision_pos": 0.9216300940438872,
+      "recall_pos": 0.901840490797546,
+      "pr_auc": 0.9636576380335867,
+      "roc_auc": 0.9760486253124291,
+      "confusion_matrix": [
+        [
+          650,
+          25
+        ],
+        [
+          32,
+          294
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "mcc": 0.8633919356788945,
+      "f1_pos": 0.9085457271364318,
+      "f1_macro": 0.9313577621407177,
+      "precision_pos": 0.8859649122807017,
+      "recall_pos": 0.9323076923076923,
+      "pr_auc": 0.9756779903662722,
+      "roc_auc": 0.9809815110705318,
+      "confusion_matrix": [
+        [
+          635,
+          39
+        ],
+        [
+          22,
+          303
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "mcc": 0.8877009710541591,
+      "f1_pos": 0.9235569422776911,
+      "f1_macro": 0.9437505094022746,
+      "precision_pos": 0.9367088607594937,
+      "recall_pos": 0.9107692307692308,
+      "pr_auc": 0.9752378665773722,
+      "roc_auc": 0.9841777777777778,
+      "confusion_matrix": [
+        [
+          655,
+          20
+        ],
+        [
+          29,
+          296
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "mcc": 0.8575608645453889,
+      "f1_pos": 0.9018987341772152,
+      "f1_macro": 0.9282885483751573,
+      "precision_pos": 0.9313725490196079,
+      "recall_pos": 0.8742331288343558,
+      "pr_auc": 0.964313852103065,
+      "roc_auc": 0.9780793176894649,
+      "confusion_matrix": [
+        [
+          653,
+          21
+        ],
+        [
+          41,
+          285
+        ]
+      ]
+    }
+  ],
+  "summary_mean_std": {
+    "mcc": {
+      "mean": 0.865738437325858,
+      "std": 0.014223452068957042
+    },
+    "f1_pos": {
+      "mean": 0.9083922098010169,
+      "std": 0.010345078661778261
+    },
+    "f1_macro": {
+      "mean": 0.9325407275967971,
+      "std": 0.007331945061777108
+    },
+    "precision_pos": {
+      "mean": 0.9212279984525262,
+      "std": 0.020442063415740883
+    },
+    "recall_pos": {
+      "mean": 0.8967531854648418,
+      "std": 0.027506564454875215
+    },
+    "pr_auc": {
+      "mean": 0.9678317051598387,
+      "std": 0.007130482190058038
+    },
+    "roc_auc": {
+      "mean": 0.9778066201592146,
+      "std": 0.005450050496259692
+    }
+  },
+  "oof_overall": {
+    "mcc": 0.865327966781084,
+    "f1_pos": 0.9084682440846824,
+    "f1_macro": 0.9325782587541857,
+    "precision_pos": 0.9205047318611987,
+    "recall_pos": 0.8967424708051629,
+    "pr_auc": 0.9625515567364055,
+    "roc_auc": 0.9745048671880225,
+    "confusion_matrix": [
+      [
+        3247,
+        126
+      ],
+      [
+        168,
+        1459
+      ]
+    ]
+  },
+  "extra": {
+    "backend": "pytorch",
+    "vocab_size": 25000,
+    "vocab_size_mean": 25000.0,
+    "vocab_size_per_fold": [
+      25000,
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "word_vocab_size_per_fold": [
+      12500,
+      12500,
+      12500,
+      12500,
+      12500
+    ],
+    "char_vocab_size_per_fold": [
+      12500,
+      12500,
+      12500,
+      12500,
+      12500
+    ],
+    "sparsity": 0.9955869625,
+    "sparsity_mean": 0.9955487445475291,
+    "sparsity_per_fold": [
+      0.9955286875,
+      0.9955531228508909,
+      0.9955203623867541,
+      0.9955869625,
+      0.9955545875
+    ],
+    "best_fold": 3,
+    "model_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\tfidf_mlp_raw.pt",
+    "oof_csv_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\metrics\\oof_tfidf_mlp_raw.csv",
+    "n_samples": 5000,
+    "n_folds": 5,
+    "smoke_test": false,
+    "device": "cuda",
+    "training_time_sec": 113.1019,
+    "generated_at": "2026-12-10T11:47:52.473027+00:00",
+    "vectorizer_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\tfidf_mlp_raw_vectorizer.joblib"
+  }
+}

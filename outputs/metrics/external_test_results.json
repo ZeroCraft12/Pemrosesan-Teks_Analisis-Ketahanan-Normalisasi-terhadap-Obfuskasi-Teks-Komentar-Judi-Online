@@ -1,0 +1,9 @@
+{
+  "status": "skipped_external_test_not_found",
+  "external_csv": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\data\\processed\\external_test_set.csv",
+  "models_dir": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models",
+  "n_samples": 0,
+  "results": {},
+  "skipped_models": {},
+  "generated_at": "2026-12-10T14:37:49.709185+00:00"
+}

@@ -1,0 +1,321 @@
+{
+  "tfidf_svm_normalized": {
+    "key": "tfidf_svm_normalized",
+    "model": "tfidf_svm",
+    "variant": "normalized",
+    "backend": "sklearn_joblib",
+    "preprocessing_fn": "normalize_4layer(profile=lexical)",
+    "seed": 42,
+    "smoke_test": false,
+    "n_samples": 200,
+    "warmup": 20,
+    "batch_size_throughput": 32,
+    "batch_1": {
+      "model_only": {
+        "n_samples": 200,
+        "mean_ms": 3.3372,
+        "p50_ms": 3.2599,
+        "p95_ms": 4.1028,
+        "p99_ms": 4.8169,
+        "std_ms": 0.4455,
+        "min_ms": 2.5312,
+        "max_ms": 5.1368
+      },
+      "end_to_end": {
+        "n_samples": 200,
+        "mean_ms": 4.2693,
+        "p50_ms": 4.1347,
+        "p95_ms": 5.7192,
+        "p99_ms": 6.8033,
+        "std_ms": 0.8159,
+        "min_ms": 2.855,
+        "max_ms": 9.0717
+      },
+      "normalize_4layer_mean_ms": 0.3845
+    },
+    "batch_32": {
+      "batch_size": 32,
+      "n_samples": 200,
+      "model_only_elapsed_s": 0.040856,
+      "model_only_throughput_cps": 4895.22,
+      "end_to_end_elapsed_s": 0.113055,
+      "end_to_end_throughput_cps": 1769.04
+    },
+    "resources": {
+      "cpu_utilization_pct": 119.46,
+      "cpu_utilization_system_pct": 5.97,
+      "cpu_measurement_method": "psutil_cpu_times",
+      "peak_cpu_ram_mb": 573.582,
+      "ram_measurement_method": "psutil_rss_sampler",
+      "ram_details": {
+        "method": "psutil_rss_sampler",
+        "baseline_rss_mb": 548.2812,
+        "peak_cpu_ram_mb": 573.582,
+        "delta_rss_mb": 25.3008
+      },
+      "peak_gpu_vram_mb": 0.0,
+      "disk_artifact_size_mb": 1.448411
+    },
+    "artifact_paths": [
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\tfidf_svm_normalized.joblib"
+    ],
+    "machine_specs": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 20,
+      "python_version": "3.13.14",
+      "numpy_version": "2.5.5",
+      "pandas_version": "3.1.1",
+      "scikit_learn_version": "1.9.1",
+      "torch_installed": true,
+      "psutil_installed": true,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_total_vram_mb": 8187.5,
+      "system_ram_total_mb": 24280.05,
+      "torch_version": "2.6.0+cu124"
+    },
+    "benchmarked_at": "2026-12-10T14:38:15.931697+00:00"
+  },
+  "tfidf_mlp_normalized": {
+    "key": "tfidf_mlp_normalized",
+    "model": "tfidf_mlp",
+    "variant": "normalized",
+    "backend": "pytorch_mlp_cuda",
+    "preprocessing_fn": "normalize_4layer(profile=lexical)",
+    "seed": 42,
+    "smoke_test": false,
+    "n_samples": 200,
+    "warmup": 20,
+    "batch_size_throughput": 32,
+    "batch_1": {
+      "model_only": {
+        "n_samples": 200,
+        "mean_ms": 2.3788,
+        "p50_ms": 2.3308,
+        "p95_ms": 2.9328,
+        "p99_ms": 3.2282,
+        "std_ms": 0.3619,
+        "min_ms": 1.7282,
+        "max_ms": 3.6087
+      },
+      "end_to_end": {
+        "n_samples": 200,
+        "mean_ms": 3.0198,
+        "p50_ms": 2.9071,
+        "p95_ms": 4.2691,
+        "p99_ms": 6.1692,
+        "std_ms": 0.8237,
+        "min_ms": 1.8792,
+        "max_ms": 8.1779
+      },
+      "normalize_4layer_mean_ms": 0.3673
+    },
+    "batch_32": {
+      "batch_size": 32,
+      "n_samples": 200,
+      "model_only_elapsed_s": 0.047605,
+      "model_only_throughput_cps": 4201.25,
+      "end_to_end_elapsed_s": 0.114221,
+      "end_to_end_throughput_cps": 1750.99
+    },
+    "resources": {
+      "cpu_utilization_pct": 155.17,
+      "cpu_utilization_system_pct": 7.76,
+      "cpu_measurement_method": "psutil_cpu_times",
+      "peak_cpu_ram_mb": 875.1484,
+      "ram_measurement_method": "psutil_rss_sampler",
+      "ram_details": {
+        "method": "psutil_rss_sampler",
+        "baseline_rss_mb": 547.832,
+        "peak_cpu_ram_mb": 875.1484,
+        "delta_rss_mb": 327.3164
+      },
+      "peak_gpu_vram_mb": 36.7651,
+      "disk_artifact_size_mb": 25.417836
+    },
+    "artifact_paths": [
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\tfidf_mlp_normalized.pt",
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\tfidf_mlp_normalized_vectorizer.joblib"
+    ],
+    "machine_specs": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 20,
+      "python_version": "3.13.14",
+      "numpy_version": "2.5.5",
+      "pandas_version": "3.1.1",
+      "scikit_learn_version": "1.9.1",
+      "torch_installed": true,
+      "psutil_installed": true,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_total_vram_mb": 8187.5,
+      "system_ram_total_mb": 24280.05,
+      "torch_version": "2.6.0+cu124"
+    },
+    "benchmarked_at": "2026-12-10T14:38:22.359176+00:00"
+  },
+  "fasttext_bilstm_normalized": {
+    "key": "fasttext_bilstm_normalized",
+    "model": "fasttext_bilstm",
+    "variant": "normalized",
+    "backend": "pytorch_bilstm_cuda",
+    "preprocessing_fn": "normalize_4layer(profile=neural)",
+    "seed": 42,
+    "smoke_test": false,
+    "n_samples": 200,
+    "warmup": 20,
+    "batch_size_throughput": 32,
+    "batch_1": {
+      "model_only": {
+        "n_samples": 200,
+        "mean_ms": 2.7549,
+        "p50_ms": 2.1838,
+        "p95_ms": 5.3711,
+        "p99_ms": 8.7739,
+        "std_ms": 1.477,
+        "min_ms": 1.193,
+        "max_ms": 9.6666
+      },
+      "end_to_end": {
+        "n_samples": 200,
+        "mean_ms": 3.6402,
+        "p50_ms": 3.1789,
+        "p95_ms": 6.3802,
+        "p99_ms": 10.6385,
+        "std_ms": 1.8752,
+        "min_ms": 1.4215,
+        "max_ms": 15.1077
+      },
+      "normalize_4layer_mean_ms": 0.3552
+    },
+    "batch_32": {
+      "batch_size": 32,
+      "n_samples": 200,
+      "model_only_elapsed_s": 0.06265,
+      "model_only_throughput_cps": 3192.33,
+      "end_to_end_elapsed_s": 0.147925,
+      "end_to_end_throughput_cps": 1352.04
+    },
+    "resources": {
+      "cpu_utilization_pct": 120.9,
+      "cpu_utilization_system_pct": 6.05,
+      "cpu_measurement_method": "psutil_cpu_times",
+      "peak_cpu_ram_mb": 1050.4805,
+      "ram_measurement_method": "psutil_rss_sampler",
+      "ram_details": {
+        "method": "psutil_rss_sampler",
+        "baseline_rss_mb": 547.6406,
+        "peak_cpu_ram_mb": 1050.4805,
+        "delta_rss_mb": 502.8398
+      },
+      "peak_gpu_vram_mb": 59.9556,
+      "disk_artifact_size_mb": 49.820348
+    },
+    "artifact_paths": [
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\fasttext_bilstm_normalized.pt",
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\fasttext_bilstm_normalized_vocab.json",
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\fasttext_normalized.model"
+    ],
+    "machine_specs": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 20,
+      "python_version": "3.13.14",
+      "numpy_version": "2.5.5",
+      "pandas_version": "3.1.1",
+      "scikit_learn_version": "1.9.1",
+      "torch_installed": true,
+      "psutil_installed": true,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_total_vram_mb": 8187.5,
+      "system_ram_total_mb": 24280.05,
+      "torch_version": "2.6.0+cu124"
+    },
+    "benchmarked_at": "2026-12-10T14:38:28.494460+00:00"
+  },
+  "indobert_normalized": {
+    "key": "indobert_normalized",
+    "model": "indobert",
+    "variant": "normalized",
+    "backend": "transformers_cuda",
+    "preprocessing_fn": "normalize_4layer(profile=neural)",
+    "seed": 42,
+    "smoke_test": false,
+    "n_samples": 200,
+    "warmup": 20,
+    "batch_size_throughput": 32,
+    "batch_1": {
+      "model_only": {
+        "n_samples": 200,
+        "mean_ms": 8.8181,
+        "p50_ms": 8.3621,
+        "p95_ms": 11.5547,
+        "p99_ms": 15.9922,
+        "std_ms": 1.6954,
+        "min_ms": 6.4118,
+        "max_ms": 18.0449
+      },
+      "end_to_end": {
+        "n_samples": 200,
+        "mean_ms": 9.6605,
+        "p50_ms": 9.0138,
+        "p95_ms": 12.4741,
+        "p99_ms": 20.0343,
+        "std_ms": 2.5229,
+        "min_ms": 6.3493,
+        "max_ms": 27.49
+      },
+      "normalize_4layer_mean_ms": 0.3339
+    },
+    "batch_32": {
+      "batch_size": 32,
+      "n_samples": 200,
+      "model_only_elapsed_s": 1.141943,
+      "model_only_throughput_cps": 175.14,
+      "end_to_end_elapsed_s": 1.155258,
+      "end_to_end_throughput_cps": 173.12
+    },
+    "resources": {
+      "cpu_utilization_pct": 169.05,
+      "cpu_utilization_system_pct": 8.45,
+      "cpu_measurement_method": "psutil_cpu_times",
+      "peak_cpu_ram_mb": 1228.9375,
+      "ram_measurement_method": "psutil_rss_sampler",
+      "ram_details": {
+        "method": "psutil_rss_sampler",
+        "baseline_rss_mb": 545.75,
+        "peak_cpu_ram_mb": 1228.9375,
+        "delta_rss_mb": 683.1875
+      },
+      "peak_gpu_vram_mb": 615.4546,
+      "disk_artifact_size_mb": 475.412404
+    },
+    "artifact_paths": [
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\indobert_normalized"
+    ],
+    "machine_specs": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_count": 20,
+      "python_version": "3.13.14",
+      "numpy_version": "2.5.5",
+      "pandas_version": "3.1.1",
+      "scikit_learn_version": "1.9.1",
+      "torch_installed": true,
+      "psutil_installed": true,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_total_vram_mb": 8187.5,
+      "system_ram_total_mb": 24280.05,
+      "torch_version": "2.6.0+cu124"
+    },
+    "benchmarked_at": "2026-12-10T14:38:42.877795+00:00"
+  }
+}

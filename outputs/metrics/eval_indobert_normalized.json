@@ -1,0 +1,304 @@
+{
+  "model": "indobert",
+  "variant": "normalized",
+  "seed": 42,
+  "best_hyperparams": {
+    "model_name": "indobenchmark/indobert-base-p1",
+    "max_length": 128,
+    "epochs": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "loss": "weighted_ce",
+    "focal_gamma": 2.0,
+    "patience": 2,
+    "fp16": true,
+    "tuned": false,
+    "best_fold": 3,
+    "tuning_trials": []
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "mcc": 0.9336290534622489,
+      "f1_pos": 0.9544740973312402,
+      "f1_macro": 0.9665987507932796,
+      "precision_pos": 0.9743589743589743,
+      "recall_pos": 0.9353846153846154,
+      "pr_auc": 0.9882161479046355,
+      "roc_auc": 0.9929709401709401,
+      "confusion_matrix": [
+        [
+          667,
+          8
+        ],
+        [
+          21,
+          304
+        ]
+      ],
+      "n_train": 4000,
+      "n_val": 1000,
+      "best_epoch": 4,
+      "best_val_mcc": 0.9336290534622489,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "class_weights": [
+        0.7412898443291327,
+        1.5360983102918586
+      ],
+      "unk_token_rate": 7.376263185070444e-05,
+      "sample_with_unk_rate": 0.001
+    },
+    {
+      "fold": 1,
+      "mcc": 0.952144225148593,
+      "f1_pos": 0.9676425269645609,
+      "f1_macro": 0.9760607313315044,
+      "precision_pos": 0.9721362229102167,
+      "recall_pos": 0.9631901840490797,
+      "pr_auc": 0.9912953369496087,
+      "roc_auc": 0.9927698250397637,
+      "confusion_matrix": [
+        [
+          666,
+          9
+        ],
+        [
+          12,
+          314
+        ]
+      ],
+      "n_train": 3999,
+      "n_val": 1001,
+      "best_epoch": 3,
+      "best_val_mcc": 0.952144225148593,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "class_weights": [
+        0.7411045218680504,
+        1.5368946963873944
+      ],
+      "unk_token_rate": 0.0,
+      "sample_with_unk_rate": 0.0
+    },
+    {
+      "fold": 2,
+      "mcc": 0.9566422246794863,
+      "f1_pos": 0.9707241910631741,
+      "f1_macro": 0.9783198420104603,
+      "precision_pos": 0.9722222222222222,
+      "recall_pos": 0.9692307692307692,
+      "pr_auc": 0.9929488499248542,
+      "roc_auc": 0.9959027619265007,
+      "confusion_matrix": [
+        [
+          665,
+          9
+        ],
+        [
+          10,
+          315
+        ]
+      ],
+      "n_train": 4001,
+      "n_val": 999,
+      "best_epoch": 1,
+      "best_val_mcc": 0.9566422246794863,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "class_weights": [
+        0.7412004446091145,
+        1.5364823348694316
+      ],
+      "unk_token_rate": 0.0,
+      "sample_with_unk_rate": 0.0
+    },
+    {
+      "fold": 3,
+      "mcc": 0.9682326447662731,
+      "f1_pos": 0.9785932721712538,
+      "f1_macro": 0.9840960417319865,
+      "precision_pos": 0.9726443768996961,
+      "recall_pos": 0.9846153846153847,
+      "pr_auc": 0.9942261920794178,
+      "roc_auc": 0.9961663817663817,
+      "confusion_matrix": [
+        [
+          666,
+          9
+        ],
+        [
+          5,
+          320
+        ]
+      ],
+      "n_train": 4000,
+      "n_val": 1000,
+      "best_epoch": 4,
+      "best_val_mcc": 0.9682326447662731,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "class_weights": [
+        0.7412898443291327,
+        1.5360983102918586
+      ],
+      "unk_token_rate": 0.0,
+      "sample_with_unk_rate": 0.0
+    },
+    {
+      "fold": 4,
+      "mcc": 0.9589342138730856,
+      "f1_pos": 0.9721362229102167,
+      "f1_macro": 0.9794211395201009,
+      "precision_pos": 0.98125,
+      "recall_pos": 0.9631901840490797,
+      "pr_auc": 0.9919618629994392,
+      "roc_auc": 0.9934372212411935,
+      "confusion_matrix": [
+        [
+          668,
+          6
+        ],
+        [
+          12,
+          314
+        ]
+      ],
+      "n_train": 4000,
+      "n_val": 1000,
+      "best_epoch": 2,
+      "best_val_mcc": 0.9589342138730856,
+      "lr": 2e-05,
+      "batch_size": 16,
+      "class_weights": [
+        0.7410151908114117,
+        1.5372790161414296
+      ],
+      "unk_token_rate": 7.371913011426465e-05,
+      "sample_with_unk_rate": 0.001
+    }
+  ],
+  "summary_mean_std": {
+    "mcc": {
+      "mean": 0.9539164723859376,
+      "std": 0.012769891088774339
+    },
+    "f1_pos": {
+      "mean": 0.9687140620880891,
+      "std": 0.008906112772325777
+    },
+    "f1_macro": {
+      "mean": 0.9768993010774663,
+      "std": 0.006460944534226131
+    },
+    "precision_pos": {
+      "mean": 0.974522359278222,
+      "std": 0.003866488696812563
+    },
+    "recall_pos": {
+      "mean": 0.9631222274657858,
+      "std": 0.01780908789713708
+    },
+    "pr_auc": {
+      "mean": 0.991729677971591,
+      "std": 0.002253132180107026
+    },
+    "roc_auc": {
+      "mean": 0.994249426028956,
+      "std": 0.0016501258045213637
+    }
+  },
+  "oof_overall": {
+    "mcc": 0.9538859042240869,
+    "f1_pos": 0.9687789799072642,
+    "f1_macro": 0.9769245971228857,
+    "precision_pos": 0.974502487562189,
+    "recall_pos": 0.9631223110018439,
+    "pr_auc": 0.9833246400659356,
+    "roc_auc": 0.9891831458866289,
+    "confusion_matrix": [
+      [
+        3332,
+        41
+      ],
+      [
+        60,
+        1567
+      ]
+    ],
+    "n_samples": 5000
+  },
+  "extra": {
+    "unk_token_rate": 2.933583665806149e-05,
+    "sample_with_unk_rate": 0.0004,
+    "sample_with_unk_pct": 0.04,
+    "unk_token_pct": 0.002933583665806149,
+    "total_non_special_tokens": 68176,
+    "unk_token_count": 2,
+    "samples_with_unk": 2,
+    "total_samples": 5000,
+    "smoke_test": false,
+    "device": "cuda",
+    "best_model_dir": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\indobert_normalized",
+    "per_fold_unk_stats": [
+      {
+        "fold": 0,
+        "unk_token_rate": 7.376263185070444e-05,
+        "sample_with_unk_rate": 0.001,
+        "sample_with_unk_pct": 0.1,
+        "unk_token_pct": 0.0073762631850704434,
+        "total_non_special_tokens": 13557,
+        "unk_token_count": 1,
+        "samples_with_unk": 1,
+        "total_samples": 1000
+      },
+      {
+        "fold": 1,
+        "unk_token_rate": 0.0,
+        "sample_with_unk_rate": 0.0,
+        "sample_with_unk_pct": 0.0,
+        "unk_token_pct": 0.0,
+        "total_non_special_tokens": 13815,
+        "unk_token_count": 0,
+        "samples_with_unk": 0,
+        "total_samples": 1001
+      },
+      {
+        "fold": 2,
+        "unk_token_rate": 0.0,
+        "sample_with_unk_rate": 0.0,
+        "sample_with_unk_pct": 0.0,
+        "unk_token_pct": 0.0,
+        "total_non_special_tokens": 13216,
+        "unk_token_count": 0,
+        "samples_with_unk": 0,
+        "total_samples": 999
+      },
+      {
+        "fold": 3,
+        "unk_token_rate": 0.0,
+        "sample_with_unk_rate": 0.0,
+        "sample_with_unk_pct": 0.0,
+        "unk_token_pct": 0.0,
+        "total_non_special_tokens": 14023,
+        "unk_token_count": 0,
+        "samples_with_unk": 0,
+        "total_samples": 1000
+      },
+      {
+        "fold": 4,
+        "unk_token_rate": 7.371913011426465e-05,
+        "sample_with_unk_rate": 0.001,
+        "sample_with_unk_pct": 0.1,
+        "unk_token_pct": 0.007371913011426465,
+        "total_non_special_tokens": 13565,
+        "unk_token_count": 1,
+        "samples_with_unk": 1,
+        "total_samples": 1000
+      }
+    ]
+  },
+  "generated_at": "2026-12-10T13:06:29.746992+00:00"
+}

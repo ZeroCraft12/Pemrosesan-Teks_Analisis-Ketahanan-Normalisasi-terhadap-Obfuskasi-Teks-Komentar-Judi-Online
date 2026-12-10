@@ -1,0 +1,485 @@
+{
+  "stage": "stage1",
+  "seed": 42,
+  "n_rows": 5000,
+  "vocab_shrinkage_neural": {
+    "n_docs": 5000,
+    "raw_vocab_size": 18128,
+    "norm_vocab_size": 10560,
+    "vocab_reduction_count": 7568,
+    "vocab_shrinkage_pct": 41.74757281553398,
+    "raw_total_tokens": 58622,
+    "norm_total_tokens": 56537,
+    "type_token_ratio_raw": 0.3092354406195626,
+    "type_token_ratio_norm": 0.1867803385393636
+  },
+  "vocab_shrinkage_lexical": {
+    "n_docs": 5000,
+    "raw_vocab_size": 18128,
+    "norm_vocab_size": 8428,
+    "vocab_reduction_count": 9700,
+    "vocab_shrinkage_pct": 53.50838481906444,
+    "raw_total_tokens": 58622,
+    "norm_total_tokens": 38564,
+    "type_token_ratio_raw": 0.3092354406195626,
+    "type_token_ratio_norm": 0.21854579400477128
+  },
+  "cross_fold_oov_neural": {
+    "n_folds": 5,
+    "raw_mean_oov_token_rate": 0.2605717700283584,
+    "raw_std_oov_token_rate": 0.00997288935658688,
+    "norm_mean_oov_token_rate": 0.13750758634543278,
+    "norm_std_oov_token_rate": 0.007144087735829211,
+    "oov_token_reduction_pct": 47.22851737528297,
+    "oov_token_absolute_drop_pp": 12.306418368292563,
+    "raw_mean_oov_type_rate": 0.5017712594039228,
+    "norm_mean_oov_type_rate": 0.3606001224996415,
+    "oov_type_reduction_pct": 28.13456017229543,
+    "oov_type_absolute_drop_pp": 14.117113690428123,
+    "per_fold": [
+      {
+        "fold": 0,
+        "raw_oov_token_rate": 0.2684563758389262,
+        "norm_oov_token_rate": 0.14883887743208105,
+        "raw_oov_type_rate": 0.5124132895217233,
+        "norm_oov_type_rate": 0.37755102040816324,
+        "raw_train_vocab_size": 15321,
+        "norm_train_vocab_size": 9117
+      },
+      {
+        "fold": 1,
+        "raw_oov_token_rate": 0.2571356825981418,
+        "norm_oov_token_rate": 0.13424562619088862,
+        "raw_oov_type_rate": 0.4964616222101252,
+        "norm_oov_type_rate": 0.36483285075019745,
+        "raw_train_vocab_size": 15392,
+        "norm_train_vocab_size": 9174
+      },
+      {
+        "fold": 2,
+        "raw_oov_token_rate": 0.24445041174364482,
+        "norm_oov_token_rate": 0.12885258076494616,
+        "raw_oov_type_rate": 0.4765518583381981,
+        "norm_oov_type_rate": 0.3389168062534897,
+        "raw_train_vocab_size": 15679,
+        "norm_train_vocab_size": 9346
+      },
+      {
+        "fold": 3,
+        "raw_oov_token_rate": 0.2733108386141058,
+        "norm_oov_token_rate": 0.14233202256796035,
+        "raw_oov_type_rate": 0.5172475745598275,
+        "norm_oov_type_rate": 0.36003193187865884,
+        "raw_train_vocab_size": 15249,
+        "norm_train_vocab_size": 9207
+      },
+      {
+        "fold": 4,
+        "raw_oov_token_rate": 0.25950554134697357,
+        "norm_oov_token_rate": 0.13326882477128782,
+        "raw_oov_type_rate": 0.5061819523897398,
+        "norm_oov_type_rate": 0.3616680032076985,
+        "raw_train_vocab_size": 15385,
+        "norm_train_vocab_size": 9207
+      }
+    ]
+  },
+  "cross_fold_oov_lexical": {
+    "n_folds": 5,
+    "raw_mean_oov_token_rate": 0.2605717700283584,
+    "raw_std_oov_token_rate": 0.00997288935658688,
+    "norm_mean_oov_token_rate": 0.1626685306447852,
+    "norm_std_oov_token_rate": 0.011597850199879123,
+    "oov_token_reduction_pct": 37.57246587875511,
+    "oov_token_absolute_drop_pp": 9.79032393835732,
+    "raw_mean_oov_type_rate": 0.5017712594039228,
+    "norm_mean_oov_type_rate": 0.36067697523289327,
+    "oov_type_reduction_pct": 28.11924388388484,
+    "oov_type_absolute_drop_pp": 14.109428417102949,
+    "per_fold": [
+      {
+        "fold": 0,
+        "raw_oov_token_rate": 0.2684563758389262,
+        "norm_oov_token_rate": 0.1832071036824236,
+        "raw_oov_type_rate": 0.5124132895217233,
+        "norm_oov_type_rate": 0.3894464227905471,
+        "raw_train_vocab_size": 15321,
+        "norm_train_vocab_size": 7225
+      },
+      {
+        "fold": 1,
+        "raw_oov_token_rate": 0.2571356825981418,
+        "norm_oov_token_rate": 0.1573204770362852,
+        "raw_oov_type_rate": 0.4964616222101252,
+        "norm_oov_type_rate": 0.3629458388375165,
+        "raw_train_vocab_size": 15392,
+        "norm_train_vocab_size": 7329
+      },
+      {
+        "fold": 2,
+        "raw_oov_token_rate": 0.24445041174364482,
+        "norm_oov_token_rate": 0.14943151055766107,
+        "raw_oov_type_rate": 0.4765518583381981,
+        "norm_oov_type_rate": 0.3333333333333333,
+        "raw_train_vocab_size": 15679,
+        "norm_train_vocab_size": 7471
+      },
+      {
+        "fold": 3,
+        "raw_oov_token_rate": 0.2733108386141058,
+        "norm_oov_token_rate": 0.16643462852803442,
+        "raw_oov_type_rate": 0.5172475745598275,
+        "norm_oov_type_rate": 0.35200271554650375,
+        "raw_train_vocab_size": 15249,
+        "norm_train_vocab_size": 7391
+      },
+      {
+        "fold": 4,
+        "raw_oov_token_rate": 0.25950554134697357,
+        "norm_oov_token_rate": 0.15694893341952165,
+        "raw_oov_type_rate": 0.5061819523897398,
+        "norm_oov_type_rate": 0.3656565656565657,
+        "raw_train_vocab_size": 15385,
+        "norm_train_vocab_size": 7342
+      }
+    ]
+  },
+  "obfuscation_summary": {
+    "total_rows": 5000,
+    "obfuscated_rows": 1614,
+    "obfuscated_pct": 32.28,
+    "overall_type_counts": {
+      "unicode_styling": 1314,
+      "homoglyph": 65,
+      "combining_marks": 77,
+      "separator_split": 2,
+      "space_split": 415,
+      "camelcase_merge": 153,
+      "leetspeak": 123
+    },
+    "by_domain": {
+      "Gaming Esports": {
+        "domain_category": "Gaming Esports",
+        "total_rows": 1608,
+        "obfuscated_rows": 748,
+        "obfuscated_pct": 46.517412935323385,
+        "zero_width_nonzero_rows": 23,
+        "unicode_styling": 589,
+        "homoglyph": 40,
+        "combining_marks": 57,
+        "separator_split": 1,
+        "space_split": 123,
+        "camelcase_merge": 49,
+        "leetspeak": 27,
+        "unicode_styling_pct": 36.62935323383085,
+        "homoglyph_pct": 2.4875621890547266,
+        "combining_marks_pct": 3.544776119402985,
+        "separator_split_pct": 0.06218905472636816,
+        "space_split_pct": 7.649253731343284,
+        "camelcase_merge_pct": 3.0472636815920398,
+        "leetspeak_pct": 1.6791044776119404
+      },
+      "Kuliner & Hiburan Umum": {
+        "domain_category": "Kuliner & Hiburan Umum",
+        "total_rows": 805,
+        "obfuscated_rows": 243,
+        "obfuscated_pct": 30.186335403726712,
+        "zero_width_nonzero_rows": 8,
+        "unicode_styling": 204,
+        "homoglyph": 5,
+        "combining_marks": 8,
+        "separator_split": 1,
+        "space_split": 67,
+        "camelcase_merge": 12,
+        "leetspeak": 9,
+        "unicode_styling_pct": 25.341614906832298,
+        "homoglyph_pct": 0.6211180124223602,
+        "combining_marks_pct": 0.9937888198757764,
+        "separator_split_pct": 0.12422360248447205,
+        "space_split_pct": 8.322981366459627,
+        "camelcase_merge_pct": 1.4906832298136645,
+        "leetspeak_pct": 1.1180124223602486
+      },
+      "Politik & Debat Live": {
+        "domain_category": "Politik & Debat Live",
+        "total_rows": 495,
+        "obfuscated_rows": 27,
+        "obfuscated_pct": 5.454545454545454,
+        "zero_width_nonzero_rows": 17,
+        "unicode_styling": 18,
+        "homoglyph": 0,
+        "combining_marks": 2,
+        "separator_split": 0,
+        "space_split": 2,
+        "camelcase_merge": 8,
+        "leetspeak": 1,
+        "unicode_styling_pct": 3.6363636363636362,
+        "homoglyph_pct": 0.0,
+        "combining_marks_pct": 0.40404040404040403,
+        "separator_split_pct": 0.0,
+        "space_split_pct": 0.40404040404040403,
+        "camelcase_merge_pct": 1.6161616161616161,
+        "leetspeak_pct": 0.20202020202020202
+      },
+      "Sepak Bola & Podcast Olahraga": {
+        "domain_category": "Sepak Bola & Podcast Olahraga",
+        "total_rows": 1139,
+        "obfuscated_rows": 399,
+        "obfuscated_pct": 35.030728709394204,
+        "zero_width_nonzero_rows": 53,
+        "unicode_styling": 349,
+        "homoglyph": 4,
+        "combining_marks": 9,
+        "separator_split": 0,
+        "space_split": 188,
+        "camelcase_merge": 44,
+        "leetspeak": 55,
+        "unicode_styling_pct": 30.640913081650574,
+        "homoglyph_pct": 0.35118525021949076,
+        "combining_marks_pct": 0.7901668129938543,
+        "separator_split_pct": 0.0,
+        "space_split_pct": 16.505706760316066,
+        "camelcase_merge_pct": 3.8630377524143986,
+        "leetspeak_pct": 4.8287971905179985
+      },
+      "Umum / Snowball": {
+        "domain_category": "Umum / Snowball",
+        "total_rows": 953,
+        "obfuscated_rows": 197,
+        "obfuscated_pct": 20.67156348373557,
+        "zero_width_nonzero_rows": 37,
+        "unicode_styling": 154,
+        "homoglyph": 16,
+        "combining_marks": 1,
+        "separator_split": 0,
+        "space_split": 35,
+        "camelcase_merge": 40,
+        "leetspeak": 31,
+        "unicode_styling_pct": 16.1594963273872,
+        "homoglyph_pct": 1.6789087093389297,
+        "combining_marks_pct": 0.1049317943336831,
+        "separator_split_pct": 0.0,
+        "space_split_pct": 3.6726128016789086,
+        "camelcase_merge_pct": 4.197271773347324,
+        "leetspeak_pct": 3.2528856243441764
+      }
+    },
+    "by_label": {
+      "0": {
+        "total_rows": 3373,
+        "obfuscated_rows": 253,
+        "obfuscated_pct": 7.500741179958494,
+        "type_counts": {
+          "unicode_styling": 170,
+          "homoglyph": 12,
+          "combining_marks": 2,
+          "separator_split": 0,
+          "space_split": 33,
+          "camelcase_merge": 64,
+          "leetspeak": 11
+        }
+      },
+      "1": {
+        "total_rows": 1627,
+        "obfuscated_rows": 1361,
+        "obfuscated_pct": 83.65089121081746,
+        "type_counts": {
+          "unicode_styling": 1144,
+          "homoglyph": 53,
+          "combining_marks": 75,
+          "separator_split": 2,
+          "space_split": 382,
+          "camelcase_merge": 89,
+          "leetspeak": 112
+        }
+      }
+    }
+  },
+  "text_length_stats": {
+    "all": {
+      "raw_char_len": {
+        "count": 5000,
+        "mean": 71.4134,
+        "std": 108.09348963022704,
+        "min": 1,
+        "p25": 29.0,
+        "median": 49.0,
+        "p75": 75.0,
+        "p90": 133.10000000000036,
+        "p95": 198.0,
+        "p99": 456.0100000000002,
+        "max": 2282
+      },
+      "raw_word_len": {
+        "count": 5000,
+        "mean": 11.7244,
+        "std": 16.50915033064997,
+        "min": 1,
+        "p25": 5.0,
+        "median": 8.0,
+        "p75": 13.0,
+        "p90": 22.0,
+        "p95": 32.0,
+        "p99": 71.0,
+        "max": 361
+      },
+      "norm_char_len": {
+        "count": 5000,
+        "mean": 66.3332,
+        "std": 98.50860560255636,
+        "min": 0,
+        "p25": 26.0,
+        "median": 44.0,
+        "p75": 71.0,
+        "p90": 127.0,
+        "p95": 189.0,
+        "p99": 430.0100000000002,
+        "max": 2031
+      },
+      "norm_word_len": {
+        "count": 5000,
+        "mean": 11.3074,
+        "std": 16.587781805895567,
+        "min": 0,
+        "p25": 5.0,
+        "median": 8.0,
+        "p75": 12.0,
+        "p90": 21.0,
+        "p95": 32.0,
+        "p99": 72.0,
+        "max": 353
+      }
+    },
+    "non_judol_0": {
+      "raw_char_len": {
+        "count": 3373,
+        "mean": 76.73940112659353,
+        "std": 129.1672889569678,
+        "min": 1,
+        "p25": 21.0,
+        "median": 42.0,
+        "p75": 84.0,
+        "p90": 159.0,
+        "p95": 245.0,
+        "p99": 562.0,
+        "max": 2282
+      },
+      "raw_word_len": {
+        "count": 3373,
+        "mean": 12.35606285206048,
+        "std": 19.640312679708984,
+        "min": 1,
+        "p25": 4.0,
+        "median": 7.0,
+        "p75": 14.0,
+        "p90": 26.0,
+        "p95": 38.0,
+        "p99": 79.27999999999975,
+        "max": 361
+      },
+      "norm_char_len": {
+        "count": 3373,
+        "mean": 71.50222353987549,
+        "std": 117.39587830206604,
+        "min": 0,
+        "p25": 20.0,
+        "median": 39.0,
+        "p75": 80.0,
+        "p90": 152.0,
+        "p95": 232.39999999999964,
+        "p99": 530.8399999999992,
+        "max": 2031
+      },
+      "norm_word_len": {
+        "count": 3373,
+        "mean": 12.302697895048919,
+        "std": 19.71740722001089,
+        "min": 0,
+        "p25": 4.0,
+        "median": 7.0,
+        "p75": 14.0,
+        "p90": 26.0,
+        "p95": 39.0,
+        "p99": 82.11999999999898,
+        "max": 353
+      }
+    },
+    "judol_1": {
+      "raw_char_len": {
+        "count": 1627,
+        "mean": 60.37185003073141,
+        "std": 33.73135880952171,
+        "min": 6,
+        "p25": 43.0,
+        "median": 54.0,
+        "p75": 67.0,
+        "p90": 89.0,
+        "p95": 110.0,
+        "p99": 194.0,
+        "max": 453
+      },
+      "raw_word_len": {
+        "count": 1627,
+        "mean": 10.414874001229256,
+        "std": 5.945716335890726,
+        "min": 1,
+        "p25": 7.0,
+        "median": 9.0,
+        "p75": 12.0,
+        "p90": 16.0,
+        "p95": 20.0,
+        "p99": 32.0,
+        "max": 78
+      },
+      "norm_char_len": {
+        "count": 1627,
+        "mean": 55.61708666256914,
+        "std": 32.859822641992025,
+        "min": 6,
+        "p25": 39.0,
+        "median": 49.0,
+        "p75": 62.0,
+        "p90": 84.0,
+        "p95": 102.0,
+        "p99": 186.74,
+        "max": 437
+      },
+      "norm_word_len": {
+        "count": 1627,
+        "mean": 9.2440073755378,
+        "std": 5.769711361053142,
+        "min": 1,
+        "p25": 6.0,
+        "median": 8.0,
+        "p75": 10.0,
+        "p90": 14.0,
+        "p95": 18.0,
+        "p99": 31.0,
+        "max": 81
+      }
+    }
+  },
+  "figures": {
+    "vocab_oov_shrinkage": {
+      "status": "saved",
+      "figure": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\eda_vocab_oov_shrinkage.png",
+      "dpi": 300
+    },
+    "obfuscation_by_domain": {
+      "status": "saved",
+      "figure": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\eda_obfuscation_by_domain.png",
+      "dpi": 300
+    },
+    "text_length_distribution": {
+      "status": "saved",
+      "figure": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\eda_text_length_distribution.png",
+      "dpi": 300
+    },
+    "comparative_wordcloud": {
+      "status": "saved",
+      "figure": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\eda_wordcloud_comparative.png",
+      "dpi": 300
+    }
+  },
+  "generated_at": "2026-12-10T11:38:46.256312+00:00"
+}

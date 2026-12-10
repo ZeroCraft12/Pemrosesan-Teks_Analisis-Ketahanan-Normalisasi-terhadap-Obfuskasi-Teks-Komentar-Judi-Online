@@ -1,0 +1,1125 @@
+{
+  "stage": "clustering",
+  "seed": 42,
+  "smoke_test": false,
+  "gold_csv": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\data\\processed\\gold_standard_labeled.csv",
+  "n_positive_docs": 1627,
+  "tfidf_vocab_size": 5000,
+  "representations": {
+    "tfidf_svd": {
+      "n_samples": 1627,
+      "n_dims": 50,
+      "best_algorithm_by_silhouette": "dbscan",
+      "kmeans": {
+        "best": {
+          "k": 8,
+          "inertia": 1202.582943,
+          "n_clusters": 8,
+          "n_noise": 0,
+          "noise_ratio": 0.0,
+          "silhouette_score": 0.11647,
+          "davies_bouldin_score": 2.982844,
+          "cluster_sizes": {
+            "0": 311,
+            "1": 389,
+            "2": 88,
+            "3": 91,
+            "4": 244,
+            "5": 89,
+            "6": 96,
+            "7": 319
+          },
+          "metrics_status": "ok"
+        },
+        "trials": [
+          {
+            "k": 2,
+            "inertia": 1448.169561,
+            "n_clusters": 2,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.048693,
+            "davies_bouldin_score": 3.579542,
+            "cluster_sizes": {
+              "0": 395,
+              "1": 1232
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 3,
+            "inertia": 1402.76506,
+            "n_clusters": 3,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.058358,
+            "davies_bouldin_score": 3.474562,
+            "cluster_sizes": {
+              "0": 393,
+              "1": 184,
+              "2": 1050
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 4,
+            "inertia": 1358.069696,
+            "n_clusters": 4,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.069423,
+            "davies_bouldin_score": 3.79241,
+            "cluster_sizes": {
+              "0": 383,
+              "1": 723,
+              "2": 429,
+              "3": 92
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 5,
+            "inertia": 1313.781288,
+            "n_clusters": 5,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.084677,
+            "davies_bouldin_score": 3.092654,
+            "cluster_sizes": {
+              "0": 97,
+              "1": 806,
+              "2": 92,
+              "3": 394,
+              "4": 238
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 6,
+            "inertia": 1279.169628,
+            "n_clusters": 6,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.091419,
+            "davies_bouldin_score": 3.135724,
+            "cluster_sizes": {
+              "0": 92,
+              "1": 221,
+              "2": 182,
+              "3": 657,
+              "4": 92,
+              "5": 383
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 7,
+            "inertia": 1241.126595,
+            "n_clusters": 7,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.103677,
+            "davies_bouldin_score": 3.127412,
+            "cluster_sizes": {
+              "0": 451,
+              "1": 393,
+              "2": 93,
+              "3": 247,
+              "4": 88,
+              "5": 92,
+              "6": 263
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 8,
+            "inertia": 1202.582943,
+            "n_clusters": 8,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.11647,
+            "davies_bouldin_score": 2.982844,
+            "cluster_sizes": {
+              "0": 311,
+              "1": 389,
+              "2": 88,
+              "3": 91,
+              "4": 244,
+              "5": 89,
+              "6": 96,
+              "7": 319
+            },
+            "metrics_status": "ok"
+          }
+        ],
+        "cluster_profiles": [
+          {
+            "cluster_id": 0,
+            "size": 311,
+            "top_terms": [
+              "tidak",
+              "garudahoki",
+              "cuan",
+              "pulau77",
+              "rudahoki",
+              "tidak rudahoki",
+              "jepee",
+              "member"
+            ],
+            "sample_raw_text": "ＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ..menang lebih mudah langsung jepe😎"
+          },
+          {
+            "cluster_id": 1,
+            "size": 389,
+            "top_terms": [
+              "pulauwin",
+              "tidak",
+              "hoki",
+              "buka",
+              "bareng",
+              "bareng pulauwin",
+              "waktu",
+              "besok"
+            ],
+            "sample_raw_text": "ＰＵＬＡ ＵＷＩＮ mood always hits different."
+          },
+          {
+            "cluster_id": 2,
+            "size": 88,
+            "top_terms": [
+              "alexis17",
+              "ngakak",
+              "main alexis17",
+              "makasih",
+              "upload",
+              "pas",
+              "udah",
+              "alexis17 bikin"
+            ],
+            "sample_raw_text": "Asap, butuh konten 👑𝗔𝗟𝗘𝗫𝗜𝗦𝟭𝟳👑 sekarang!"
+          },
+          {
+            "cluster_id": 3,
+            "size": 91,
+            "top_terms": [
+              "mona4d",
+              "mona4d bikin",
+              "banget",
+              "nama",
+              "muncul",
+              "nama mona4d",
+              "bikin",
+              "gue"
+            ],
+            "sample_raw_text": "Gue kira cuma gue yang sering lihat ❤️ 𝑴0𝑵𝑨4𝑫 ❤︎ 😂"
+          },
+          {
+            "cluster_id": 4,
+            "size": 244,
+            "top_terms": [
+              "berkah99",
+              "siap46",
+              "bikin",
+              "10",
+              "02",
+              "05",
+              "banget",
+              "03"
+            ],
+            "sample_raw_text": "16:10 Estetik & kreatif banget hasil dari💖 𝗦𝗜𝗔𝗣𝟰𝟲 💖 selalu bikin kagum"
+          },
+          {
+            "cluster_id": 5,
+            "size": 89,
+            "top_terms": [
+              "mandalika77",
+              "main mandalika77",
+              "main",
+              "kasih",
+              "mantap",
+              "coba",
+              "mandalika77 kasih",
+              "maxwin"
+            ],
+            "sample_raw_text": "Berasa punya asisten pribadi kalau pakai 𝐌𝐀𝐍𝗗𝗔𝙇𝙄𝙆𝘼❼❼."
+          },
+          {
+            "cluster_id": 6,
+            "size": 96,
+            "top_terms": [
+              "pulau777",
+              "timothy ronald",
+              "ronald",
+              "timothy",
+              "seru",
+              "pulau777 bikin",
+              "pulau777 tidak",
+              "main pulau777"
+            ],
+            "sample_raw_text": "02:30 Rezeki datang terus dari ρüℓAυ777, gokil!"
+          },
+          {
+            "cluster_id": 7,
+            "size": 319,
+            "top_terms": [
+              "gacor",
+              "main",
+              "dora77",
+              "probet855",
+              "banget",
+              "dewadora",
+              "jp",
+              "rezeki"
+            ],
+            "sample_raw_text": "𝘈𝐆𝙐𝙎TО𝐓O gachor parah, ga ada matinya"
+          }
+        ]
+      },
+      "agglomerative_ward": {
+        "best": {
+          "k": 8,
+          "n_clusters": 8,
+          "n_noise": 0,
+          "noise_ratio": 0.0,
+          "silhouette_score": 0.056261,
+          "davies_bouldin_score": 2.869988,
+          "cluster_sizes": {
+            "0": 887,
+            "1": 304,
+            "2": 72,
+            "3": 92,
+            "4": 85,
+            "5": 60,
+            "6": 47,
+            "7": 80
+          },
+          "metrics_status": "ok"
+        },
+        "trials": [
+          {
+            "k": 2,
+            "n_clusters": 2,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.035002,
+            "davies_bouldin_score": 2.026276,
+            "cluster_sizes": {
+              "0": 1547,
+              "1": 80
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 3,
+            "n_clusters": 3,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.040795,
+            "davies_bouldin_score": 2.012566,
+            "cluster_sizes": {
+              "0": 1475,
+              "1": 80,
+              "2": 72
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 4,
+            "n_clusters": 4,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.024966,
+            "davies_bouldin_score": 2.092545,
+            "cluster_sizes": {
+              "0": 1390,
+              "1": 85,
+              "2": 72,
+              "3": 80
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 5,
+            "n_clusters": 5,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.034139,
+            "davies_bouldin_score": 3.507441,
+            "cluster_sizes": {
+              "0": 456,
+              "1": 934,
+              "2": 72,
+              "3": 80,
+              "4": 85
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 6,
+            "n_clusters": 6,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.038908,
+            "davies_bouldin_score": 3.215672,
+            "cluster_sizes": {
+              "0": 934,
+              "1": 396,
+              "2": 72,
+              "3": 80,
+              "4": 85,
+              "5": 60
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 7,
+            "n_clusters": 7,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.050012,
+            "davies_bouldin_score": 2.995564,
+            "cluster_sizes": {
+              "0": 396,
+              "1": 887,
+              "2": 72,
+              "3": 80,
+              "4": 85,
+              "5": 60,
+              "6": 47
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 8,
+            "n_clusters": 8,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.056261,
+            "davies_bouldin_score": 2.869988,
+            "cluster_sizes": {
+              "0": 887,
+              "1": 304,
+              "2": 72,
+              "3": 92,
+              "4": 85,
+              "5": 60,
+              "6": 47,
+              "7": 80
+            },
+            "metrics_status": "ok"
+          }
+        ],
+        "cophenetic_correlation": 0.410381,
+        "cluster_profiles": [
+          {
+            "cluster_id": 0,
+            "size": 887,
+            "top_terms": [
+              "pulauwin",
+              "tidak",
+              "berkah99",
+              "bikin",
+              "siap46",
+              "banget",
+              "rezeki",
+              "hoki"
+            ],
+            "sample_raw_text": "16:10 Estetik & kreatif banget hasil dari💖 𝗦𝗜𝗔𝗣𝟰𝟲 💖 selalu bikin kagum"
+          },
+          {
+            "cluster_id": 1,
+            "size": 304,
+            "top_terms": [
+              "jp",
+              "garudahoki",
+              "menang",
+              "gacor",
+              "main",
+              "aja",
+              "probet855",
+              "wd"
+            ],
+            "sample_raw_text": "𝘈𝐆𝙐𝙎TО𝐓O gachor parah, ga ada matinya"
+          },
+          {
+            "cluster_id": 2,
+            "size": 72,
+            "top_terms": [
+              "alexis17",
+              "ngakak",
+              "main alexis17",
+              "alexis17 bikin",
+              "upload",
+              "pas",
+              "lucu",
+              "konten"
+            ],
+            "sample_raw_text": "Asap, butuh konten 👑𝗔𝗟𝗘𝗫𝗜𝗦𝟭𝟳👑 sekarang!"
+          },
+          {
+            "cluster_id": 3,
+            "size": 92,
+            "top_terms": [
+              "pulau777",
+              "seru",
+              "seru pulauwin",
+              "ronald",
+              "timothy ronald",
+              "timothy",
+              "pulauwin",
+              "bikin"
+            ],
+            "sample_raw_text": "&quot;Gila sih, game ini tuh bikin ketagihan. Kalau mau seru-seruan, langsung aja main di 168𝒘𝒃𝒕𝒐𝒕𝒐!&quot;"
+          },
+          {
+            "cluster_id": 4,
+            "size": 85,
+            "top_terms": [
+              "pulauwin",
+              "gue",
+              "nyangkut",
+              "kalo",
+              "vibe",
+              "vibe pulauwin",
+              "bahas",
+              "nyangkut pulauwin"
+            ],
+            "sample_raw_text": "𝙿𝚄𝙻𝙰𝚄𝚆𝙸𝙽 bahkan muncul di chat grup alumni."
+          },
+          {
+            "cluster_id": 5,
+            "size": 60,
+            "top_terms": [
+              "mandalika77",
+              "main mandalika77",
+              "main",
+              "mandalika77 kasih",
+              "coba",
+              "kasih",
+              "bukti",
+              "bukti mandalika77"
+            ],
+            "sample_raw_text": "Berasa punya asisten pribadi kalau pakai 𝐌𝐀𝐍𝗗𝗔𝙇𝙄𝙆𝘼❼❼."
+          },
+          {
+            "cluster_id": 6,
+            "size": 47,
+            "top_terms": [
+              "cuan",
+              "pulau77",
+              "cuan pulau77",
+              "pulau77 tuh",
+              "lo",
+              "tuh",
+              "gue",
+              "bukti untung"
+            ],
+            "sample_raw_text": "Gue di p/ulau77-7 cuma nyengir, cuan yang kerja keras."
+          },
+          {
+            "cluster_id": 7,
+            "size": 80,
+            "top_terms": [
+              "mona4d",
+              "muncul",
+              "banget",
+              "mona4d bikin",
+              "nama",
+              "nama mona4d",
+              "gue",
+              "keren"
+            ],
+            "sample_raw_text": "Gue kira cuma gue yang sering lihat ❤️ 𝑴0𝑵𝑨4𝑫 ❤︎ 😂"
+          }
+        ]
+      },
+      "dbscan": {
+        "best": {
+          "eps": 0.3,
+          "min_samples": 10,
+          "n_clusters": 6,
+          "n_noise": 1534,
+          "noise_ratio": 0.94284,
+          "silhouette_score": 0.852261,
+          "davies_bouldin_score": 0.234886,
+          "cluster_sizes": {
+            "-1": 1534,
+            "0": 16,
+            "1": 14,
+            "2": 17,
+            "3": 15,
+            "4": 10,
+            "5": 21
+          },
+          "metrics_status": "ok"
+        },
+        "n_valid_configs": 19,
+        "n_configs_tested": 24,
+        "cluster_profiles": [
+          {
+            "cluster_id": 0,
+            "size": 16,
+            "top_terms": [
+              "alexis17",
+              "legend",
+              "tahan",
+              "kantor",
+              "minggu",
+              "kemarin",
+              "libur kemarin",
+              "definisi sempurna"
+            ],
+            "sample_raw_text": "alexis17 Yg bnr gac𝗈rr"
+          },
+          {
+            "cluster_id": 1,
+            "size": 14,
+            "top_terms": [
+              "hoki",
+              "hoki pulauwin",
+              "hoki besok",
+              "besok hoki",
+              "besok",
+              "pulauwin",
+              "ngerti hoki",
+              "ngerti"
+            ],
+            "sample_raw_text": "Hari ini hoki, besok harus lebih hoki lagi ᴘᴜʟᴀᴜᴡɪɴ ⚡"
+          },
+          {
+            "cluster_id": 2,
+            "size": 17,
+            "top_terms": [
+              "ru da",
+              "ru",
+              "tidak ru",
+              "ho",
+              "da ho",
+              "da",
+              "kiterpopuler",
+              "ho kiterpopuler"
+            ],
+            "sample_raw_text": "𝔾𝔸 ℝ𝕌 𝔻𝔸 ℍ𝕆 𝕂𝕀terpopuler di Indonesia🦅"
+          },
+          {
+            "cluster_id": 3,
+            "size": 15,
+            "top_terms": [
+              "cuan",
+              "pulau77",
+              "cuan pulau77",
+              "pulau77 sampe",
+              "lo",
+              "sampe",
+              "gue",
+              "pulau77 lo"
+            ],
+            "sample_raw_text": "Banyak cuan di p/ulau77-7, cocok buat lo yang punya jiwa dagang."
+          },
+          {
+            "cluster_id": 4,
+            "size": 10,
+            "top_terms": [
+              "seru",
+              "seru pulauwin",
+              "pulauwin",
+              "jangan",
+              "seru jangan",
+              "jangan pulauwin",
+              "eksplor seru",
+              "eksplor"
+            ],
+            "sample_raw_text": "Keseruan ada di sini — 𝗣 𝗨 𝗟 𝗔 𝗨 𝗪 𝗜 𝗡 😎"
+          },
+          {
+            "cluster_id": 5,
+            "size": 21,
+            "top_terms": [
+              "pulauwin",
+              "gabut pulauwin",
+              "gabut",
+              "friendly",
+              "refresh",
+              "tulis pulauwin",
+              "rajin",
+              "timeline"
+            ],
+            "sample_raw_text": "Sekarang semua timeline dipenuhi dengan 🅿️︎🆄🅻︎🅰️︎🆄︎🆆︎🅸︎🅽︎."
+          }
+        ]
+      }
+    },
+    "fasttext_mean": {
+      "n_samples": 1627,
+      "n_dims": 200,
+      "best_algorithm_by_silhouette": "dbscan",
+      "kmeans": {
+        "best": {
+          "k": 5,
+          "inertia": 395.252197,
+          "n_clusters": 5,
+          "n_noise": 0,
+          "noise_ratio": 0.0,
+          "silhouette_score": 0.086954,
+          "davies_bouldin_score": 2.889721,
+          "cluster_sizes": {
+            "0": 234,
+            "1": 501,
+            "2": 83,
+            "3": 526,
+            "4": 283
+          },
+          "metrics_status": "ok"
+        },
+        "trials": [
+          {
+            "k": 2,
+            "inertia": 451.443787,
+            "n_clusters": 2,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.06443,
+            "davies_bouldin_score": 3.279384,
+            "cluster_sizes": {
+              "0": 1105,
+              "1": 522
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 3,
+            "inertia": 426.830902,
+            "n_clusters": 3,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.080685,
+            "davies_bouldin_score": 3.043999,
+            "cluster_sizes": {
+              "0": 818,
+              "1": 532,
+              "2": 277
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 4,
+            "inertia": 409.731049,
+            "n_clusters": 4,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.086852,
+            "davies_bouldin_score": 2.862396,
+            "cluster_sizes": {
+              "0": 91,
+              "1": 516,
+              "2": 270,
+              "3": 750
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 5,
+            "inertia": 395.252197,
+            "n_clusters": 5,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.086954,
+            "davies_bouldin_score": 2.889721,
+            "cluster_sizes": {
+              "0": 234,
+              "1": 501,
+              "2": 83,
+              "3": 526,
+              "4": 283
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 6,
+            "inertia": 384.577271,
+            "n_clusters": 6,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.084738,
+            "davies_bouldin_score": 2.875261,
+            "cluster_sizes": {
+              "0": 254,
+              "1": 390,
+              "2": 473,
+              "3": 209,
+              "4": 72,
+              "5": 229
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 7,
+            "inertia": 376.620819,
+            "n_clusters": 7,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.075966,
+            "davies_bouldin_score": 3.053639,
+            "cluster_sizes": {
+              "0": 240,
+              "1": 308,
+              "2": 69,
+              "3": 342,
+              "4": 255,
+              "5": 203,
+              "6": 210
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 8,
+            "inertia": 369.187592,
+            "n_clusters": 8,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.075848,
+            "davies_bouldin_score": 2.961331,
+            "cluster_sizes": {
+              "0": 72,
+              "1": 173,
+              "2": 177,
+              "3": 300,
+              "4": 208,
+              "5": 194,
+              "6": 200,
+              "7": 303
+            },
+            "metrics_status": "ok"
+          }
+        ],
+        "cluster_profiles": [
+          {
+            "cluster_id": 0,
+            "size": 234,
+            "top_terms": [
+              "berkah99",
+              "siap46",
+              "bikin",
+              "02",
+              "banget",
+              "05",
+              "keren",
+              "10"
+            ],
+            "sample_raw_text": "16:10 Estetik & kreatif banget hasil dari💖 𝗦𝗜𝗔𝗣𝟰𝟲 💖 selalu bikin kagum"
+          },
+          {
+            "cluster_id": 1,
+            "size": 501,
+            "top_terms": [
+              "pulauwin",
+              "tidak",
+              "seru",
+              "bikin",
+              "cuan",
+              "pulau777",
+              "bareng",
+              "hoki"
+            ],
+            "sample_raw_text": "ＰＵＬＡ ＵＷＩＮ mood always hits different."
+          },
+          {
+            "cluster_id": 2,
+            "size": 83,
+            "top_terms": [
+              "tidak",
+              "jepee",
+              "ru",
+              "da ho",
+              "tidak ru",
+              "ho",
+              "ru da",
+              "da"
+            ],
+            "sample_raw_text": "ＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ..menang lebih mudah langsung jepe😎"
+          },
+          {
+            "cluster_id": 3,
+            "size": 526,
+            "top_terms": [
+              "main",
+              "mona4d",
+              "banget",
+              "gacor",
+              "jp",
+              "mandalika77",
+              "alexis17",
+              "tidak"
+            ],
+            "sample_raw_text": "𝘈𝐆𝙐𝙎TО𝐓O gachor parah, ga ada matinya"
+          },
+          {
+            "cluster_id": 4,
+            "size": 283,
+            "top_terms": [
+              "mandalika77",
+              "rezeki",
+              "menang",
+              "dora77",
+              "pulau777",
+              "alexis17",
+              "tidak",
+              "hasil"
+            ],
+            "sample_raw_text": "Berasa punya asisten pribadi kalau pakai 𝐌𝐀𝐍𝗗𝗔𝙇𝙄𝙆𝘼❼❼."
+          }
+        ]
+      },
+      "agglomerative_ward": {
+        "best": {
+          "k": 4,
+          "n_clusters": 4,
+          "n_noise": 0,
+          "noise_ratio": 0.0,
+          "silhouette_score": 0.069171,
+          "davies_bouldin_score": 3.141466,
+          "cluster_sizes": {
+            "0": 323,
+            "1": 488,
+            "2": 755,
+            "3": 61
+          },
+          "metrics_status": "ok"
+        },
+        "trials": [
+          {
+            "k": 2,
+            "n_clusters": 2,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.054956,
+            "davies_bouldin_score": 3.50856,
+            "cluster_sizes": {
+              "0": 1139,
+              "1": 488
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 3,
+            "n_clusters": 3,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.060891,
+            "davies_bouldin_score": 3.556855,
+            "cluster_sizes": {
+              "0": 816,
+              "1": 488,
+              "2": 323
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 4,
+            "n_clusters": 4,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.069171,
+            "davies_bouldin_score": 3.141466,
+            "cluster_sizes": {
+              "0": 323,
+              "1": 488,
+              "2": 755,
+              "3": 61
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 5,
+            "n_clusters": 5,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.063787,
+            "davies_bouldin_score": 3.03774,
+            "cluster_sizes": {
+              "0": 755,
+              "1": 488,
+              "2": 175,
+              "3": 61,
+              "4": 148
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 6,
+            "n_clusters": 6,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.059539,
+            "davies_bouldin_score": 3.054434,
+            "cluster_sizes": {
+              "0": 488,
+              "1": 632,
+              "2": 175,
+              "3": 61,
+              "4": 148,
+              "5": 123
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 7,
+            "n_clusters": 7,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.050743,
+            "davies_bouldin_score": 3.1109,
+            "cluster_sizes": {
+              "0": 632,
+              "1": 61,
+              "2": 175,
+              "3": 352,
+              "4": 148,
+              "5": 123,
+              "6": 136
+            },
+            "metrics_status": "ok"
+          },
+          {
+            "k": 8,
+            "n_clusters": 8,
+            "n_noise": 0,
+            "noise_ratio": 0.0,
+            "silhouette_score": 0.051849,
+            "davies_bouldin_score": 3.364856,
+            "cluster_sizes": {
+              "0": 61,
+              "1": 277,
+              "2": 175,
+              "3": 352,
+              "4": 148,
+              "5": 123,
+              "6": 136,
+              "7": 355
+            },
+            "metrics_status": "ok"
+          }
+        ],
+        "cophenetic_correlation": 0.354426,
+        "cluster_profiles": [
+          {
+            "cluster_id": 0,
+            "size": 323,
+            "top_terms": [
+              "berkah99",
+              "mona4d",
+              "bikin",
+              "siap46",
+              "banget",
+              "alexis17",
+              "konten",
+              "udah"
+            ],
+            "sample_raw_text": "16:10 Estetik & kreatif banget hasil dari💖 𝗦𝗜𝗔𝗣𝟰𝟲 💖 selalu bikin kagum"
+          },
+          {
+            "cluster_id": 1,
+            "size": 488,
+            "top_terms": [
+              "pulauwin",
+              "tidak",
+              "gara",
+              "buka",
+              "hoki",
+              "bikin",
+              "bareng",
+              "seru"
+            ],
+            "sample_raw_text": "Chill tapi ngena banget, kaya tone 𝓟𝓤𝓛𝓐𝓤𝓦𝓘𝓝."
+          },
+          {
+            "cluster_id": 2,
+            "size": 755,
+            "top_terms": [
+              "main",
+              "pulau777",
+              "tidak",
+              "mandalika77",
+              "menang",
+              "gacor",
+              "jp",
+              "banget"
+            ],
+            "sample_raw_text": "𝘈𝐆𝙐𝙎TО𝐓O gachor parah, ga ada matinya"
+          },
+          {
+            "cluster_id": 3,
+            "size": 61,
+            "top_terms": [
+              "jepee",
+              "ru da",
+              "ho",
+              "ru",
+              "da ho",
+              "tidak ru",
+              "da",
+              "member"
+            ],
+            "sample_raw_text": "Terpopuler ＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ..Member baru pasti jepee🔥"
+          }
+        ]
+      },
+      "dbscan": {
+        "best": {
+          "eps": 0.3,
+          "min_samples": 10,
+          "n_clusters": 2,
+          "n_noise": 1591,
+          "noise_ratio": 0.977873,
+          "silhouette_score": 0.805081,
+          "davies_bouldin_score": 0.233751,
+          "cluster_sizes": {
+            "-1": 1591,
+            "0": 23,
+            "1": 13
+          },
+          "metrics_status": "ok"
+        },
+        "n_valid_configs": 9,
+        "n_configs_tested": 24,
+        "cluster_profiles": [
+          {
+            "cluster_id": 0,
+            "size": 23,
+            "top_terms": [
+              "member",
+              "garudahoki member",
+              "jepee",
+              "member jepee",
+              "garudahoki",
+              "populer",
+              "member jp",
+              "jp"
+            ],
+            "sample_raw_text": "Terpopuler ＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ..Member baru pasti jepee🔥"
+          },
+          {
+            "cluster_id": 1,
+            "size": 13,
+            "top_terms": [
+              "hoki",
+              "hoki besok",
+              "besok hoki",
+              "hoki pulauwin",
+              "besok",
+              "pulauwin"
+            ],
+            "sample_raw_text": "Hari ini hoki, besok harus lebih hoki lagi ᴘᴜʟᴀᴜᴡɪɴ ⚡"
+          }
+        ]
+      },
+      "status": "ok",
+      "model_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\fasttext_normalized.model"
+    }
+  },
+  "figures": {
+    "clustering_projection": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\clustering_projection.png",
+    "clustering_ward_dendrogram": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\clustering_ward_dendrogram.png"
+  },
+  "generated_at": "2026-12-10T14:27:06.578496+00:00"
+}

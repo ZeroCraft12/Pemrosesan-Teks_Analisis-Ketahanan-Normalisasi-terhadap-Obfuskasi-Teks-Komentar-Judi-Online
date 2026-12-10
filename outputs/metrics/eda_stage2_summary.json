@@ -1,0 +1,199 @@
+{
+  "stage": "stage2",
+  "seed": 42,
+  "tfidf_sparsity": {
+    "max_features_per_branch": 12500,
+    "raw": {
+      "n_docs": 5000,
+      "n_features": 25000,
+      "word_n_features": 12500,
+      "char_n_features": 12500,
+      "nnz": 551571,
+      "density_pct": 0.44125680000000006,
+      "sparsity_pct": 99.5587432,
+      "avg_nonzero_per_doc": 110.3142
+    },
+    "normalized_lexical": {
+      "n_docs": 5000,
+      "n_features": 25000,
+      "word_n_features": 12500,
+      "char_n_features": 12500,
+      "nnz": 393364,
+      "density_pct": 0.3146912,
+      "sparsity_pct": 99.6853088,
+      "avg_nonzero_per_doc": 78.6728
+    },
+    "sparsity_delta_pp": 0.12656560000000638,
+    "density_ratio_norm_over_raw": 0.713170199303444,
+    "feature_count_reduction_pct": 0.0
+  },
+  "tfidf_sparsity_plot": {
+    "status": "saved",
+    "figure": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\eda_tfidf_sparsity_comparison.png",
+    "dpi": 300
+  },
+  "unsupervised_corpus": {
+    "sources": [
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\data\\raw\\raw_youtube_comments.csv",
+      "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\data\\raw\\raw_youtube_comments_v2_extra.csv"
+    ],
+    "total_input_rows": 81066,
+    "dropped_empty_rows": 22,
+    "dropped_duplicate_rows": 0,
+    "loaded_rows": 81044,
+    "limit": null
+  },
+  "fasttext_analysis": {
+    "status": "completed",
+    "corpus_docs": 79453,
+    "vocab_size": 18171,
+    "vector_size": 200,
+    "epochs": 10,
+    "neighbors": {
+      "pulau777": [
+        {
+          "rank": 1,
+          "neighbor": "pulau77",
+          "cosine_similarity": 0.979870617389679
+        },
+        {
+          "rank": 2,
+          "neighbor": "pulau777atas",
+          "cosine_similarity": 0.951865553855896
+        },
+        {
+          "rank": 3,
+          "neighbor": "777",
+          "cosine_similarity": 0.8974220156669617
+        },
+        {
+          "rank": 4,
+          "neighbor": "lau7",
+          "cosine_similarity": 0.8721138834953308
+        },
+        {
+          "rank": 5,
+          "neighbor": "7777",
+          "cosine_similarity": 0.8530092835426331
+        }
+      ],
+      "pulauwin": [
+        {
+          "rank": 1,
+          "neighbor": "0701pulauwin",
+          "cosine_similarity": 0.9947299957275391
+        },
+        {
+          "rank": 2,
+          "neighbor": "0233pulauwin",
+          "cosine_similarity": 0.9929460287094116
+        },
+        {
+          "rank": 3,
+          "neighbor": "0420pulauwin",
+          "cosine_similarity": 0.9921532273292542
+        },
+        {
+          "rank": 4,
+          "neighbor": "0535pulauwin",
+          "cosine_similarity": 0.99017333984375
+        },
+        {
+          "rank": 5,
+          "neighbor": "iauwin",
+          "cosine_similarity": 0.9419875741004944
+        }
+      ],
+      "gacor": [
+        {
+          "rank": 1,
+          "neighbor": "gacorr",
+          "cosine_similarity": 0.9464259743690491
+        },
+        {
+          "rank": 2,
+          "neighbor": "gacur",
+          "cosine_similarity": 0.8038592338562012
+        },
+        {
+          "rank": 3,
+          "neighbor": "swert",
+          "cosine_similarity": 0.7703560590744019
+        },
+        {
+          "rank": 4,
+          "neighbor": "bonanja",
+          "cosine_similarity": 0.7664942145347595
+        },
+        {
+          "rank": 5,
+          "neighbor": "hoki777",
+          "cosine_similarity": 0.7583322525024414
+        }
+      ],
+      "sport77": [
+        {
+          "rank": 1,
+          "neighbor": "sports",
+          "cosine_similarity": 0.9100205302238464
+        },
+        {
+          "rank": 2,
+          "neighbor": "sport",
+          "cosine_similarity": 0.909527599811554
+        },
+        {
+          "rank": 3,
+          "neighbor": "eksport",
+          "cosine_similarity": 0.864010214805603
+        },
+        {
+          "rank": 4,
+          "neighbor": "sportif",
+          "cosine_similarity": 0.8499500751495361
+        },
+        {
+          "rank": 5,
+          "neighbor": "spore",
+          "cosine_similarity": 0.8396375179290771
+        }
+      ],
+      "deposit": [
+        {
+          "rank": 1,
+          "neighbor": "depo",
+          "cosine_similarity": 0.8820756673812866
+        },
+        {
+          "rank": 2,
+          "neighbor": "depositnya",
+          "cosine_similarity": 0.844619870185852
+        },
+        {
+          "rank": 3,
+          "neighbor": "depoin",
+          "cosine_similarity": 0.8306497931480408
+        },
+        {
+          "rank": 4,
+          "neighbor": "depok",
+          "cosine_similarity": 0.8087312579154968
+        },
+        {
+          "rank": 5,
+          "neighbor": "25jt",
+          "cosine_similarity": 0.7781233787536621
+        }
+      ]
+    },
+    "projection_method": "umap",
+    "projection_points": 51,
+    "plot_status": {
+      "status": "saved",
+      "figure": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\figures\\eda_semantic_hijacking_2d.png",
+      "dpi": 300
+    },
+    "model_path": "D:\\SEMESTER 3\\Pemrosesan Teks\\Projek UAS main\\Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online\\outputs\\models\\eda_fasttext_neural.model"
+  },
+  "generated_at": "2026-12-10T11:44:57.777304+00:00"
+}
