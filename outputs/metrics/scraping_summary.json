@@ -1,0 +1,429 @@
+{
+  "seed": 42,
+  "append_only_raw_data": true,
+  "generated_at": "2026-11-22T17:51:15+00:00",
+  "total_videos_scraped": 106,
+  "seed_videos_count": 17,
+  "auto_expansion_videos_count": 89,
+  "skipped_or_failed_videos_count": 22,
+  "total_unique_comments": 31629,
+  "total_rows": 31629,
+  "unique_raw_text_count": 29785,
+  "preserved_duplicate_text_count": 1844,
+  "estimated_judol_hits": 1520,
+  "estimated_judol_pct": 4.81,
+  "estimated_unicode_obfuscation_hits": 1336,
+  "obfuscation_pct": 4.22,
+  "obfuscation_type_counts": {
+    "unicode_styling": 1083,
+    "combining_marks": 29,
+    "camelcase_merge": 175,
+    "space_split": 300,
+    "leetspeak": 80,
+    "separator_split": 1,
+    "homoglyph": 28
+  },
+  "discovery_source_breakdown": {
+    "seed": {
+      "videos": 17,
+      "comments": 4029,
+      "judol_hits": 443,
+      "obfuscation_hits": 414
+    },
+    "auto_expansion": {
+      "videos": 89,
+      "comments": 27600,
+      "judol_hits": 1077,
+      "obfuscation_hits": 922
+    }
+  },
+  "domain_breakdown": {
+    "Gaming Esports": {
+      "videos": 46,
+      "comments": 5430,
+      "judol_hits": 524,
+      "obfuscation_hits": 482
+    },
+    "Sepak Bola & Podcast Olahraga": {
+      "videos": 23,
+      "comments": 9388,
+      "judol_hits": 616,
+      "obfuscation_hits": 603
+    },
+    "Politik & Debat Live": {
+      "videos": 6,
+      "comments": 6334,
+      "judol_hits": 64,
+      "obfuscation_hits": 3
+    },
+    "Kuliner & Hiburan Umum": {
+      "videos": 8,
+      "comments": 3825,
+      "judol_hits": 191,
+      "obfuscation_hits": 154
+    },
+    "Umum / Snowball": {
+      "videos": 23,
+      "comments": 6652,
+      "judol_hits": 125,
+      "obfuscation_hits": 94
+    }
+  },
+  "top_10_videos": [
+    {
+      "video_id": "KPjpmUAW1Es",
+      "video_url": "https://www.youtube.com/watch?v=KPjpmUAW1Es",
+      "video_title": "Dewa United Banten FC VS PERSIJA - Highlights | BRI Super League 2026/27",
+      "channel_name": "Indosiar",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2026-10-31",
+      "view_count": 742493,
+      "comments_scraped": 1472,
+      "estimated_judol_hits": 135,
+      "estimated_unicode_obfuscation_hits": 134
+    },
+    {
+      "video_id": "vXV3V44iHGo",
+      "video_url": "https://www.youtube.com/watch?v=vXV3V44iHGo",
+      "video_title": "DIGOCEK META MINTA FOTO, LANGSUNG KITA KASIH PAHAM !!",
+      "channel_name": "RRQ Skylar",
+      "domain_category": "Gaming Esports",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2025-07-09",
+      "view_count": 105699,
+      "comments_scraped": 384,
+      "estimated_judol_hits": 95,
+      "estimated_unicode_obfuscation_hits": 88
+    },
+    {
+      "video_id": "Za1cSG7NXpo",
+      "video_url": "https://www.youtube.com/watch?v=Za1cSG7NXpo",
+      "video_title": "PSM Makassar vs Persija - Highlights | BRI Super League 2026/27",
+      "channel_name": "Indosiar",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2026-11-21",
+      "view_count": 230320,
+      "comments_scraped": 489,
+      "estimated_judol_hits": 87,
+      "estimated_unicode_obfuscation_hits": 87
+    },
+    {
+      "video_id": "13u5NlbCUa4",
+      "video_url": "https://www.youtube.com/watch?v=13u5NlbCUa4",
+      "video_title": "WOMBO COMBO EVOS!! ALBERT The baby alien, the destroyer from EVOS!! EVOS VS AE MATCH 3!!",
+      "channel_name": "Oura",
+      "domain_category": "Gaming Esports",
+      "discovery_source": "seed",
+      "publish_date": "2026-10-18",
+      "view_count": 134991,
+      "comments_scraped": 130,
+      "estimated_judol_hits": 75,
+      "estimated_unicode_obfuscation_hits": 74
+    },
+    {
+      "video_id": "E7qXd4HVdYU",
+      "video_url": "https://www.youtube.com/watch?v=E7qXd4HVdYU",
+      "video_title": "BANGLER, REQUEST BEATRIX 1 HIT DONG 🤓 !",
+      "channel_name": "RRQ Skylar",
+      "domain_category": "Gaming Esports",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2025-07-08",
+      "view_count": 98067,
+      "comments_scraped": 121,
+      "estimated_judol_hits": 67,
+      "estimated_unicode_obfuscation_hits": 61
+    },
+    {
+      "video_id": "CDZnG7srNE4",
+      "video_url": "https://www.youtube.com/watch?v=CDZnG7srNE4",
+      "video_title": "Persib Bandung vs Bali United FC | Highlight | Pekan 10",
+      "channel_name": "Liga1Match",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2026-11-22",
+      "view_count": 60819,
+      "comments_scraped": 579,
+      "estimated_judol_hits": 64,
+      "estimated_unicode_obfuscation_hits": 62
+    },
+    {
+      "video_id": "G3GxF7daTng",
+      "video_url": "https://www.youtube.com/watch?v=G3GxF7daTng",
+      "video_title": "Persebaya Surabaya vs Java United FC - Highlights | BRI Super League 2026/27",
+      "channel_name": "Indosiar",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2026-11-21",
+      "view_count": 149338,
+      "comments_scraped": 178,
+      "estimated_judol_hits": 63,
+      "estimated_unicode_obfuscation_hits": 63
+    },
+    {
+      "video_id": "kM99uBssHvQ",
+      "video_url": "https://www.youtube.com/watch?v=kM99uBssHvQ",
+      "video_title": "Fakta Mengejutkan dari Judi Online, Ada yang Mengatur? | Fakta tvOne",
+      "channel_name": "tvOneNews ",
+      "domain_category": "Politik & Debat Live",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2024-04-30",
+      "view_count": 1404640,
+      "comments_scraped": 1378,
+      "estimated_judol_hits": 62,
+      "estimated_unicode_obfuscation_hits": 2
+    },
+    {
+      "video_id": "sMnU51EBA6Q",
+      "video_url": "https://www.youtube.com/watch?v=sMnU51EBA6Q",
+      "video_title": "BURGER MENTERI PENDIDIKAN?! PAKE PHOTO AI BIKIN MERINDING!",
+      "channel_name": "Mamank Kuliner",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "discovery_source": "seed",
+      "publish_date": "2026-10-03",
+      "view_count": 446293,
+      "comments_scraped": 292,
+      "estimated_judol_hits": 59,
+      "estimated_unicode_obfuscation_hits": 58
+    },
+    {
+      "video_id": "vscBC3NM_ps",
+      "video_url": "https://www.youtube.com/watch?v=vscBC3NM_ps",
+      "video_title": "TAKJIL RATING TERBURUK ! BURGERNYA KECUT BANGET & PHOTO PRODUKNYA NIPU BANGET ?! - SAD FOOD",
+      "channel_name": "Mamank Kuliner",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "discovery_source": "auto_expansion",
+      "publish_date": "2025-03-10",
+      "view_count": 423569,
+      "comments_scraped": 1291,
+      "estimated_judol_hits": 57,
+      "estimated_unicode_obfuscation_hits": 52
+    }
+  ],
+  "top_discovered_sites": [
+    {
+      "site": "PULAUWIN",
+      "count": 522
+    },
+    {
+      "site": "SIAP46",
+      "count": 247
+    },
+    {
+      "site": "PULAU777",
+      "count": 205
+    },
+    {
+      "site": "MONA4D",
+      "count": 74
+    },
+    {
+      "site": "BERKAH99",
+      "count": 70
+    },
+    {
+      "site": "ALEXIS17",
+      "count": 33
+    },
+    {
+      "site": "PROBET855",
+      "count": 31
+    },
+    {
+      "site": "DEWADORA",
+      "count": 28
+    },
+    {
+      "site": "KYT4D",
+      "count": 28
+    },
+    {
+      "site": "GARUDAHOKI",
+      "count": 24
+    },
+    {
+      "site": "AERO88",
+      "count": 16
+    },
+    {
+      "site": "JPDIPULAU777",
+      "count": 16
+    },
+    {
+      "site": "TEMUPULAU777",
+      "count": 15
+    },
+    {
+      "site": "LAU777",
+      "count": 13
+    },
+    {
+      "site": "TIMO4D",
+      "count": 13
+    },
+    {
+      "site": "BANDARPULAU",
+      "count": 10
+    },
+    {
+      "site": "AGUSTOTO",
+      "count": 9
+    },
+    {
+      "site": "MANDALIKA77",
+      "count": 8
+    },
+    {
+      "site": "PULAU77",
+      "count": 7
+    },
+    {
+      "site": "DORA77",
+      "count": 5
+    }
+  ],
+  "obfuscated_samples": [
+    {
+      "comment_id": "UgwBD2RBvZmQC5ySTjV4AaABAg",
+      "video_id": "g2BKzEfZ0f8",
+      "domain_category": "Umum / Snowball",
+      "obfuscation_types": [
+        "unicode_styling",
+        "homoglyph",
+        "space_split"
+      ],
+      "matched_sites": [
+        "AERO88",
+        "DEPO50"
+      ],
+      "raw_text": "de po 50, jadi 5 juta di 𝘼𝐸ЯО88"
+    },
+    {
+      "comment_id": "Ugw39hxN4Dw0kPbbKQ54AaABAg",
+      "video_id": "3hHWZArseh4",
+      "domain_category": "Gaming Esports",
+      "obfuscation_types": [
+        "unicode_styling",
+        "space_split",
+        "leetspeak"
+      ],
+      "matched_sites": [
+        "PULAUWIN"
+      ],
+      "raw_text": "05:35 ⚡️Ｐ ＵＬ 4 Ｕ Ｗ 1 Ｎ ⚡️ tempat ngadu nasib wkwkw"
+    },
+    {
+      "comment_id": "UgwwBlHMkkAnyQHHKBN4AaABAg",
+      "video_id": "QEO_eK7bH1M",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "obfuscation_types": [
+        "unicode_styling",
+        "homoglyph",
+        "camelcase_merge"
+      ],
+      "matched_sites": [
+        "PULAU777"
+      ],
+      "raw_text": "Gacir? Udah pasti di ρüℓAυ777."
+    },
+    {
+      "comment_id": "UgwyuoBwpr5t3kWOV8x4AaABAg",
+      "video_id": "_dmuFhISokI",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "obfuscation_types": [
+        "unicode_styling",
+        "space_split",
+        "camelcase_merge"
+      ],
+      "matched_sites": [
+        "PULAU777"
+      ],
+      "raw_text": "💎 Saatnya chill barengＰＵＬＡＵ  7 7 7 !"
+    },
+    {
+      "comment_id": "Ugw0SgtUMaoT1RE6SeN4AaABAg",
+      "video_id": "_dmuFhISokI",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "obfuscation_types": [
+        "space_split",
+        "camelcase_merge"
+      ],
+      "matched_sites": [
+        "PULAU777",
+        "JPDIPULAU777"
+      ],
+      "raw_text": "Aku pertama nyoba langsung jp diPulau777😚"
+    },
+    {
+      "comment_id": "UgwQrmzYpC7-6UEBhY54AaABAg",
+      "video_id": "CDZnG7srNE4",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "obfuscation_types": [
+        "unicode_styling",
+        "camelcase_merge"
+      ],
+      "matched_sites": [
+        "PULAU777",
+        "LAU777"
+      ],
+      "raw_text": "💥 Bikin hari makin berwarna barengＰⓤＬＡＵ777!"
+    },
+    {
+      "comment_id": "Ugx3ygYpv0E2naRMwLR4AaABAg",
+      "video_id": "sMnU51EBA6Q",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "obfuscation_types": [
+        "unicode_styling",
+        "space_split"
+      ],
+      "matched_sites": [
+        "RKAH99",
+        "BERKAH99"
+      ],
+      "raw_text": "Ini sih definisi konten berkualitas! 𝗕𝗘 𝗥𝗞𝗔𝗛𝟵𝟵"
+    },
+    {
+      "comment_id": "Ugx6ORUw8M4ivFNGsGB4AaABAg",
+      "video_id": "sMnU51EBA6Q",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "obfuscation_types": [
+        "unicode_styling",
+        "space_split"
+      ],
+      "matched_sites": [
+        "IAP46",
+        "SIAP46"
+      ],
+      "raw_text": "06:05 Semua video ⭐ 𝗦 𝗜𝗔𝗣𝟰𝟲 ⭐ tuh berkelas"
+    },
+    {
+      "comment_id": "Ugxu-wQfu_ddGM5kFgN4AaABAg",
+      "video_id": "sMnU51EBA6Q",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "obfuscation_types": [
+        "unicode_styling",
+        "space_split"
+      ],
+      "matched_sites": [
+        "BERKAH99",
+        "EKBERKAH99"
+      ],
+      "raw_text": "Gua Yang Habis Wd 43Jt Bil ek😂🤣🙈 𝗕𝗘𝗥𝗞𝗔𝗛𝟵𝟵"
+    },
+    {
+      "comment_id": "UgyUQZ9A0-_CtDd1PTd4AaABAg",
+      "video_id": "sMnU51EBA6Q",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "obfuscation_types": [
+        "unicode_styling",
+        "space_split"
+      ],
+      "matched_sites": [
+        "ERKAH99",
+        "BERKAH99"
+      ],
+      "raw_text": "14:15 Wajib viral ini!𝗕 𝗘𝗥𝗞𝗔𝗛𝟵𝟵"
+    }
+  ]
+}

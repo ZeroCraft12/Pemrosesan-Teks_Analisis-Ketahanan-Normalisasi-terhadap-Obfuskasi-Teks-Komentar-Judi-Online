@@ -1,0 +1,1114 @@
+----------------------------------------------------------------------------------------
+LAPORAN LENGKAP SCRAPING TAMBAHAN (V2 EXTRA) & KURASI DATASET 30.000 BARIS
+----------------------------------------------------------------------------------------
+Waktu Pembuatan Laporan : 2026-11-23 12:27:54 WIB
+Judul Resmi Proyek      : Analisis Ketahanan Normalisasi Morfologi-Unicode terhadap
+                          Obfuskasi Teks Komentar Judi Daring: Komparasi TF-IDF
+                          N-Gram, FastText-BiLSTM, dan IndoBERT
+Mata Kuliah             : Pemrosesan Teks (Kode: 4920202030, Gasal 2026/2027)
+Program Studi / Instansi: S1 Sains Data, Universitas Negeri Surabaya (UNESA)
+Random Seed Terkunci    : 42
+Integritas File V1      : Zero-Overwrite Terjamin (True)
+Mode Integritas Raw     : 100% Verbatim Uncleaned pada kolom raw_text
+
+Artefak Output Tahap V2:
+  1. Skrip Pengumpul & Kurasi : src/01b_scrape_and_curate_v2.py
+  2. Suite Uji Unit V2        : tests/test_v2_curate.py
+  3. Raw Batch Tambahan       : data/raw/raw_youtube_comments_v2_extra.csv
+  4. Log Video Batch Tambahan : data/raw/source_videos_log_v2_extra.csv
+  5. Checkpoint V2            : data/raw/scraping_checkpoint_v2.json
+  6. Dataset Kurasi 30k       : data/interim/youtube_comments_curated_30k_v2.csv
+  7. Log Video Kurasi 30k     : data/interim/source_videos_log_curated_30k_v2.csv
+  8. Ringkasan JSON V2        : outputs/metrics/scraping_summary_v2.json
+  9. Workbook Excel V2        : outputs/metrics/scraping_summary_report_v2.xlsx
+ 10. Laporan Teks V2          : docs/laporan_scraping_dataset_raw_v2.txt
+
+----------------------------------------------------------------------------------------
+BAGIAN 1: KLARIFIKASI JENIS DATA (COMMENT SECTION VS LIVE CHAT)
+----------------------------------------------------------------------------------------
+  - Jenis Data Diambil : KOLOM KOMENTAR PUBLIK YOUTUBE (YouTube Comment Section),
+                         mencakup Top-Level Comment dan Reply comment.
+  - Urutan Pengambilan : Komentar terbaru (SORT_BY_RECENT), batas maks 1.000 per video
+                         pada batch v2_extra (dan 1.500 per video pada batch v1).
+  - BUKAN Live Chat    : Pipeline TIDAK mengambil Live Chat Replay. Untuk video arsip
+                         siaran langsung atau debat live, data tetap ditarik dari
+                         kolom komentar publik di bawah video VOD tersebut.
+
+----------------------------------------------------------------------------------------
+BAGIAN 2: STATISTIK RAW POOL GABUNGAN (V1 + V2_EXTRA)
+----------------------------------------------------------------------------------------
+  - Batch V1 (Untouched)   : video=106 | komentar=31.629 | est_judol=1.520 (4,81%) | est_obf=1.336
+  - Batch V2 Extra (Baru)  : video=93 | komentar=49.437 | est_judol=1.652 (3,34%) | est_obf=1.301
+  - Total Gabungan Raw Pool: video=199 | komentar=81.066 | est_judol=3.172 (3,91%) | est_obf=2.637
+  - Teks Mentah Unik Raw Pool : 75.299 | Duplikat Teks Dipertahankan: 5.767
+
+----------------------------------------------------------------------------------------
+BAGIAN 3: STRATEGI & STATISTIK DATASET KURASI DETERMINISTIK 30.000 BARIS
+----------------------------------------------------------------------------------------
+Kurasi memakai random.Random(42) untuk menjaga 100% kandidat judol beserta duplikat
+bot dan seluruh hard negative sulit, sambil memangkas filler non-judol berlebih:
+  - Total Baris Kurasi Unik (comment_id) : 30.000
+  - Video Terwakili (>= 1 komentar)      : 192
+    * Top-Level (is_reply=False)         : 22.730
+    * Reply     (is_reply=True)          : 7.270
+  - Teks Mentah Unik (raw_text)          : 27.685
+  - Duplikat Teks Bot Dipertahankan Utuh : 2.315
+  - Baris Mengandung ZWSP (\u200b)       : 2.167
+  - Baris Mengandung Non-ASCII / Emoji   : 12.666
+  - Komentar Pendek (1-5 karakter)       : 1.251
+  - Komentar Likes > 0                   : 6.631 (maks=16.000, rata-rata=3,30)
+  - Panjang Karakter : min=0, Q1=24,00, median=44,00, mean=69,55, Q3=77,00, P95=206,00, maks=5.341
+  - Jumlah Kata      : min=0, Q1=4,00, median=7,00, mean=11,42, Q3=13,00, P95=33,00, maks=821
+
+Rincian Partisi Tier Kurasi (seed=42):
+  - Tier 1 (Kandidat Judol, 100% dipertahankan)            : 3.172 (10,57%)
+  - Tier 2A (Hard Negatives: keyword/Unicode/homoglyph)    : 3.504
+  - Tier 2B (Hard Negatives: reply ZWSP + @username)       : 2.000
+  - Tier 3 (Komentar reguler, stratified sampling domain)  : 21.324
+
+Rincian Teknik Obfuskasi pada Dataset Kurasi 30k:
+  - unicode_styling     : 2.184
+  - space_split         : 525
+  - camelcase_merge     : 258
+  - leetspeak           : 140
+  - combining_marks     : 124
+  - homoglyph           : 62
+  - separator_split     : 3
+
+Perbandingan Distribusi Domain (Raw Pool Gabungan vs Kurasi 30k):
+  - Gaming Esports                 | Raw: vid= 77 kom=22.178 judol=1491 | 30k: vid= 76 kom= 8.275 judol=1491
+  - Kuliner & Hiburan Umum         | Raw: vid= 25 kom=14.335 judol= 525 | 30k: vid= 24 kom= 4.889 judol= 525
+  - Politik & Debat Live           | Raw: vid= 10 kom= 9.543 judol=  65 | 30k: vid= 10 kom= 3.613 judol=  65
+  - Sepak Bola & Podcast Olahraga  | Raw: vid= 47 kom=17.034 judol= 879 | 30k: vid= 47 kom= 7.005 judol= 879
+  - Umum / Snowball                | Raw: vid= 40 kom=17.976 judol= 212 | 30k: vid= 35 kom= 6.218 judol= 212
+
+Top 20 Nama Situs Judol Aktif pada Dataset Kurasi 30k:
+  PULAUWIN (1018), PULAU777 (294), SIAP46 (289), BERKAH99 (231), ALEXIS17 (201), MONA4D (121), MANDALIKA77 (108), PROBET855 (65), GARUDAHOKI (62), ULAU77 (53), DORA77 (48), DEWADORA (45), ROMWIN66 (33), SUGES4D (29), KYT4D (28), AERO88 (26), LAU777 (21), JPDIPULAU777 (17), TEMUPULAU777 (15), AGUSTOTO (15)
+
+----------------------------------------------------------------------------------------
+BAGIAN 4: DAFTAR VIDEO BATCH V2 EXTRA (93 VIDEO BARU)
+----------------------------------------------------------------------------------------
+[001] Video ID : VWSQhXbhGLg (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : PERSIB vs Bali United FC - Highlights | BRI Super League 2026/27
+      Channel  : Indosiar | Tgl: 2026-11-22 | Views: 185.585
+      Link URL : https://www.youtube.com/watch?v=VWSQhXbhGLg
+      Raw/30k  : Raw=239 (Judol=1, Obf=1) | Kurasi30k=100 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[002] Video ID : eQzFi3fEuNo (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : BUNG ROPAN: PERSIB INI MENTAL MONSTER, BALI UNITED KORBAN...
+      Channel  : Ruang Bola | Tgl: 2026-11-22 | Views: 65.710
+      Link URL : https://www.youtube.com/watch?v=eQzFi3fEuNo
+      Raw/30k  : Raw=139 (Judol=0, Obf=0) | Kurasi30k=43 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[003] Video ID : tSCwcBdvd68 (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : PENJUALNYA GABUT! JUAL CUMA 3 MENU DAN SIBUK NYABUTIN DURI IKAN
+      Channel  : Mamank Kuliner | Tgl: 2026-11-21 | Views: 90.949
+      Link URL : https://www.youtube.com/watch?v=tSCwcBdvd68
+      Raw/30k  : Raw=72 (Judol=1, Obf=1) | Kurasi30k=25 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[004] Video ID : kyKDJXa8Kws (auto_expansion | Gaming Esports)
+      Judul    : PERANG SAUDARA DIMULAI, SKYLAR BENER2 NGAMUK DI MATCH INI!! - RRQ vs ONIC Match 1
+      Channel  : Jonathan Liandi | Tgl: 2023-01-14 | Views: 1.613.768
+      Link URL : https://www.youtube.com/watch?v=kyKDJXa8Kws
+      Raw/30k  : Raw=415 (Judol=1, Obf=1) | Kurasi30k=147 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[005] Video ID : tmBZC5CcQDI (auto_expansion | Gaming Esports)
+      Judul    : EVOS REUNI beraksi LAGI 5 MAGE+5 FLAMESHOT+ 5 ITEM ROAM, inI yg KALIAN TUNGGU!!
+      Channel  : Oura | Tgl: 2020-03-24 | Views: 3.552.078
+      Link URL : https://www.youtube.com/watch?v=tmBZC5CcQDI
+      Raw/30k  : Raw=1000 (Judol=1, Obf=1) | Kurasi30k=311 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[006] Video ID : mHhKrzj1VP8 (auto_expansion | Gaming Esports)
+      Judul    : BAPAK CHOU DUNIA !! ORI NGAB !! ORi CUOKKK !!
+      Channel  : Donkey BAR BAR | Tgl: 2021-04-21 | Views: 369.319
+      Link URL : https://www.youtube.com/watch?v=mHhKrzj1VP8
+      Raw/30k  : Raw=733 (Judol=0, Obf=0) | Kurasi30k=197 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[007] Video ID : IenZwB2R8m8 (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : ANDY GARCIA PERTAMA KALI COBAIN SAD FOOD - MUNTAH BERJAMAAH GUYS - CEKERNYA BAU :( - SAD FOOD
+      Channel  : Mamank Kuliner | Tgl: 2022-11-10 | Views: 598.376
+      Link URL : https://www.youtube.com/watch?v=IenZwB2R8m8
+      Raw/30k  : Raw=636 (Judol=0, Obf=0) | Kurasi30k=191 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[008] Video ID : iooad5V63bU (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : GILA!! TANBOY KUN MAKAN CUMA 6 DETIK!!! TERNYATA ADA TRIKNYA!!
+      Channel  : Nex Carlos | Tgl: 2019-02-12 | Views: 23.682.184
+      Link URL : https://www.youtube.com/watch?v=iooad5V63bU
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=337 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[009] Video ID : qTeFMC0jy30 (auto_expansion | Gaming Esports)
+      Judul    : Main Bareng EVOS Jonathan Liandi - Mobile Legends
+      Channel  : Jess No Limit | Tgl: 2021-12-04 | Views: 458.834
+      Link URL : https://www.youtube.com/watch?v=qTeFMC0jy30
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=300 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[010] Video ID : 2AvHLSZl_ss (auto_expansion | Umum / Snowball)
+      Judul    : MINIMAL SEKALI DALAM HIDUP NONTON INI - Alur cerita film
+      Channel  : Mas papau | Tgl: 2025-05-12 | Views: 161.985
+      Link URL : https://www.youtube.com/watch?v=2AvHLSZl_ss
+      Raw/30k  : Raw=74 (Judol=0, Obf=0) | Kurasi30k=28 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[011] Video ID : XNAtez8LLaw (auto_expansion | Umum / Snowball)
+      Judul    : DJ DORA DORA X CHIKA LOKA FULL SONG SLOWED REVERB VERSI TIKTOK
+      Channel  : Alvin Fahrezi Musik | Tgl: 2025-05-10 | Views: 1.073.180
+      Link URL : https://www.youtube.com/watch?v=XNAtez8LLaw
+      Raw/30k  : Raw=61 (Judol=0, Obf=0) | Kurasi30k=22 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[012] Video ID : B97xB5ZH6BE (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : #suaratirta INI CERITAKU: PROGRESS DAN PENCAPAIAN BERLARI DI 2026
+      Channel  : Tirta PengPengPeng | Tgl: 2026-11-18 | Views: 149.172
+      Link URL : https://www.youtube.com/watch?v=B97xB5ZH6BE
+      Raw/30k  : Raw=57 (Judol=1, Obf=1) | Kurasi30k=13 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[013] Video ID : UD9BDlDJ6go (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : Isenmulang Kalteng FC vs Borneo FC Samarinda | Highlight | Pekan 10
+      Channel  : Liga1Match | Tgl: 2026-11-22 | Views: 60.839
+      Link URL : https://www.youtube.com/watch?v=UD9BDlDJ6go
+      Raw/30k  : Raw=104 (Judol=21, Obf=21) | Kurasi30k=59 (Judol=21, Obf=21)
+----------------------------------------------------------------------------------------
+[014] Video ID : R6wjlNk4T70 (auto_expansion | Gaming Esports)
+      Judul    : WANWAN ASAM URAT BISA MANIAC !
+      Channel  : RRQ Skylar | Tgl: 2025-07-07 | Views: 55.014
+      Link URL : https://www.youtube.com/watch?v=R6wjlNk4T70
+      Raw/30k  : Raw=188 (Judol=122, Obf=115) | Kurasi30k=162 (Judol=122, Obf=115)
+----------------------------------------------------------------------------------------
+[015] Video ID : I7mYPdq23sY (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : OFFSIDE DUO #375 : MOURINHO BAWA MADRID JINAKKAN BARCA CITY & CHELSEA TERJEGAL MU HILANG ARAH!
+      Channel  : OFFSIDE DUO | Tgl: 2026-10-27 | Views: 250.798
+      Link URL : https://www.youtube.com/watch?v=I7mYPdq23sY
+      Raw/30k  : Raw=1000 (Judol=11, Obf=11) | Kurasi30k=385 (Judol=11, Obf=11)
+----------------------------------------------------------------------------------------
+[016] Video ID : 9_q1-FyEkgQ (auto_expansion | Gaming Esports)
+      Judul    : TEAM LIQUID ID vs RRQ HOSHI | Regular Season Week 9 Day 2 | Game 3 | #MPLIDS14
+      Channel  : MPL Indonesia | Tgl: 2024-10-05 | Views: 1.807.132
+      Link URL : https://www.youtube.com/watch?v=9_q1-FyEkgQ
+      Raw/30k  : Raw=1000 (Judol=1, Obf=1) | Kurasi30k=300 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[017] Video ID : AnzmA82PwC8 (auto_expansion | Umum / Snowball)
+      Judul    : Sosok Pemeran Video Mesum 'Es Batu' 72 Detik Bikin Konten Hanya Untuk Bersenang-Senang
+      Channel  : Tribun Timur | Tgl: 2021-11-17 | Views: 6.468.189
+      Link URL : https://www.youtube.com/watch?v=AnzmA82PwC8
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=288 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[018] Video ID : DqDuG1ZdQGc (auto_expansion | Umum / Snowball)
+      Judul    : We're Building A Mexican GTR!
+      Channel  : ScrapLifeLee | Tgl: 2026-11-22 | Views: 229.093
+      Link URL : https://www.youtube.com/watch?v=DqDuG1ZdQGc
+      Raw/30k  : Raw=567 (Judol=3, Obf=3) | Kurasi30k=175 (Judol=3, Obf=3)
+----------------------------------------------------------------------------------------
+[019] Video ID : 6cZdRxKewJI (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : REVIEW NASI BAKAR RATING TERBURUK ! : HAMPIR 100RB TAPI DAPET PORSI NGEMIS ?! - SAD FOOD
+      Channel  : Mamank Kuliner | Tgl: 2025-04-12 | Views: 499.354
+      Link URL : https://www.youtube.com/watch?v=6cZdRxKewJI
+      Raw/30k  : Raw=1000 (Judol=24, Obf=24) | Kurasi30k=341 (Judol=24, Obf=24)
+----------------------------------------------------------------------------------------
+[020] Video ID : 4CyCBK3p8uQ (auto_expansion | Gaming Esports)
+      Judul    : EWC VITALITY VS FALCON PH GAME 3 !!! GAME SERU !!
+      Channel  : Donkey BAR BAR | Tgl: 2026-07-29 | Views: 13.619
+      Link URL : https://www.youtube.com/watch?v=4CyCBK3p8uQ
+      Raw/30k  : Raw=146 (Judol=0, Obf=0) | Kurasi30k=50 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[021] Video ID : BkhIPMguU3I (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : SADISSS!!! NEX CARLOS COBAIN KFC BALADO ALA TANBOY KUN (level low)
+      Channel  : tanboy kun | Tgl: 2019-05-15 | Views: 7.966.955
+      Link URL : https://www.youtube.com/watch?v=BkhIPMguU3I
+      Raw/30k  : Raw=1000 (Judol=1, Obf=1) | Kurasi30k=304 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[022] Video ID : CaXPuppy4z0 (auto_expansion | Politik & Debat Live)
+      Judul    : Sebelum Tewas di Tangan Suaminya Sendiri, PNS Cantik Sempat Unggah Video Seram
+      Channel  : Tribunnews | Tgl: 2017-09-04 | Views: 4.697.787
+      Link URL : https://www.youtube.com/watch?v=CaXPuppy4z0
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=330 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[023] Video ID : eNgVJwIi-JI (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : #suaratirta PERTANYAAN SEPUTAR KESEHATAN: BONGKAR MITOS, TEMUKAN FAKTANYA!
+      Channel  : Tirta PengPengPeng | Tgl: 2026-11-14 | Views: 195.081
+      Link URL : https://www.youtube.com/watch?v=eNgVJwIi-JI
+      Raw/30k  : Raw=95 (Judol=0, Obf=0) | Kurasi30k=26 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[024] Video ID : 5Bm47OMws-w (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : Rp60 TRILIUN BUAT PROPAGANDA?! Prof Gema Bahas Dugaan Operasi Jatuhkan Prabowo
+      Channel  : Gianluigich | Tgl: 2026-11-19 | Views: 225.140
+      Link URL : https://www.youtube.com/watch?v=5Bm47OMws-w
+      Raw/30k  : Raw=394 (Judol=15, Obf=11) | Kurasi30k=180 (Judol=15, Obf=11)
+----------------------------------------------------------------------------------------
+[025] Video ID : p-zw24PdNB4 (auto_expansion | Gaming Esports)
+      Judul    : Idola Bogeng Join Squad JessNoLimit, Auto Nantangin 1 VS 1 Gusion! -Mobile Legends | Jonathan Liandi
+      Channel  : Jonathan Liandi | Tgl: 2020-05-01 | Views: 1.926.199
+      Link URL : https://www.youtube.com/watch?v=p-zw24PdNB4
+      Raw/30k  : Raw=1000 (Judol=1, Obf=0) | Kurasi30k=325 (Judol=1, Obf=0)
+----------------------------------------------------------------------------------------
+[026] Video ID : lJkg5K1wDHY (auto_expansion | Umum / Snowball)
+      Judul    : Alexis - Kaulah Dihatiku (Official Music Video)
+      Channel  : Pelangi Records | Tgl: 2022-07-15 | Views: 513.811
+      Link URL : https://www.youtube.com/watch?v=lJkg5K1wDHY
+      Raw/30k  : Raw=245 (Judol=2, Obf=0) | Kurasi30k=68 (Judol=2, Obf=0)
+----------------------------------------------------------------------------------------
+[027] Video ID : caK5-qiyWk8 (auto_expansion | Gaming Esports)
+      Judul    : SAAT KIMMY KU DIBULLY, DISITU SAVAGE BERBUNYI !!
+      Channel  : RRQ Skylar | Tgl: 2025-07-06 | Views: 61.954
+      Link URL : https://www.youtube.com/watch?v=caK5-qiyWk8
+      Raw/30k  : Raw=212 (Judol=133, Obf=128) | Kurasi30k=176 (Judol=133, Obf=128)
+----------------------------------------------------------------------------------------
+[028] Video ID : mWlg_xGkqRU (auto_expansion | Umum / Snowball)
+      Judul    : Kompilasi Overpower - Doracimin
+      Channel  : Doracimin | Tgl: 2026-08-30 | Views: 2.005.914
+      Link URL : https://www.youtube.com/watch?v=mWlg_xGkqRU
+      Raw/30k  : Raw=935 (Judol=3, Obf=2) | Kurasi30k=281 (Judol=3, Obf=2)
+----------------------------------------------------------------------------------------
+[029] Video ID : DoqY9z0h21E (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : Isenmulang Kalteng FC vs Borneo FC Samarinda - Highlights | BRI Super League 2026/27
+      Channel  : Indosiar | Tgl: 2026-11-22 | Views: 57.977
+      Link URL : https://www.youtube.com/watch?v=DoqY9z0h21E
+      Raw/30k  : Raw=61 (Judol=15, Obf=15) | Kurasi30k=33 (Judol=15, Obf=15)
+----------------------------------------------------------------------------------------
+[030] Video ID : CgQY0uWifJk (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : YANG JUAL GILA BANGET!! BATAGOR FULL TENGGIRI MASA 20 RIBUAN?? HARUSNYA 100 RIBU 1 PCS GA SI?!
+      Channel  : Mamank Kuliner | Tgl: 2026-11-14 | Views: 429.609
+      Link URL : https://www.youtube.com/watch?v=CgQY0uWifJk
+      Raw/30k  : Raw=221 (Judol=42, Obf=7) | Kurasi30k=96 (Judol=42, Obf=7)
+----------------------------------------------------------------------------------------
+[031] Video ID : 33hvha7SQWM (auto_expansion | Umum / Snowball)
+      Judul    : TANPA PENGHUNI PULAU KOSONG PAPUA - SARMI ( FISHING & COOKING )
+      Channel  : ALE WILD | Tgl: 2023-06-01 | Views: 2.666.125
+      Link URL : https://www.youtube.com/watch?v=33hvha7SQWM
+      Raw/30k  : Raw=1000 (Judol=2, Obf=1) | Kurasi30k=320 (Judol=2, Obf=1)
+----------------------------------------------------------------------------------------
+[032] Video ID : cf1HO-AWi5I (auto_expansion | Gaming Esports)
+      Judul    : FREYA TEMBOK VIRAL!! IZIN TAMPIL!!!
+      Channel  : Skylar | Tgl: 2026-03-05 | Views: 63.056
+      Link URL : https://www.youtube.com/watch?v=cf1HO-AWi5I
+      Raw/30k  : Raw=82 (Judol=0, Obf=0) | Kurasi30k=27 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[033] Video ID : GnQtP4Gz6-8 (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : JUS TALK #603 : POLEMIK PSSI VS FFI
+      Channel  : Justinus Lhaksana | Tgl: 2026-11-06 | Views: 70.332
+      Link URL : https://www.youtube.com/watch?v=GnQtP4Gz6-8
+      Raw/30k  : Raw=99 (Judol=1, Obf=1) | Kurasi30k=41 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[034] Video ID : _1y8Q2jdthg (auto_expansion | Gaming Esports)
+      Judul    : DAPET SKIN GRATIS!!  Spongebob x Mobile Legends! - Mobile Legends Indonesia
+      Channel  : Donkey BAR BAR | Tgl: 2025-12-06 | Views: 18.256
+      Link URL : https://www.youtube.com/watch?v=_1y8Q2jdthg
+      Raw/30k  : Raw=50 (Judol=0, Obf=0) | Kurasi30k=12 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[035] Video ID : SmkoB66EmrU (auto_expansion | Gaming Esports)
+      Judul    : RAJA CLAUDE INDONESIA DI KASI CLAUDE?? SKYLAR GAADA OBAT SIH CLAUDENYA!! RRQ VS AURA MATCH 2
+      Channel  : Oura | Tgl: 2023-07-14 | Views: 1.418.003
+      Link URL : https://www.youtube.com/watch?v=SmkoB66EmrU
+      Raw/30k  : Raw=482 (Judol=3, Obf=1) | Kurasi30k=187 (Judol=3, Obf=1)
+----------------------------------------------------------------------------------------
+[036] Video ID : BnLOIORqleg (auto_expansion | Umum / Snowball)
+      Judul    : 7777777 || HORROR MOVIE SAKURA SCHOOL SIMULATOR
+      Channel  : Resty Channel | Tgl: 2025-04-06 | Views: 5.300.571
+      Link URL : https://www.youtube.com/watch?v=BnLOIORqleg
+      Raw/30k  : Raw=1000 (Judol=2, Obf=2) | Kurasi30k=311 (Judol=2, Obf=2)
+----------------------------------------------------------------------------------------
+[037] Video ID : x8ciK2cmFeY (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : #suaratirta MEMBEDAH MITOS, MENGUNGKAP FAKTA: JAWABAN PERTANYAAN NETIZEN
+      Channel  : Tirta PengPengPeng | Tgl: 2026-11-09 | Views: 270.780
+      Link URL : https://www.youtube.com/watch?v=x8ciK2cmFeY
+      Raw/30k  : Raw=188 (Judol=0, Obf=0) | Kurasi30k=54 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[038] Video ID : kbbRq4j6uok (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : Gibran mundur, oligarki bertarung?! Detektif Astral baca kubu Jokowi–Prabowo | Amanya Podcast
+      Channel  : Gianluigich | Tgl: 2026-11-17 | Views: 485.832
+      Link URL : https://www.youtube.com/watch?v=kbbRq4j6uok
+      Raw/30k  : Raw=1000 (Judol=2, Obf=1) | Kurasi30k=356 (Judol=2, Obf=1)
+----------------------------------------------------------------------------------------
+[039] Video ID : JkhImG4eu6M (auto_expansion | Gaming Esports)
+      Judul    : BAIM PAKAI LESLEY SKIN LEGEND CARRY THE GAME! | Donkey Bar Bar
+      Channel  : Donkey BAR BAR | Tgl: 2020-05-07 | Views: 149.147
+      Link URL : https://www.youtube.com/watch?v=JkhImG4eu6M
+      Raw/30k  : Raw=495 (Judol=0, Obf=0) | Kurasi30k=138 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[040] Video ID : db6udedeucg (auto_expansion | Gaming Esports)
+      Judul    : KITA COBA COMBO GILA BEATRIX DAN AKAI !
+      Channel  : RRQ Skylar | Tgl: 2025-07-05 | Views: 44.696
+      Link URL : https://www.youtube.com/watch?v=db6udedeucg
+      Raw/30k  : Raw=113 (Judol=50, Obf=50) | Kurasi30k=69 (Judol=50, Obf=50)
+----------------------------------------------------------------------------------------
+[041] Video ID : z71Kn8jZnH8 (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : "MAHAL NO.1, KUALITAS NO.2" - BASO ACI RATING RENDAH SUPER PELIT ?! - SAD FOOD
+      Channel  : Mamank Kuliner | Tgl: 2023-02-25 | Views: 1.412.877
+      Link URL : https://www.youtube.com/watch?v=z71Kn8jZnH8
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=317 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[042] Video ID : PtXZ84z1TPQ (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : AKHIRNYA MUKBANG GUDEG MERCONNYA NEX CARLOS!!
+      Channel  : tanboy kun | Tgl: 2024-05-28 | Views: 5.646.490
+      Link URL : https://www.youtube.com/watch?v=PtXZ84z1TPQ
+      Raw/30k  : Raw=1000 (Judol=10, Obf=1) | Kurasi30k=296 (Judol=10, Obf=1)
+----------------------------------------------------------------------------------------
+[043] Video ID : IycRNjCfMW8 (auto_expansion | Umum / Snowball)
+      Judul    : Perang Sarung Season 2 Part 1 - Animasi Doracimin
+      Channel  : Doracimin | Tgl: 2024-03-25 | Views: 5.927.847
+      Link URL : https://www.youtube.com/watch?v=IycRNjCfMW8
+      Raw/30k  : Raw=1000 (Judol=1, Obf=1) | Kurasi30k=318 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[044] Video ID : 1Ipp0ZEpP7o (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : ES TEH ADA MUNTAHAN?! USUS BAU DAN NASI UDUKNYA SCAM?! - SAD FOOD
+      Channel  : Mamank Kuliner | Tgl: 2026-11-12 | Views: 331.935
+      Link URL : https://www.youtube.com/watch?v=1Ipp0ZEpP7o
+      Raw/30k  : Raw=282 (Judol=34, Obf=34) | Kurasi30k=104 (Judol=34, Obf=34)
+----------------------------------------------------------------------------------------
+[045] Video ID : yZGu_fdVnw8 (auto_expansion | Politik & Debat Live)
+      Judul    : Projo: Dia Punya Bukti Apa Nuduh Ijazah Itu Palsu? | Catatan Demokrasi tvOne
+      Channel  : tvOneNews  | Tgl: 2026-07-07 | Views: 156.690
+      Link URL : https://www.youtube.com/watch?v=yZGu_fdVnw8
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=321 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[046] Video ID : iI7rTRwl6vw (auto_expansion | Gaming Esports)
+      Judul    : 5 Harapan Bangsa 🇮🇩 Meta 5 Assassin - Mobile Legends
+      Channel  : Jess No Limit | Tgl: 2020-03-25 | Views: 8.854.921
+      Link URL : https://www.youtube.com/watch?v=iI7rTRwl6vw
+      Raw/30k  : Raw=1000 (Judol=2, Obf=1) | Kurasi30k=334 (Judol=2, Obf=1)
+----------------------------------------------------------------------------------------
+[047] Video ID : -5rlFUa4pJw (auto_expansion | Umum / Snowball)
+      Judul    : DAPAT 500 JUTA DALAM SEKEJAP!! ENDINGNYA..
+      Channel  : Realis | Tgl: 2025-04-05 | Views: 569.679
+      Link URL : https://www.youtube.com/watch?v=-5rlFUa4pJw
+      Raw/30k  : Raw=1000 (Judol=67, Obf=4) | Kurasi30k=687 (Judol=67, Obf=4)
+----------------------------------------------------------------------------------------
+[048] Video ID : nwPr2bnlBvo (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : #SACTALKS NGOBROL BERSAMA DIBALIK LAYAR BRAND "SUVS": WAHYU NUGRAHA!
+      Channel  : Tirta PengPengPeng | Tgl: 2026-11-05 | Views: 141.412
+      Link URL : https://www.youtube.com/watch?v=nwPr2bnlBvo
+      Raw/30k  : Raw=95 (Judol=0, Obf=0) | Kurasi30k=35 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[049] Video ID : Bv0o_uPIsK8 (auto_expansion | Gaming Esports)
+      Judul    : GRANGER BANGLER MANIAC DI BASE MUSUH !!
+      Channel  : RRQ Skylar | Tgl: 2025-06-07 | Views: 84.614
+      Link URL : https://www.youtube.com/watch?v=Bv0o_uPIsK8
+      Raw/30k  : Raw=220 (Judol=48, Obf=29) | Kurasi30k=115 (Judol=48, Obf=29)
+----------------------------------------------------------------------------------------
+[050] Video ID : 8F2nRjzZmsg (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : Percaya Karma! Coach Justin Blak-Blakan Cerita! #KPODS
+      Channel  : KaisarTV | Tgl: 2025-12-05 | Views: 223.632
+      Link URL : https://www.youtube.com/watch?v=8F2nRjzZmsg
+      Raw/30k  : Raw=312 (Judol=0, Obf=0) | Kurasi30k=101 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[051] Video ID : _ag_x7mA7tI (auto_expansion | Gaming Esports)
+      Judul    : INI SKYLAR APA YA , BETRIX 17 KILL GILA INI!! RRQ VS ONIC MATCH 1 BO 5
+      Channel  : Oura | Tgl: 2023-01-14 | Views: 1.659.483
+      Link URL : https://www.youtube.com/watch?v=_ag_x7mA7tI
+      Raw/30k  : Raw=462 (Judol=2, Obf=2) | Kurasi30k=142 (Judol=2, Obf=2)
+----------------------------------------------------------------------------------------
+[052] Video ID : 9N-Zpdo7uF4 (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : GAK WAJAR!! BAKMI PAKE SATE KULIT GEDE + DAGING BAKAR!! RATING TINGGI TAPI WORTH IT GAK NIH?!
+      Channel  : Mamank Kuliner | Tgl: 2026-11-10 | Views: 219.577
+      Link URL : https://www.youtube.com/watch?v=9N-Zpdo7uF4
+      Raw/30k  : Raw=106 (Judol=18, Obf=18) | Kurasi30k=49 (Judol=18, Obf=18)
+----------------------------------------------------------------------------------------
+[053] Video ID : zEGLr-58yj8 (auto_expansion | Gaming Esports)
+      Judul    : Kekompakan EVOS REUNI yang menggila, BIKIN TERHARU ngelihat nya!!
+      Channel  : Oura | Tgl: 2020-02-13 | Views: 1.044.299
+      Link URL : https://www.youtube.com/watch?v=zEGLr-58yj8
+      Raw/30k  : Raw=598 (Judol=2, Obf=2) | Kurasi30k=186 (Judol=2, Obf=2)
+----------------------------------------------------------------------------------------
+[054] Video ID : graHK4Yvsgs (auto_expansion | Umum / Snowball)
+      Judul    : Dunia Sulap Part 2
+      Channel  : Doracimin | Tgl: 2022-01-12 | Views: 1.151.034
+      Link URL : https://www.youtube.com/watch?v=graHK4Yvsgs
+      Raw/30k  : Raw=644 (Judol=0, Obf=0) | Kurasi30k=192 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[055] Video ID : dOzt6fHY8Tw (auto_expansion | Gaming Esports)
+      Judul    : MAIN SAMA DONKEY JR??LAND OF DAWN PUN RATA SAMA JAYSON MAX BAR BAR!!!
+      Channel  : Donkey BAR BAR | Tgl: 2019-05-24 | Views: 351.948
+      Link URL : https://www.youtube.com/watch?v=dOzt6fHY8Tw
+      Raw/30k  : Raw=840 (Judol=0, Obf=0) | Kurasi30k=241 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[056] Video ID : aUDe-VIvKZk (auto_expansion | Umum / Snowball)
+      Judul    : CG KOLABORASI GARUDA KHAGESWARA X ALFFY REV | Honor of Kings Indonesia
+      Channel  : Honor of Kings Indonesia | Tgl: 2025-10-22 | Views: 300.446
+      Link URL : https://www.youtube.com/watch?v=aUDe-VIvKZk
+      Raw/30k  : Raw=211 (Judol=0, Obf=0) | Kurasi30k=66 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[057] Video ID : BsHKSibl4Xw (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : NYAMPERIN TANBOY KUN BUAT NANTANGIN LOMBA MAKAN MIE?? | feat. @tanboykun
+      Channel  : Nex Carlos | Tgl: 2023-11-10 | Views: 1.772.017
+      Link URL : https://www.youtube.com/watch?v=BsHKSibl4Xw
+      Raw/30k  : Raw=654 (Judol=1, Obf=1) | Kurasi30k=191 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[058] Video ID : hU25pUHusWY (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : #ngopenk CERITA AMBISI MENJADI PELARI SEKALIGUS PEDAGANG BUAH BERSAMA BEJO MUHAJIR!
+      Channel  : Tirta PengPengPeng | Tgl: 2026-10-30 | Views: 549.861
+      Link URL : https://www.youtube.com/watch?v=hU25pUHusWY
+      Raw/30k  : Raw=673 (Judol=37, Obf=36) | Kurasi30k=229 (Judol=37, Obf=36)
+----------------------------------------------------------------------------------------
+[059] Video ID : oUTZbMRLsgg (auto_expansion | Politik & Debat Live)
+      Judul    : [LIVE] Jokowi Bersaksi, Roy-Tifa Siap Beraksi | Catatan Demokrasi tvOne
+      Channel  : tvOneNews  | Tgl: 2026-11-03 | Views: 97.318
+      Link URL : https://www.youtube.com/watch?v=oUTZbMRLsgg
+      Raw/30k  : Raw=209 (Judol=0, Obf=0) | Kurasi30k=75 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[060] Video ID : mdYSeki5d9U (auto_expansion | Gaming Esports)
+      Judul    : Jessnolimit Marah Dibilang RW & Momen Seru MPL! - EMPACTION #201
+      Channel  : Jonathan Liandi | Tgl: 2025-03-10 | Views: 662.352
+      Link URL : https://www.youtube.com/watch?v=mdYSeki5d9U
+      Raw/30k  : Raw=923 (Judol=131, Obf=90) | Kurasi30k=365 (Judol=131, Obf=90)
+----------------------------------------------------------------------------------------
+[061] Video ID : 5nROzifc_fQ (auto_expansion | Umum / Snowball)
+      Judul    : Gw Membuat Chest Raksasa Berisi Semua Biome Di Minecraft Survival
+      Channel  : Npc707 | Tgl: 2022-12-05 | Views: 9.127.540
+      Link URL : https://www.youtube.com/watch?v=5nROzifc_fQ
+      Raw/30k  : Raw=1000 (Judol=3, Obf=2) | Kurasi30k=309 (Judol=3, Obf=2)
+----------------------------------------------------------------------------------------
+[062] Video ID : sCrEJH5wlq8 (auto_expansion | Gaming Esports)
+      Judul    : MANIAC BLAZING DUET FROM SKYLAAAAAR !
+      Channel  : RRQ Skylar | Tgl: 2025-06-05 | Views: 92.593
+      Link URL : https://www.youtube.com/watch?v=sCrEJH5wlq8
+      Raw/30k  : Raw=144 (Judol=49, Obf=13) | Kurasi30k=85 (Judol=49, Obf=13)
+----------------------------------------------------------------------------------------
+[063] Video ID : kebLzfViC6c (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : BUNG HARPA KUPAS KASUS SHAYNE: ADA FRAMING BENTURIN STY VS COACH JH DI TIMNAS? PADAHAL...
+      Channel  : Ruang Bola | Tgl: 2026-11-17 | Views: 61.636
+      Link URL : https://www.youtube.com/watch?v=kebLzfViC6c
+      Raw/30k  : Raw=142 (Judol=0, Obf=0) | Kurasi30k=51 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[064] Video ID : 5U7tfGfw1qk (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : ABIS GUE REVIEW LANGSUNG TUTUP?! BAKSO MALANG TANPA RATING PHOTO PAKE AI, MERINDING BANGET!!
+      Channel  : Mamank Kuliner | Tgl: 2026-11-07 | Views: 295.228
+      Link URL : https://www.youtube.com/watch?v=5U7tfGfw1qk
+      Raw/30k  : Raw=171 (Judol=1, Obf=1) | Kurasi30k=55 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[065] Video ID : vsqofxIe_rQ (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : Persebaya Surabaya vs Java United | Highlight | Pekan 10
+      Channel  : Liga1Match | Tgl: 2026-11-21 | Views: 59.744
+      Link URL : https://www.youtube.com/watch?v=vsqofxIe_rQ
+      Raw/30k  : Raw=71 (Judol=2, Obf=2) | Kurasi30k=27 (Judol=2, Obf=2)
+----------------------------------------------------------------------------------------
+[066] Video ID : wBDzZQko6JM (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : GBK BERGEMURUH! Momen Dramatis Persija Taklukkan Persib | Extra Time
+      Channel  : Persija Jakarta | Tgl: 2026-09-14 | Views: 710.433
+      Link URL : https://www.youtube.com/watch?v=wBDzZQko6JM
+      Raw/30k  : Raw=1000 (Judol=140, Obf=130) | Kurasi30k=447 (Judol=140, Obf=130)
+----------------------------------------------------------------------------------------
+[067] Video ID : dnlXu-6Ny3s (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : OFFSIDE DUO #379 : POCHETTINO BUKAN SOLUSI MU? 10 PEMAIN INGGRIS MENANG, REVOLUSI ITALIA BUTUH WAKTU
+      Channel  : OFFSIDE DUO | Tgl: 2026-11-17 | Views: 211.021
+      Link URL : https://www.youtube.com/watch?v=dnlXu-6Ny3s
+      Raw/30k  : Raw=421 (Judol=8, Obf=8) | Kurasi30k=161 (Judol=8, Obf=8)
+----------------------------------------------------------------------------------------
+[068] Video ID : OXr9HwyYqaI (auto_expansion | Gaming Esports)
+      Judul    : ONIC vs RRQ HOSHI | Regular Season Week 6 Day 3 | Game 1 | #MPLIDS16
+      Channel  : MPL Indonesia | Tgl: 2025-09-28 | Views: 2.290.369
+      Link URL : https://www.youtube.com/watch?v=OXr9HwyYqaI
+      Raw/30k  : Raw=902 (Judol=44, Obf=44) | Kurasi30k=353 (Judol=44, Obf=44)
+----------------------------------------------------------------------------------------
+[069] Video ID : zpPNX0me8Hk (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : #suaratirta MENJAWAB PERTANYAAN NETIZEN TENTANG MITOS DAN FAKTA KESEHATAN YANG BEREDAR!
+      Channel  : Tirta PengPengPeng | Tgl: 2026-10-26 | Views: 367.957
+      Link URL : https://www.youtube.com/watch?v=zpPNX0me8Hk
+      Raw/30k  : Raw=190 (Judol=0, Obf=0) | Kurasi30k=55 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[070] Video ID : VayOkC0rUMs (auto_expansion | Gaming Esports)
+      Judul    : GEDOR GH EVOS !! Langsung Kita Ajakin Makan Satu Evos !!
+      Channel  : Oura | Tgl: 2021-09-08 | Views: 4.418.389
+      Link URL : https://www.youtube.com/watch?v=VayOkC0rUMs
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=297 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[071] Video ID : CZcjHE-Kv4w (auto_expansion | Gaming Esports)
+      Judul    : NIATNYA NGETROLL JADI SPRTI TUTURUUU..KETEMUNYA NV SINGAPORE!!!JUEMB00TTT
+      Channel  : Donkey BAR BAR | Tgl: 2019-09-18 | Views: 254.825
+      Link URL : https://www.youtube.com/watch?v=CZcjHE-Kv4w
+      Raw/30k  : Raw=227 (Judol=0, Obf=0) | Kurasi30k=82 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[072] Video ID : Rx8ptipa1q0 (auto_expansion | Gaming Esports)
+      Judul    : SAVAGE DI BASE MUSUH DENGAN RENNER APATHY FROM SKYLAR !!
+      Channel  : RRQ Skylar | Tgl: 2025-06-03 | Views: 72.948
+      Link URL : https://www.youtube.com/watch?v=Rx8ptipa1q0
+      Raw/30k  : Raw=178 (Judol=109, Obf=104) | Kurasi30k=140 (Judol=109, Obf=104)
+----------------------------------------------------------------------------------------
+[073] Video ID : of_DAFt8HE8 (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : MAKANAN DI RESTO INI ANEH SEMUA ! CHICKEN CORDON BLEUNYA GAK FRESH ?! - SAD FOOD
+      Channel  : Mamank Kuliner | Tgl: 2023-02-09 | Views: 1.210.666
+      Link URL : https://www.youtube.com/watch?v=of_DAFt8HE8
+      Raw/30k  : Raw=1000 (Judol=0, Obf=0) | Kurasi30k=311 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[074] Video ID : dhpTWe6J1mg (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : KENAPA STY DI PERSIJA LEBIH ATTACK DARIPADA TIMNAS, MALIK WILDAN:  BISA JUARA ASALKAN...
+      Channel  : Ruang Bola | Tgl: 2026-11-14 | Views: 23.088
+      Link URL : https://www.youtube.com/watch?v=dhpTWe6J1mg
+      Raw/30k  : Raw=51 (Judol=0, Obf=0) | Kurasi30k=17 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[075] Video ID : R5IkkCP9vFk (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : NANTANGIN TANBOY KUN LAGI, ADU CEPET MAKAN BAKMI!!
+      Channel  : Nex Carlos | Tgl: 2024-05-14 | Views: 1.861.021
+      Link URL : https://www.youtube.com/watch?v=R5IkkCP9vFk
+      Raw/30k  : Raw=827 (Judol=10, Obf=1) | Kurasi30k=254 (Judol=10, Obf=1)
+----------------------------------------------------------------------------------------
+[076] Video ID : uXo5QfI4NNE (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : MAAF! GUE CUMA JUJUR SOAL BAKSO GACOAN INI! MENDING JUAL MIE AJA?!!
+      Channel  : Mamank Kuliner | Tgl: 2026-11-05 | Views: 1.035.279
+      Link URL : https://www.youtube.com/watch?v=uXo5QfI4NNE
+      Raw/30k  : Raw=457 (Judol=86, Obf=86) | Kurasi30k=216 (Judol=86, Obf=86)
+----------------------------------------------------------------------------------------
+[077] Video ID : dwBSlOnaUF0 (auto_expansion | Politik & Debat Live)
+      Judul    : Denny Indrayana: Saya Tidak Pernah Dengar UGM Sebut Ijazah Jokowi Asli | Catatan Demokrasi
+      Channel  : tvOneNews  | Tgl: 2025-12-02 | Views: 1.068.787
+      Link URL : https://www.youtube.com/watch?v=dwBSlOnaUF0
+      Raw/30k  : Raw=1000 (Judol=1, Obf=1) | Kurasi30k=297 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[078] Video ID : cevmLj5Nf4U (auto_expansion | Umum / Snowball)
+      Judul    : Ketika Dunia Terbalik - Animasi Doracimin
+      Channel  : Doracimin | Tgl: 2023-09-11 | Views: 1.668.504
+      Link URL : https://www.youtube.com/watch?v=cevmLj5Nf4U
+      Raw/30k  : Raw=363 (Judol=0, Obf=0) | Kurasi30k=108 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[079] Video ID : uHvosFCXYZs (auto_expansion | Gaming Esports)
+      Judul    : Top Global YSS Lawan Brandon Kent - Mobile Legends
+      Channel  : Jess No Limit | Tgl: 2021-06-17 | Views: 5.870.857
+      Link URL : https://www.youtube.com/watch?v=uHvosFCXYZs
+      Raw/30k  : Raw=1000 (Judol=1, Obf=1) | Kurasi30k=314 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[080] Video ID : bRaikjmZUkU (auto_expansion | Gaming Esports)
+      Judul    : CLAUDE EL REHAT IZIN TAMPIL !!
+      Channel  : Skylar | Tgl: 2026-02-28 | Views: 126.793
+      Link URL : https://www.youtube.com/watch?v=bRaikjmZUkU
+      Raw/30k  : Raw=54 (Judol=0, Obf=0) | Kurasi30k=18 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[081] Video ID : hGxJEfGiHj0 (auto_expansion | Umum / Snowball)
+      Judul    : Momen ARIEL NOAH & BCL Video Call😍
+      Channel  : Royyan Hidayatullah | Tgl: 2021-11-22 | Views: 470.920
+      Link URL : https://www.youtube.com/watch?v=hGxJEfGiHj0
+      Raw/30k  : Raw=224 (Judol=0, Obf=0) | Kurasi30k=70 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[082] Video ID : ZTcxpJ9Mb2w (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : #ngopenk YANG ADA DI KEPALA, YANG ADA DI HATI: BINCANG BERSAMA dr. ANDREAS KURNIAWAN, Sp. KJ.
+      Channel  : Tirta PengPengPeng | Tgl: 2026-10-22 | Views: 1.389.140
+      Link URL : https://www.youtube.com/watch?v=ZTcxpJ9Mb2w
+      Raw/30k  : Raw=928 (Judol=1, Obf=1) | Kurasi30k=297 (Judol=1, Obf=1)
+----------------------------------------------------------------------------------------
+[083] Video ID : eKYJueuxL3k (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : PERSIJA + PERSIB MENANG, A1 BUNG HARPA: EITS... SEPERTINYA IZIN GBK AMAN, TAPI..
+      Channel  : Ruang Publik | Tgl: 2026-09-08 | Views: 69.698
+      Link URL : https://www.youtube.com/watch?v=eKYJueuxL3k
+      Raw/30k  : Raw=154 (Judol=0, Obf=0) | Kurasi30k=74 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[084] Video ID : yS3mgX4sKtE (auto_expansion | Umum / Snowball)
+      Judul    : Gw Membuat Kebun Binatang Berisi Semua Hewan Di Minecraft Survival
+      Channel  : Npc707 | Tgl: 2023-12-20 | Views: 21.140.782
+      Link URL : https://www.youtube.com/watch?v=yS3mgX4sKtE
+      Raw/30k  : Raw=1000 (Judol=1, Obf=0) | Kurasi30k=306 (Judol=1, Obf=0)
+----------------------------------------------------------------------------------------
+[085] Video ID : l-TEfrTB3Pw (auto_expansion | Gaming Esports)
+      Judul    : SAVAGE JANGAN DICARI, TAPI DIKEJAR
+      Channel  : RRQ Skylar | Tgl: 2025-06-01 | Views: 82.157
+      Link URL : https://www.youtube.com/watch?v=l-TEfrTB3Pw
+      Raw/30k  : Raw=161 (Judol=77, Obf=65) | Kurasi30k=106 (Judol=77, Obf=65)
+----------------------------------------------------------------------------------------
+[086] Video ID : EkfzVjLD0us (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : 🔴 [LIVE] THE PANGERAN AND JUSTIN SHOW #45
+      Channel  : Justinus Lhaksana | Tgl: 2026-11-09 | Views: 222.843
+      Link URL : https://www.youtube.com/watch?v=EkfzVjLD0us
+      Raw/30k  : Raw=181 (Judol=8, Obf=5) | Kurasi30k=79 (Judol=8, Obf=5)
+----------------------------------------------------------------------------------------
+[087] Video ID : KmH-SgI8CTw (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul    : CARA GILA TOLIC UBAH PERSIB, MALIK WILDAN: JUARA PASTI, SALAH SATU DARI 4 KOMPETISI..
+      Channel  : Ruang Bola | Tgl: 2026-11-13 | Views: 47.733
+      Link URL : https://www.youtube.com/watch?v=KmH-SgI8CTw
+      Raw/30k  : Raw=52 (Judol=0, Obf=0) | Kurasi30k=14 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[088] Video ID : rpmzfBA1ygk (auto_expansion | Gaming Esports)
+      Judul    : NABRAK JURAGAN, TAPI SEMUA GERAKAN BISA KEBACA!
+      Channel  : RRQ Skylar | Tgl: 2025-03-25 | Views: 1.617.502
+      Link URL : https://www.youtube.com/watch?v=rpmzfBA1ygk
+      Raw/30k  : Raw=1000 (Judol=190, Obf=135) | Kurasi30k=525 (Judol=190, Obf=135)
+----------------------------------------------------------------------------------------
+[089] Video ID : K4QcXJQ9jN0 (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : GAK ADA OTAK! AYCE 15 RIBUAN ?! KAYAK APAAN EMANG?!
+      Channel  : Mamank Kuliner | Tgl: 2026-11-03 | Views: 244.004
+      Link URL : https://www.youtube.com/watch?v=K4QcXJQ9jN0
+      Raw/30k  : Raw=108 (Judol=31, Obf=31) | Kurasi30k=59 (Judol=31, Obf=31)
+----------------------------------------------------------------------------------------
+[090] Video ID : 9C6KhnBxw1o (auto_expansion | Gaming Esports)
+      Judul    : Charity Match M1 VS M4!! WWW.OURASTORE.COM
+      Channel  : Oura | Tgl: 2026-09-16 | Views: 1.244.853
+      Link URL : https://www.youtube.com/watch?v=9C6KhnBxw1o
+      Raw/30k  : Raw=183 (Judol=0, Obf=0) | Kurasi30k=61 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[091] Video ID : v5P7aULXrRU (auto_expansion | Umum / Snowball)
+      Judul    : Kompilasi Dunia Isekai - Animasi Doracimin
+      Channel  : Doracimin | Tgl: 2024-04-18 | Views: 7.478.061
+      Link URL : https://www.youtube.com/watch?v=v5P7aULXrRU
+      Raw/30k  : Raw=1000 (Judol=3, Obf=1) | Kurasi30k=307 (Judol=3, Obf=1)
+----------------------------------------------------------------------------------------
+[092] Video ID : rSndaPh12Og (auto_expansion | Gaming Esports)
+      Judul    : COMBO DONKEY X EMPEROR IS BACK!! PAKAI HERO YANG JARANG DIPICK DIRANKED TETEP OP!!! FT. B1AW4K BATAM
+      Channel  : Donkey BAR BAR | Tgl: 2020-01-10 | Views: 563.139
+      Link URL : https://www.youtube.com/watch?v=rSndaPh12Og
+      Raw/30k  : Raw=940 (Judol=0, Obf=0) | Kurasi30k=268 (Judol=0, Obf=0)
+----------------------------------------------------------------------------------------
+[093] Video ID : RS80sgugAcY (auto_expansion | Kuliner & Hiburan Umum)
+      Judul    : MUKBANG DI REPUBLIK SEAFOOD NEX CARLOS!!
+      Channel  : tanboy kun | Tgl: 2025-04-08 | Views: 2.995.911
+      Link URL : https://www.youtube.com/watch?v=RS80sgugAcY
+      Raw/30k  : Raw=976 (Judol=75, Obf=51) | Kurasi30k=412 (Judol=75, Obf=51)
+----------------------------------------------------------------------------------------
+
+BAGIAN 5: RINGKASAN SEMUA 192 VIDEO DALAM DATASET KURASI 30K
+----------------------------------------------------------------------------------------
+[001] 3hHWZArseh4 [v1 | seed | Gaming Esports] kom30k=151 judol=45 obf=33 | https://www.youtube.com/watch?v=3hHWZArseh4
+      Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+[002] y5DaCw0yzgI [v1 | seed | Gaming Esports] kom30k=41 judol=25 obf=25 | https://www.youtube.com/watch?v=y5DaCw0yzgI
+      Oura | Saking Emosi Gara-Gara Orang Ini Gw Sampe Hapus Mobile Legends!! - Mobile Legends
+[003] 13u5NlbCUa4 [v1 | seed | Gaming Esports] kom30k=92 judol=75 obf=74 | https://www.youtube.com/watch?v=13u5NlbCUa4
+      Oura | WOMBO COMBO EVOS!! ALBERT The baby alien, the destroyer from EVOS!! EVOS VS AE MATCH 3!!
+[004] Feh8K8AYT-8 [v1 | seed | Gaming Esports] kom30k=47 judol=40 obf=38 | https://www.youtube.com/watch?v=Feh8K8AYT-8
+      Oura | Duet Miya Oura Sama Franco Jangkric!! Tarik Pliker Pasti Mati - Tapepama!! - Mobile Legends
+[005] gvPc-oXXXOU [v1 | seed | Gaming Esports] kom30k=42 judol=35 obf=26 | https://www.youtube.com/watch?v=gvPc-oXXXOU
+      Oura | Game Paling Bikin Emosi!! DONKEY Sampe NANGIS Gara2 Ego nya KESENTIL!! - Mobile Legends
+[006] 8uHRP57Fd8E [v1 | seed | Gaming Esports] kom30k=23 judol=22 obf=22 | https://www.youtube.com/watch?v=8uHRP57Fd8E
+      Donkey BAR BAR | PUBG MOBILE FLASH SAMA RYZEN VS ROSEMARY  !! BELAJAR LEBIH BAIK 0.1 % PER HARI !!! LETS GOOO
+[007] WCSW1IzvqIA [v1 | seed | Gaming Esports] kom30k=1 judol=1 obf=1 | https://www.youtube.com/watch?v=WCSW1IzvqIA
+      Donkey BAR BAR | MAIN PUBG MOBILE FLASH   !! BELAJAR LEBIH BAIK 0.1 % PER HARI !!! LETS GOOO
+[008] TTu4yz7tDYY [v1 | seed | Gaming Esports] kom30k=48 judol=2 obf=1 | https://www.youtube.com/watch?v=TTu4yz7tDYY
+      LUKE | REACTION AKMJ LUKE EXE | GOKIL BANGET AKMJ!!
+[009] XZsmHiU-v4c [v1 | seed | Gaming Esports] kom30k=59 judol=6 obf=6 | https://www.youtube.com/watch?v=XZsmHiU-v4c
+      Skylar | CONTEKAN CEPAT JAGO MLBB - Kursus #KakakKelasMLBB
+[010] IdiDaY7Ty6Y [v1 | seed | Gaming Esports] kom30k=62 judol=25 obf=25 | https://www.youtube.com/watch?v=IdiDaY7Ty6Y
+      Skylar | MLBB Bahasa Bayi versi Anak Sekolahan - Kursus #KakakKelasMLBB
+[011] goG0w9UQNkI [v1 | seed | Gaming Esports] kom30k=11 judol=2 obf=2 | https://www.youtube.com/watch?v=goG0w9UQNkI
+      Skylar | REVIEW FULL SKIN STREET FIGHTER!!
+[012] 7j9f6VoiaRU [v1 | seed | Gaming Esports] kom30k=87 judol=30 obf=29 | https://www.youtube.com/watch?v=7j9f6VoiaRU
+      RRQ Skylar | GARA GARA ORANG INI, HARITH SKYLAR JADI LICIN DAN JAGO !!
+[013] aeDfVx9TgJQ [v1 | seed | Sepak Bola & Podcast Olahraga] kom30k=162 judol=17 obf=17 | https://www.youtube.com/watch?v=aeDfVx9TgJQ
+      Tirta PengPengPeng | #tirtabola SATU MEJA LAGI MENGANALISIS LIGA INGGRIS BARENG COACH JUSTIN!
+[014] HLoKYOC0PlE [v1 | seed | Sepak Bola & Podcast Olahraga] kom30k=81 judol=49 obf=47 | https://www.youtube.com/watch?v=HLoKYOC0PlE
+      Ruang Bola | MUSUH PERSIB = CAPEK & JADWAL RUWET, BUNG HARPA: IGOR TOLIC ROTASI SQUAD TAPI di LIGA INI...
+[015] _dmuFhISokI [v1 | seed | Sepak Bola & Podcast Olahraga] kom30k=97 judol=10 obf=10 | https://www.youtube.com/watch?v=_dmuFhISokI
+      Gianluigich | Fans Timnas Berasa Majikan?! Coach Justin: Kalah Kok Pemain Harus Minta Maaf? | Amanya Podcast
+[016] qlFdJIFXXc8 [v1 | seed | Politik & Debat Live] kom30k=505 judol=0 obf=0 | https://www.youtube.com/watch?v=qlFdJIFXXc8
+      Narasi Newsroom | [LIVE] Debat Perdana Pilkada Jakarta 2024 | Live Connect
+[017] sMnU51EBA6Q [v1 | seed | Kuliner & Hiburan Umum] kom30k=134 judol=59 obf=58 | https://www.youtube.com/watch?v=sMnU51EBA6Q
+      Mamank Kuliner | BURGER MENTERI PENDIDIKAN?! PAKE PHOTO AI BIKIN MERINDING!
+[018] XS7feisRncM [v1 | auto_expansion | Gaming Esports] kom30k=4 judol=0 obf=0 | https://www.youtube.com/watch?v=XS7feisRncM
+      Oura | Kasih Challenge Abang Abangan Mobile Legend Denda 100K!!  - Mobile Legends
+[019] G3GxF7daTng [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=103 judol=63 obf=63 | https://www.youtube.com/watch?v=G3GxF7daTng
+      Indosiar | Persebaya Surabaya vs Java United FC - Highlights | BRI Super League 2026/27
+[020] 8Od-1Afu7g8 [v1 | auto_expansion | Gaming Esports] kom30k=39 judol=21 obf=21 | https://www.youtube.com/watch?v=8Od-1Afu7g8
+      Oura | KAGURA LEMON Mau Di Troll DEANKT Pake Saber Biar Winratenya Turun!! - Mobile Legends
+[021] Ym-lc-hRBLg [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=108 judol=44 obf=44 | https://www.youtube.com/watch?v=Ym-lc-hRBLg
+      Indosiar | Dewa United Banten FC vs Persita - Highlights | BRI Super League 2026/27
+[022] kM99uBssHvQ [v1 | auto_expansion | Politik & Debat Live] kom30k=950 judol=62 obf=2 | https://www.youtube.com/watch?v=kM99uBssHvQ
+      tvOneNews  | Fakta Mengejutkan dari Judi Online, Ada yang Mengatur? | Fakta tvOne
+[023] DrN9ePVoQxI [v1 | auto_expansion | Gaming Esports] kom30k=4 judol=0 obf=0 | https://www.youtube.com/watch?v=DrN9ePVoQxI
+      Oura | Pake Skin Kagura Legend Berasa Kayak Pake Cheat LAG!! Bikin Pusing Musuh!!  - Mobile Legends
+[024] Za1cSG7NXpo [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=247 judol=87 obf=87 | https://www.youtube.com/watch?v=Za1cSG7NXpo
+      Indosiar | PSM Makassar vs Persija - Highlights | BRI Super League 2026/27
+[025] AdDmzNQJhMo [v1 | auto_expansion | Umum / Snowball] kom30k=72 judol=23 obf=23 | https://www.youtube.com/watch?v=AdDmzNQJhMo
+      JAJAGO KELILING INDONESIA | 6 TAHUN HIDUP DI DALAM MOBIL
+[026] gqjB_BwODS4 [v1 | auto_expansion | Gaming Esports] kom30k=19 judol=14 obf=14 | https://www.youtube.com/watch?v=gqjB_BwODS4
+      Oura | Game Paling Memalukan Di Depan Sir JOSE, INGYIN, KEZI!! Kena END TURTLE!! - Mobile Legends
+[027] 5rOhhFoI9vE [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=116 judol=43 obf=42 | https://www.youtube.com/watch?v=5rOhhFoI9vE
+      Indosiar | PSS Sleman FC vs Arema FC - Highlights | BRI Super League 2026/27
+[028] ptorUD_e36g [v1 | auto_expansion | Umum / Snowball] kom30k=25 judol=0 obf=0 | https://www.youtube.com/watch?v=ptorUD_e36g
+      ZHANGYUE Drama Bahasa Indonesia | Jatuh Pulau Terasing Bareng Wanita Cantik,Badai Hiu Mengancam—Pria Miskin Dapat Kuat Super!
+[029] 8P3Vh3YjbPs [v1 | auto_expansion | Gaming Esports] kom30k=10 judol=4 obf=4 | https://www.youtube.com/watch?v=8P3Vh3YjbPs
+      Oura | Di challenge INGYIN sama Kezi Kalau Menang Bikin Brazilian Dance!! - Mobile Legends
+[030] S4zOQHYaKD8 [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=200 judol=5 obf=5 | https://www.youtube.com/watch?v=S4zOQHYaKD8
+      Liga1Match | PSM Makassar vs Persija Jakarta |Highlight | Pekan 10
+[031] WRXEhG-5CaE [v1 | auto_expansion | Umum / Snowball] kom30k=193 judol=0 obf=0 | https://www.youtube.com/watch?v=WRXEhG-5CaE
+      JAJAGO KELILING INDONESIA | Eps 20 - PULAU MISTERIUS DI MALUKU UTARA
+[032] MSwtdIb5DJ0 [v1 | auto_expansion | Gaming Esports] kom30k=12 judol=3 obf=3 | https://www.youtube.com/watch?v=MSwtdIb5DJ0
+      Oura | Popol Di Buff!! Sekarang Kupanya Bisa Dinaikin!! - MOBILE LEGENDS
+[033] JkiZYjpZYIY [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=17 judol=0 obf=0 | https://www.youtube.com/watch?v=JkiZYjpZYIY
+      Liga1Match | Persik Kediri vs PSIM Yogyakarta | Highlight | Pekan 10
+[034] VCXMmrFcfMI [v1 | auto_expansion | Umum / Snowball] kom30k=210 judol=21 obf=2 | https://www.youtube.com/watch?v=VCXMmrFcfMI
+      Bangka Pos Official | Depresi Karena Judi Online, Pria ini Hancurkan Sejumlah HP Usai Kalah Bermain
+[035] WNH5Vq-QWbg [v1 | auto_expansion | Gaming Esports] kom30k=1 judol=0 obf=0 | https://www.youtube.com/watch?v=WNH5Vq-QWbg
+      Oura | Bawak Kemenangan Buat Sir Jose Langsung Kita Di Kasih Nomor WA!! - Mobile Legends
+[036] -xsxobjJ2Fs [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=211 judol=0 obf=0 | https://www.youtube.com/watch?v=-xsxobjJ2Fs
+      beIN SPORTS Indonesia | Real Madrid 2-1 Celta Vigo | LaLiga 26/27 Match Highlights
+[037] 7CXoJKeFScQ [v1 | auto_expansion | Umum / Snowball] kom30k=32 judol=0 obf=0 | https://www.youtube.com/watch?v=7CXoJKeFScQ
+      Geser Dikit | Kenapa Orang Indonesia Numpuk di Jawa? Ternyata Bukan Gara-Gara Jakarta
+[038] vERA5gT7YA8 [v1 | auto_expansion | Gaming Esports] kom30k=5 judol=0 obf=0 | https://www.youtube.com/watch?v=vERA5gT7YA8
+      Oura | Baru Main Sama Sir Jose Langsung Kita Troll Pake BRUNO SKIN NEYMAR!! - Mobile Legends
+[039] CDZnG7srNE4 [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=255 judol=64 obf=62 | https://www.youtube.com/watch?v=CDZnG7srNE4
+      Liga1Match | Persib Bandung vs Bali United FC | Highlight | Pekan 10
+[040] xh-CKl6RRpY [v1 | auto_expansion | Umum / Snowball] kom30k=94 judol=0 obf=0 | https://www.youtube.com/watch?v=xh-CKl6RRpY
+      Kristen Protestan | WARKOP DKI - SABAR DULU DONG (1989) FULL HD
+[041] 4uGIQjREDEc [v1 | auto_expansion | Gaming Esports] kom30k=2 judol=0 obf=0 | https://www.youtube.com/watch?v=4uGIQjREDEc
+      Oura | Ngajarin Jankric Main GLOO GLOO Pake Kaki!! Sampe Ketawa sendiri dia!! - Mobile Legends
+[042] jwL9mlv9snM [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=99 judol=1 obf=1 | https://www.youtube.com/watch?v=jwL9mlv9snM
+      Official Persebaya | HIGHLIGHT MATCH | PERSEBAYA 4 - 3 WESTERN AUSTRALIA | INTERNATIONAL FRIENDLY MATCH
+[043] noWcZTDrGn8 [v1 | auto_expansion | Umum / Snowball] kom30k=174 judol=0 obf=0 | https://www.youtube.com/watch?v=noWcZTDrGn8
+      JAJAGO KELILING INDONESIA | Orang Indonesia mencoba tinggal di Jepang
+[044] kw-JFvWPN5Q [v1 | auto_expansion | Gaming Esports] kom30k=5 judol=0 obf=0 | https://www.youtube.com/watch?v=kw-JFvWPN5Q
+      Oura | CONGRATULATION BIGETRON BACK TO BACK CHAMPIONS
+[045] v089UwWDcoQ [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=33 judol=0 obf=0 | https://www.youtube.com/watch?v=v089UwWDcoQ
+      Hasil Liga | Hasil Liga 1 Hari Ini - PSM vs Persija - Klasemen BRI Super League 2026 Terbaru
+[046] 75utIjkocf8 [v1 | auto_expansion | Umum / Snowball] kom30k=96 judol=0 obf=0 | https://www.youtube.com/watch?v=75utIjkocf8
+      JAJAGO KELILING INDONESIA | Pulau ini TERSEMBUNYI selama Puluhan Tahun : TAWALE! | eps 27
+[047] FJscJWYlCq4 [v1 | auto_expansion | Gaming Esports] kom30k=3 judol=0 obf=0 | https://www.youtube.com/watch?v=FJscJWYlCq4
+      Oura | LETSGO KOMPEKAN 500 AKAN KU KEJAR!! WWW.OURASTORE.COM
+[048] 3fU9b4A80pk [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=5 judol=0 obf=0 | https://www.youtube.com/watch?v=3fU9b4A80pk
+      TOTAL PERSIB - Berita Persib Bandung | 🔵 PERSIB MENANG DENGAN CARA GILA‼️ Hasil Akhir Persib bandung vs Bali united BRI super league??
+[049] yZww8V2l6dg [v1 | auto_expansion | Umum / Snowball] kom30k=1 judol=0 obf=0 | https://www.youtube.com/watch?v=yZww8V2l6dg
+      BERKAH 99 | LAGU  : BERKAH 99
+[050] RFRZet5kAEo [v1 | auto_expansion | Gaming Esports] kom30k=1 judol=0 obf=0 | https://www.youtube.com/watch?v=RFRZet5kAEo
+      Oura | KITA KOMPEKAN 500!! WWW.OURASTORE.COM
+[051] KPjpmUAW1Es [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=723 judol=135 obf=134 | https://www.youtube.com/watch?v=KPjpmUAW1Es
+      Indosiar | Dewa United Banten FC VS PERSIJA - Highlights | BRI Super League 2026/27
+[052] aPBH3S2yIpo [v1 | auto_expansion | Umum / Snowball] kom30k=1 judol=0 obf=0 | https://www.youtube.com/watch?v=aPBH3S2yIpo
+      BERKAH 99 | LAGU TERBARU....!!! Datang pulang pergi#berkah99#
+[053] mrBEYrWYpW8 [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=242 judol=1 obf=1 | https://www.youtube.com/watch?v=mrBEYrWYpW8
+      ASEAN United FC | Persib 6-0 Shan United | Shopee Cup 2026/27 | Match Highlights
+[054] 8k-I1cCMah4 [v1 | auto_expansion | Kuliner & Hiburan Umum] kom30k=5 judol=0 obf=0 | https://www.youtube.com/watch?v=8k-I1cCMah4
+      Kulineran Nusantara | KETEMU NASI SAMBEL YANG ENAK, MURAH DAN BANYAK MENU LAUKNYA-WARUNG BERKAH 99 Kuliner Surabaya
+[055] upD1Nt-BcVg [v1 | auto_expansion | Gaming Esports] kom30k=4 judol=0 obf=0 | https://www.youtube.com/watch?v=upD1Nt-BcVg
+      Oura | TIBA TIBA CALL OF DUTY 4 PART 2 !!! WWW.OURASTORE.COM
+[056] QEO_eK7bH1M [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=119 judol=43 obf=38 | https://www.youtube.com/watch?v=QEO_eK7bH1M
+      Indosiar | Susah Move On! 40 Gol Terbaik Musim Ini | BRI Liga 1 2024/2025
+[057] rRUzF-ZZC_c [v1 | auto_expansion | Gaming Esports] kom30k=3 judol=0 obf=0 | https://www.youtube.com/watch?v=rRUzF-ZZC_c
+      Oura | PUSH 500 TIPIS SEBELUM MARATON CODMW4!! WWW.OURASTORE.COM
+[058] WgeOVmmdmHo [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=8 judol=0 obf=0 | https://www.youtube.com/watch?v=WgeOVmmdmHo
+      Football Madness | Persib Bandung 2 - 1 Bali United - Highlights Goals - BRI Super League 2026
+[059] Pdzwbe8Ug34 [v1 | auto_expansion | Gaming Esports] kom30k=11 judol=0 obf=0 | https://www.youtube.com/watch?v=Pdzwbe8Ug34
+      Oura | DIKIT LAGI 500 LAE!!! WWW.OURASTORE.COM
+[060] j9903Dx-U0I [v1 | auto_expansion | Gaming Esports] kom30k=2 judol=0 obf=0 | https://www.youtube.com/watch?v=j9903Dx-U0I
+      Jeje Adriel | FOKUS SOLO RANK LAGI MENUJU BINTANG 500
+[061] yNEBtxkYPDY [v1 | auto_expansion | Gaming Esports] kom30k=1 judol=0 obf=0 | https://www.youtube.com/watch?v=yNEBtxkYPDY
+      Oura | SINI ABGKU MC GOGO X FAIRY TAIL!!  #MCGG #MCGGSeason8 #S8grandmagicclash #fairytail #MCGGIDCreators
+[062] AZurqYyL9BI [v1 | auto_expansion | Gaming Esports] kom30k=51 judol=0 obf=0 | https://www.youtube.com/watch?v=AZurqYyL9BI
+      iNGAME | SOLO RANK IS DIFFERENT WHEN YOU MASTER DYRROTH - GLOBAL 1 EXP LANE GUIDE!
+[063] HFSuEKR1b0w [v1 | auto_expansion | Gaming Esports] kom30k=2 judol=0 obf=0 | https://www.youtube.com/watch?v=HFSuEKR1b0w
+      Oura | letskuy push lama lae!! www.ourastore.com
+[064] nRDkkpScTF4 [v1 | auto_expansion | Gaming Esports] kom30k=148 judol=2 obf=2 | https://www.youtube.com/watch?v=nRDkkpScTF4
+      MPL Indonesia | 🔴 LIVE | MPL ID S18 | GRAND FINALS | Bahasa Indonesia
+[065] vRqxmC-JQio [v1 | auto_expansion | Gaming Esports] kom30k=4 judol=0 obf=0 | https://www.youtube.com/watch?v=vRqxmC-JQio
+      Oura | TIBA TIBA CALL OF DUTY 4 WWW.OURASTORE.COM
+[066] d-gspYZnJxA [v1 | auto_expansion | Gaming Esports] kom30k=33 judol=0 obf=0 | https://www.youtube.com/watch?v=d-gspYZnJxA
+      MPL Philippines | MPL PH S16 - PLAYOFFS DAY 2 - ONIC VS TLPH GAME 1
+[067] dcCMAq8uu18 [v1 | auto_expansion | Gaming Esports] kom30k=10 judol=0 obf=0 | https://www.youtube.com/watch?v=dcCMAq8uu18
+      Oura | PUSH TIPIS 500!! MALAM CODMW4!!!! WWW.OURASTORE.COM
+[068] u7dLw-qpMMM [v1 | auto_expansion | Gaming Esports] kom30k=476 judol=4 obf=4 | https://www.youtube.com/watch?v=u7dLw-qpMMM
+      MPL Indonesia | 🔴 LIVE | MPL ID S17 | Playoffs Grand Finals | Bahasa Indonesia
+[069] UchjV4snpLE [v1 | auto_expansion | Umum / Snowball] kom30k=1 judol=0 obf=0 | https://www.youtube.com/watch?v=UchjV4snpLE
+      BERKAH 99 | IKAN NIKAH : BERKAH99
+[070] cpX4GgPGmcE [v1 | auto_expansion | Gaming Esports] kom30k=37 judol=3 obf=0 | https://www.youtube.com/watch?v=cpX4GgPGmcE
+      Donkey BAR BAR | RRQ DI END MINION !!! DEMONKITE KE INDONESIA KALAH RETRI TRUS !! RRQ VS EVOS MATCH 2 MPL !!
+[071] L6oGha6absw [v1 | auto_expansion | Gaming Esports] kom30k=1 judol=0 obf=0 | https://www.youtube.com/watch?v=L6oGha6absw
+      Jeje Adriel | PATCH BARU PUSH 500 BINTANG IMMORTAL | WINSTREAK 8
+[072] g2BKzEfZ0f8 [v1 | auto_expansion | Umum / Snowball] kom30k=214 judol=31 obf=20 | https://www.youtube.com/watch?v=g2BKzEfZ0f8
+      Gudang Waifu | Komentar Promosi Judol Merusak Channel Youtuber
+[073] BDCbkIzuuoM [v1 | auto_expansion | Gaming Esports] kom30k=9 judol=0 obf=0 | https://www.youtube.com/watch?v=BDCbkIzuuoM
+      Donkey BAR BAR | EVOS VS RRQ EL CLASICO PEMBUKA MPL !! - Mobile Legends Indonesia
+[074] _zu2c5CAkKg [v1 | auto_expansion | Umum / Snowball] kom30k=533 judol=0 obf=0 | https://www.youtube.com/watch?v=_zu2c5CAkKg
+      Jex Reynard | Penipuan TERBESAR dalam Sejarah Indonesia
+[075] P16Jfcb4IQ8 [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=71 judol=1 obf=1 | https://www.youtube.com/watch?v=P16Jfcb4IQ8
+      Gianluigich | Mending Cadangan di Eropa! Coach Justin Bongkar Kenapa Pemain Kita Susah Berkembang | Amanya Podcast
+[076] y-j0uwW4spA [v1 | auto_expansion | Umum / Snowball] kom30k=94 judol=1 obf=1 | https://www.youtube.com/watch?v=y-j0uwW4spA
+      Giovanni Siracusa | It Took Me 1 Year to Perfect This Pizza Dough
+[077] 53aj3yM7mMw [v1 | auto_expansion | Politik & Debat Live] kom30k=413 judol=0 obf=0 | https://www.youtube.com/watch?v=53aj3yM7mMw
+      tvOneNews  | Rocky Gerung Bicara Suasana Batin Presiden Prabowo Soal Narasi Makar | Catatan Demokrasi
+[078] vscBC3NM_ps [v1 | auto_expansion | Kuliner & Hiburan Umum] kom30k=424 judol=57 obf=52 | https://www.youtube.com/watch?v=vscBC3NM_ps
+      Mamank Kuliner | TAKJIL RATING TERBURUK ! BURGERNYA KECUT BANGET & PHOTO PRODUKNYA NIPU BANGET ?! - SAD FOOD
+[079] KBbkIDuyHu0 [v1 | auto_expansion | Umum / Snowball] kom30k=40 judol=0 obf=0 | https://www.youtube.com/watch?v=KBbkIDuyHu0
+      Raja Anomali | PELIHARAANNYA ORANG KAYA ITU MEMANG BEDA, WANITA NIH BOSS!! ||  Raja Film KOREA
+[080] hgMRPYRalUc [v1 | auto_expansion | Gaming Esports] kom30k=42 judol=0 obf=0 | https://www.youtube.com/watch?v=hgMRPYRalUc
+      Team Liquid ID | VLOG | JUARA ATAU HANYA EKSPETASI BELAKA? | MPL ID PLAYOFFS SEASON 18 JOURNEY
+[081] K0kxihEHwGw [v1 | auto_expansion | Umum / Snowball] kom30k=294 judol=0 obf=0 | https://www.youtube.com/watch?v=K0kxihEHwGw
+      Doracimin | Dunia Sulap Part 5
+[082] vXV3V44iHGo [v1 | auto_expansion | Gaming Esports] kom30k=212 judol=95 obf=88 | https://www.youtube.com/watch?v=vXV3V44iHGo
+      RRQ Skylar | DIGOCEK META MINTA FOTO, LANGSUNG KITA KASIH PAHAM !!
+[083] TGM9pJ6IJkI [v1 | auto_expansion | Gaming Esports] kom30k=97 judol=0 obf=0 | https://www.youtube.com/watch?v=TGM9pJ6IJkI
+      Windah Basudara | AKU MENCOBA GAME VIRAL TENTANG PASAR INDONESIA DI ROBLOX.... Pasar Hutan
+[084] LWcI9QOU_Ns [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=563 judol=21 obf=21 | https://www.youtube.com/watch?v=LWcI9QOU_Ns
+      Indosiar | Persija VS Persib - Highlights | BRI Super League 2026/27
+[085] Oq7CPZKLvBY [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=389 judol=31 obf=29 | https://www.youtube.com/watch?v=Oq7CPZKLvBY
+      Justinus Lhaksana | Warga Lokal #27 : TIMNAS INDONESIA LOLOS DRAMATIS KE FINAL! UJIAN TERBESAR HERDMAN MENANTI
+[086] _lJ161VWFU8 [v1 | auto_expansion | Politik & Debat Live] kom30k=191 judol=0 obf=0 | https://www.youtube.com/watch?v=_lJ161VWFU8
+      tvOneNews  | Blak-blakan! Rocky Gerung Ngaku Tahu Dalang Penyadapan Presiden | Catatan Demokrasi
+[087] fGVJ0PfkiwI [v1 | auto_expansion | Kuliner & Hiburan Umum] kom30k=493 judol=0 obf=0 | https://www.youtube.com/watch?v=fGVJ0PfkiwI
+      Mamank Kuliner | PENIPU ?! BELI KEBAB DIKIRIM ROTI  TAWAR ! VIRAL DI TWITTER ! - SAD FOOD
+[088] cafRhnMfy6A [v1 | auto_expansion | Kuliner & Hiburan Umum] kom30k=37 judol=1 obf=1 | https://www.youtube.com/watch?v=cafRhnMfy6A
+      Mamank Kuliner | VIRAL DI THREADS! KONSUMEN BELI BAKMI DI SINI ADA TAI TIKUSNYA!!
+[089] W0GPXCIJCPs [v1 | auto_expansion | Umum / Snowball] kom30k=166 judol=48 obf=47 | https://www.youtube.com/watch?v=W0GPXCIJCPs
+      Doracimin | Sekolah Diliburkan Karena Demo !! - Animasi Doracimin
+[090] 8N2OsQfoPpg [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=107 judol=1 obf=1 | https://www.youtube.com/watch?v=8N2OsQfoPpg
+      Gianluigich | GAMBARAN SURGA ITU KELIRU?! Guru Gembul Bongkar Kontradiksi Surga dan Neraka | Amanya Guru
+[091] Em5fVi55CdE [v1 | auto_expansion | Politik & Debat Live] kom30k=58 judol=0 obf=0 | https://www.youtube.com/watch?v=Em5fVi55CdE
+      tvOneNews  | Susno Duadji: Jejak Elektroniknya Lengkap, Harusnya Penyelidikan Makar Cepat | Catatan Demokrasi
+[092] E7qXd4HVdYU [v1 | auto_expansion | Gaming Esports] kom30k=96 judol=67 obf=61 | https://www.youtube.com/watch?v=E7qXd4HVdYU
+      RRQ Skylar | BANGLER, REQUEST BEATRIX 1 HIT DONG 🤓 !
+[093] Jr5R7R8VD_4 [v1 | auto_expansion | Gaming Esports] kom30k=54 judol=3 obf=3 | https://www.youtube.com/watch?v=Jr5R7R8VD_4
+      LUKE | BTRP BERKUNJUNG KERUMAH @AlshadAhmad! KENALAN SAMA HEWAN2 DAN MASUK KE KANDANG HARIMAU?!
+[094] 6SiaZF0PB4w [v1 | auto_expansion | Gaming Esports] kom30k=180 judol=0 obf=0 | https://www.youtube.com/watch?v=6SiaZF0PB4w
+      BANGJBLOX | ATUN BERMAIN ROBLOX DIDALAM GAME ROBLOX !! KOK BISA ?? Feat @sapipurba Roblox
+[095] VM888P0aVIQ [v1 | auto_expansion | Umum / Snowball] kom30k=122 judol=1 obf=1 | https://www.youtube.com/watch?v=VM888P0aVIQ
+      Doracimin | Di Abad Pertengahan
+[096] elwVu8yEJGs [v1 | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=172 judol=0 obf=0 | https://www.youtube.com/watch?v=elwVu8yEJGs
+      OFFSIDE DUO | OFFSIDE DUO #348 : MASA DEPAN TIMNAS INDONESIA CERAH FANS BOLA NGEBET KE AMRIK, PANDJI MALAH KE INDO
+[097] eHxMsphUzQg [v1 | auto_expansion | Kuliner & Hiburan Umum] kom30k=87 judol=40 obf=40 | https://www.youtube.com/watch?v=eHxMsphUzQg
+      Mamank Kuliner | ALEX ALBON MAKAN INDOMIE CHILI OIL DI WARKOP! HARGANYA 39 RIBU?!!!
+[098] Vk4qFO16am4 [v1 | auto_expansion | Politik & Debat Live] kom30k=473 judol=2 obf=1 | https://www.youtube.com/watch?v=Vk4qFO16am4
+      tvOneNews  | DEBAT SERU! Refly Harun vs Dedek Prayudi, Soal Gibran Tidak Memenuhi Syarat | Catatan Demokrasi
+[099] BbD02R_Rs0k [v1 | auto_expansion | Kuliner & Hiburan Umum] kom30k=151 judol=34 obf=3 | https://www.youtube.com/watch?v=BbD02R_Rs0k
+      Mamank Kuliner | PANGSIT PEDAS RATING TERBURUK ! INI PEDAS HANYA ILUSI X SAD FOOD !!
+[100] VWSQhXbhGLg [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=100 judol=1 obf=1 | https://www.youtube.com/watch?v=VWSQhXbhGLg
+      Indosiar | PERSIB vs Bali United FC - Highlights | BRI Super League 2026/27
+[101] eQzFi3fEuNo [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=43 judol=0 obf=0 | https://www.youtube.com/watch?v=eQzFi3fEuNo
+      Ruang Bola | BUNG ROPAN: PERSIB INI MENTAL MONSTER, BALI UNITED KORBAN...
+[102] tSCwcBdvd68 [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=25 judol=1 obf=1 | https://www.youtube.com/watch?v=tSCwcBdvd68
+      Mamank Kuliner | PENJUALNYA GABUT! JUAL CUMA 3 MENU DAN SIBUK NYABUTIN DURI IKAN
+[103] kyKDJXa8Kws [v2_extra | auto_expansion | Gaming Esports] kom30k=147 judol=1 obf=1 | https://www.youtube.com/watch?v=kyKDJXa8Kws
+      Jonathan Liandi | PERANG SAUDARA DIMULAI, SKYLAR BENER2 NGAMUK DI MATCH INI!! - RRQ vs ONIC Match 1
+[104] tmBZC5CcQDI [v2_extra | auto_expansion | Gaming Esports] kom30k=311 judol=1 obf=1 | https://www.youtube.com/watch?v=tmBZC5CcQDI
+      Oura | EVOS REUNI beraksi LAGI 5 MAGE+5 FLAMESHOT+ 5 ITEM ROAM, inI yg KALIAN TUNGGU!!
+[105] mHhKrzj1VP8 [v2_extra | auto_expansion | Gaming Esports] kom30k=197 judol=0 obf=0 | https://www.youtube.com/watch?v=mHhKrzj1VP8
+      Donkey BAR BAR | BAPAK CHOU DUNIA !! ORI NGAB !! ORi CUOKKK !!
+[106] IenZwB2R8m8 [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=191 judol=0 obf=0 | https://www.youtube.com/watch?v=IenZwB2R8m8
+      Mamank Kuliner | ANDY GARCIA PERTAMA KALI COBAIN SAD FOOD - MUNTAH BERJAMAAH GUYS - CEKERNYA BAU :( - SAD FOOD
+[107] iooad5V63bU [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=337 judol=0 obf=0 | https://www.youtube.com/watch?v=iooad5V63bU
+      Nex Carlos | GILA!! TANBOY KUN MAKAN CUMA 6 DETIK!!! TERNYATA ADA TRIKNYA!!
+[108] qTeFMC0jy30 [v2_extra | auto_expansion | Gaming Esports] kom30k=300 judol=0 obf=0 | https://www.youtube.com/watch?v=qTeFMC0jy30
+      Jess No Limit | Main Bareng EVOS Jonathan Liandi - Mobile Legends
+[109] 2AvHLSZl_ss [v2_extra | auto_expansion | Umum / Snowball] kom30k=28 judol=0 obf=0 | https://www.youtube.com/watch?v=2AvHLSZl_ss
+      Mas papau | MINIMAL SEKALI DALAM HIDUP NONTON INI - Alur cerita film
+[110] XNAtez8LLaw [v2_extra | auto_expansion | Umum / Snowball] kom30k=22 judol=0 obf=0 | https://www.youtube.com/watch?v=XNAtez8LLaw
+      Alvin Fahrezi Musik | DJ DORA DORA X CHIKA LOKA FULL SONG SLOWED REVERB VERSI TIKTOK
+[111] B97xB5ZH6BE [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=13 judol=1 obf=1 | https://www.youtube.com/watch?v=B97xB5ZH6BE
+      Tirta PengPengPeng | #suaratirta INI CERITAKU: PROGRESS DAN PENCAPAIAN BERLARI DI 2026
+[112] UD9BDlDJ6go [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=59 judol=21 obf=21 | https://www.youtube.com/watch?v=UD9BDlDJ6go
+      Liga1Match | Isenmulang Kalteng FC vs Borneo FC Samarinda | Highlight | Pekan 10
+[113] R6wjlNk4T70 [v2_extra | auto_expansion | Gaming Esports] kom30k=162 judol=122 obf=115 | https://www.youtube.com/watch?v=R6wjlNk4T70
+      RRQ Skylar | WANWAN ASAM URAT BISA MANIAC !
+[114] I7mYPdq23sY [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=385 judol=11 obf=11 | https://www.youtube.com/watch?v=I7mYPdq23sY
+      OFFSIDE DUO | OFFSIDE DUO #375 : MOURINHO BAWA MADRID JINAKKAN BARCA CITY & CHELSEA TERJEGAL MU HILANG ARAH!
+[115] 9_q1-FyEkgQ [v2_extra | auto_expansion | Gaming Esports] kom30k=300 judol=1 obf=1 | https://www.youtube.com/watch?v=9_q1-FyEkgQ
+      MPL Indonesia | TEAM LIQUID ID vs RRQ HOSHI | Regular Season Week 9 Day 2 | Game 3 | #MPLIDS14
+[116] AnzmA82PwC8 [v2_extra | auto_expansion | Umum / Snowball] kom30k=288 judol=0 obf=0 | https://www.youtube.com/watch?v=AnzmA82PwC8
+      Tribun Timur | Sosok Pemeran Video Mesum 'Es Batu' 72 Detik Bikin Konten Hanya Untuk Bersenang-Senang
+[117] DqDuG1ZdQGc [v2_extra | auto_expansion | Umum / Snowball] kom30k=175 judol=3 obf=3 | https://www.youtube.com/watch?v=DqDuG1ZdQGc
+      ScrapLifeLee | We're Building A Mexican GTR!
+[118] 6cZdRxKewJI [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=341 judol=24 obf=24 | https://www.youtube.com/watch?v=6cZdRxKewJI
+      Mamank Kuliner | REVIEW NASI BAKAR RATING TERBURUK ! : HAMPIR 100RB TAPI DAPET PORSI NGEMIS ?! - SAD FOOD
+[119] 4CyCBK3p8uQ [v2_extra | auto_expansion | Gaming Esports] kom30k=50 judol=0 obf=0 | https://www.youtube.com/watch?v=4CyCBK3p8uQ
+      Donkey BAR BAR | EWC VITALITY VS FALCON PH GAME 3 !!! GAME SERU !!
+[120] BkhIPMguU3I [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=304 judol=1 obf=1 | https://www.youtube.com/watch?v=BkhIPMguU3I
+      tanboy kun | SADISSS!!! NEX CARLOS COBAIN KFC BALADO ALA TANBOY KUN (level low)
+[121] CaXPuppy4z0 [v2_extra | auto_expansion | Politik & Debat Live] kom30k=330 judol=0 obf=0 | https://www.youtube.com/watch?v=CaXPuppy4z0
+      Tribunnews | Sebelum Tewas di Tangan Suaminya Sendiri, PNS Cantik Sempat Unggah Video Seram
+[122] eNgVJwIi-JI [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=26 judol=0 obf=0 | https://www.youtube.com/watch?v=eNgVJwIi-JI
+      Tirta PengPengPeng | #suaratirta PERTANYAAN SEPUTAR KESEHATAN: BONGKAR MITOS, TEMUKAN FAKTANYA!
+[123] 5Bm47OMws-w [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=180 judol=15 obf=11 | https://www.youtube.com/watch?v=5Bm47OMws-w
+      Gianluigich | Rp60 TRILIUN BUAT PROPAGANDA?! Prof Gema Bahas Dugaan Operasi Jatuhkan Prabowo
+[124] p-zw24PdNB4 [v2_extra | auto_expansion | Gaming Esports] kom30k=325 judol=1 obf=0 | https://www.youtube.com/watch?v=p-zw24PdNB4
+      Jonathan Liandi | Idola Bogeng Join Squad JessNoLimit, Auto Nantangin 1 VS 1 Gusion! -Mobile Legends | Jonathan Liandi
+[125] lJkg5K1wDHY [v2_extra | auto_expansion | Umum / Snowball] kom30k=68 judol=2 obf=0 | https://www.youtube.com/watch?v=lJkg5K1wDHY
+      Pelangi Records | Alexis - Kaulah Dihatiku (Official Music Video)
+[126] caK5-qiyWk8 [v2_extra | auto_expansion | Gaming Esports] kom30k=176 judol=133 obf=128 | https://www.youtube.com/watch?v=caK5-qiyWk8
+      RRQ Skylar | SAAT KIMMY KU DIBULLY, DISITU SAVAGE BERBUNYI !!
+[127] mWlg_xGkqRU [v2_extra | auto_expansion | Umum / Snowball] kom30k=281 judol=3 obf=2 | https://www.youtube.com/watch?v=mWlg_xGkqRU
+      Doracimin | Kompilasi Overpower - Doracimin
+[128] DoqY9z0h21E [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=33 judol=15 obf=15 | https://www.youtube.com/watch?v=DoqY9z0h21E
+      Indosiar | Isenmulang Kalteng FC vs Borneo FC Samarinda - Highlights | BRI Super League 2026/27
+[129] CgQY0uWifJk [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=96 judol=42 obf=7 | https://www.youtube.com/watch?v=CgQY0uWifJk
+      Mamank Kuliner | YANG JUAL GILA BANGET!! BATAGOR FULL TENGGIRI MASA 20 RIBUAN?? HARUSNYA 100 RIBU 1 PCS GA SI?!
+[130] 33hvha7SQWM [v2_extra | auto_expansion | Umum / Snowball] kom30k=320 judol=2 obf=1 | https://www.youtube.com/watch?v=33hvha7SQWM
+      ALE WILD | TANPA PENGHUNI PULAU KOSONG PAPUA - SARMI ( FISHING & COOKING )
+[131] cf1HO-AWi5I [v2_extra | auto_expansion | Gaming Esports] kom30k=27 judol=0 obf=0 | https://www.youtube.com/watch?v=cf1HO-AWi5I
+      Skylar | FREYA TEMBOK VIRAL!! IZIN TAMPIL!!!
+[132] GnQtP4Gz6-8 [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=41 judol=1 obf=1 | https://www.youtube.com/watch?v=GnQtP4Gz6-8
+      Justinus Lhaksana | JUS TALK #603 : POLEMIK PSSI VS FFI
+[133] _1y8Q2jdthg [v2_extra | auto_expansion | Gaming Esports] kom30k=12 judol=0 obf=0 | https://www.youtube.com/watch?v=_1y8Q2jdthg
+      Donkey BAR BAR | DAPET SKIN GRATIS!!  Spongebob x Mobile Legends! - Mobile Legends Indonesia
+[134] SmkoB66EmrU [v2_extra | auto_expansion | Gaming Esports] kom30k=187 judol=3 obf=1 | https://www.youtube.com/watch?v=SmkoB66EmrU
+      Oura | RAJA CLAUDE INDONESIA DI KASI CLAUDE?? SKYLAR GAADA OBAT SIH CLAUDENYA!! RRQ VS AURA MATCH 2
+[135] BnLOIORqleg [v2_extra | auto_expansion | Umum / Snowball] kom30k=311 judol=2 obf=2 | https://www.youtube.com/watch?v=BnLOIORqleg
+      Resty Channel | 7777777 || HORROR MOVIE SAKURA SCHOOL SIMULATOR
+[136] x8ciK2cmFeY [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=54 judol=0 obf=0 | https://www.youtube.com/watch?v=x8ciK2cmFeY
+      Tirta PengPengPeng | #suaratirta MEMBEDAH MITOS, MENGUNGKAP FAKTA: JAWABAN PERTANYAAN NETIZEN
+[137] kbbRq4j6uok [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=356 judol=2 obf=1 | https://www.youtube.com/watch?v=kbbRq4j6uok
+      Gianluigich | Gibran mundur, oligarki bertarung?! Detektif Astral baca kubu Jokowi–Prabowo | Amanya Podcast
+[138] JkhImG4eu6M [v2_extra | auto_expansion | Gaming Esports] kom30k=138 judol=0 obf=0 | https://www.youtube.com/watch?v=JkhImG4eu6M
+      Donkey BAR BAR | BAIM PAKAI LESLEY SKIN LEGEND CARRY THE GAME! | Donkey Bar Bar
+[139] db6udedeucg [v2_extra | auto_expansion | Gaming Esports] kom30k=69 judol=50 obf=50 | https://www.youtube.com/watch?v=db6udedeucg
+      RRQ Skylar | KITA COBA COMBO GILA BEATRIX DAN AKAI !
+[140] z71Kn8jZnH8 [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=317 judol=0 obf=0 | https://www.youtube.com/watch?v=z71Kn8jZnH8
+      Mamank Kuliner | "MAHAL NO.1, KUALITAS NO.2" - BASO ACI RATING RENDAH SUPER PELIT ?! - SAD FOOD
+[141] PtXZ84z1TPQ [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=296 judol=10 obf=1 | https://www.youtube.com/watch?v=PtXZ84z1TPQ
+      tanboy kun | AKHIRNYA MUKBANG GUDEG MERCONNYA NEX CARLOS!!
+[142] IycRNjCfMW8 [v2_extra | auto_expansion | Umum / Snowball] kom30k=318 judol=1 obf=1 | https://www.youtube.com/watch?v=IycRNjCfMW8
+      Doracimin | Perang Sarung Season 2 Part 1 - Animasi Doracimin
+[143] 1Ipp0ZEpP7o [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=104 judol=34 obf=34 | https://www.youtube.com/watch?v=1Ipp0ZEpP7o
+      Mamank Kuliner | ES TEH ADA MUNTAHAN?! USUS BAU DAN NASI UDUKNYA SCAM?! - SAD FOOD
+[144] yZGu_fdVnw8 [v2_extra | auto_expansion | Politik & Debat Live] kom30k=321 judol=0 obf=0 | https://www.youtube.com/watch?v=yZGu_fdVnw8
+      tvOneNews  | Projo: Dia Punya Bukti Apa Nuduh Ijazah Itu Palsu? | Catatan Demokrasi tvOne
+[145] iI7rTRwl6vw [v2_extra | auto_expansion | Gaming Esports] kom30k=334 judol=2 obf=1 | https://www.youtube.com/watch?v=iI7rTRwl6vw
+      Jess No Limit | 5 Harapan Bangsa 🇮🇩 Meta 5 Assassin - Mobile Legends
+[146] -5rlFUa4pJw [v2_extra | auto_expansion | Umum / Snowball] kom30k=687 judol=67 obf=4 | https://www.youtube.com/watch?v=-5rlFUa4pJw
+      Realis | DAPAT 500 JUTA DALAM SEKEJAP!! ENDINGNYA..
+[147] nwPr2bnlBvo [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=35 judol=0 obf=0 | https://www.youtube.com/watch?v=nwPr2bnlBvo
+      Tirta PengPengPeng | #SACTALKS NGOBROL BERSAMA DIBALIK LAYAR BRAND "SUVS": WAHYU NUGRAHA!
+[148] Bv0o_uPIsK8 [v2_extra | auto_expansion | Gaming Esports] kom30k=115 judol=48 obf=29 | https://www.youtube.com/watch?v=Bv0o_uPIsK8
+      RRQ Skylar | GRANGER BANGLER MANIAC DI BASE MUSUH !!
+[149] 8F2nRjzZmsg [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=101 judol=0 obf=0 | https://www.youtube.com/watch?v=8F2nRjzZmsg
+      KaisarTV | Percaya Karma! Coach Justin Blak-Blakan Cerita! #KPODS
+[150] _ag_x7mA7tI [v2_extra | auto_expansion | Gaming Esports] kom30k=142 judol=2 obf=2 | https://www.youtube.com/watch?v=_ag_x7mA7tI
+      Oura | INI SKYLAR APA YA , BETRIX 17 KILL GILA INI!! RRQ VS ONIC MATCH 1 BO 5
+[151] 9N-Zpdo7uF4 [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=49 judol=18 obf=18 | https://www.youtube.com/watch?v=9N-Zpdo7uF4
+      Mamank Kuliner | GAK WAJAR!! BAKMI PAKE SATE KULIT GEDE + DAGING BAKAR!! RATING TINGGI TAPI WORTH IT GAK NIH?!
+[152] zEGLr-58yj8 [v2_extra | auto_expansion | Gaming Esports] kom30k=186 judol=2 obf=2 | https://www.youtube.com/watch?v=zEGLr-58yj8
+      Oura | Kekompakan EVOS REUNI yang menggila, BIKIN TERHARU ngelihat nya!!
+[153] graHK4Yvsgs [v2_extra | auto_expansion | Umum / Snowball] kom30k=192 judol=0 obf=0 | https://www.youtube.com/watch?v=graHK4Yvsgs
+      Doracimin | Dunia Sulap Part 2
+[154] dOzt6fHY8Tw [v2_extra | auto_expansion | Gaming Esports] kom30k=241 judol=0 obf=0 | https://www.youtube.com/watch?v=dOzt6fHY8Tw
+      Donkey BAR BAR | MAIN SAMA DONKEY JR??LAND OF DAWN PUN RATA SAMA JAYSON MAX BAR BAR!!!
+[155] aUDe-VIvKZk [v2_extra | auto_expansion | Umum / Snowball] kom30k=66 judol=0 obf=0 | https://www.youtube.com/watch?v=aUDe-VIvKZk
+      Honor of Kings Indonesia | CG KOLABORASI GARUDA KHAGESWARA X ALFFY REV | Honor of Kings Indonesia
+[156] BsHKSibl4Xw [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=191 judol=1 obf=1 | https://www.youtube.com/watch?v=BsHKSibl4Xw
+      Nex Carlos | NYAMPERIN TANBOY KUN BUAT NANTANGIN LOMBA MAKAN MIE?? | feat. @tanboykun
+[157] hU25pUHusWY [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=229 judol=37 obf=36 | https://www.youtube.com/watch?v=hU25pUHusWY
+      Tirta PengPengPeng | #ngopenk CERITA AMBISI MENJADI PELARI SEKALIGUS PEDAGANG BUAH BERSAMA BEJO MUHAJIR!
+[158] oUTZbMRLsgg [v2_extra | auto_expansion | Politik & Debat Live] kom30k=75 judol=0 obf=0 | https://www.youtube.com/watch?v=oUTZbMRLsgg
+      tvOneNews  | [LIVE] Jokowi Bersaksi, Roy-Tifa Siap Beraksi | Catatan Demokrasi tvOne
+[159] mdYSeki5d9U [v2_extra | auto_expansion | Gaming Esports] kom30k=365 judol=131 obf=90 | https://www.youtube.com/watch?v=mdYSeki5d9U
+      Jonathan Liandi | Jessnolimit Marah Dibilang RW & Momen Seru MPL! - EMPACTION #201
+[160] 5nROzifc_fQ [v2_extra | auto_expansion | Umum / Snowball] kom30k=309 judol=3 obf=2 | https://www.youtube.com/watch?v=5nROzifc_fQ
+      Npc707 | Gw Membuat Chest Raksasa Berisi Semua Biome Di Minecraft Survival
+[161] sCrEJH5wlq8 [v2_extra | auto_expansion | Gaming Esports] kom30k=85 judol=49 obf=13 | https://www.youtube.com/watch?v=sCrEJH5wlq8
+      RRQ Skylar | MANIAC BLAZING DUET FROM SKYLAAAAAR !
+[162] kebLzfViC6c [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=51 judol=0 obf=0 | https://www.youtube.com/watch?v=kebLzfViC6c
+      Ruang Bola | BUNG HARPA KUPAS KASUS SHAYNE: ADA FRAMING BENTURIN STY VS COACH JH DI TIMNAS? PADAHAL...
+[163] 5U7tfGfw1qk [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=55 judol=1 obf=1 | https://www.youtube.com/watch?v=5U7tfGfw1qk
+      Mamank Kuliner | ABIS GUE REVIEW LANGSUNG TUTUP?! BAKSO MALANG TANPA RATING PHOTO PAKE AI, MERINDING BANGET!!
+[164] vsqofxIe_rQ [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=27 judol=2 obf=2 | https://www.youtube.com/watch?v=vsqofxIe_rQ
+      Liga1Match | Persebaya Surabaya vs Java United | Highlight | Pekan 10
+[165] wBDzZQko6JM [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=447 judol=140 obf=130 | https://www.youtube.com/watch?v=wBDzZQko6JM
+      Persija Jakarta | GBK BERGEMURUH! Momen Dramatis Persija Taklukkan Persib | Extra Time
+[166] dnlXu-6Ny3s [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=161 judol=8 obf=8 | https://www.youtube.com/watch?v=dnlXu-6Ny3s
+      OFFSIDE DUO | OFFSIDE DUO #379 : POCHETTINO BUKAN SOLUSI MU? 10 PEMAIN INGGRIS MENANG, REVOLUSI ITALIA BUTUH WAKTU
+[167] OXr9HwyYqaI [v2_extra | auto_expansion | Gaming Esports] kom30k=353 judol=44 obf=44 | https://www.youtube.com/watch?v=OXr9HwyYqaI
+      MPL Indonesia | ONIC vs RRQ HOSHI | Regular Season Week 6 Day 3 | Game 1 | #MPLIDS16
+[168] zpPNX0me8Hk [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=55 judol=0 obf=0 | https://www.youtube.com/watch?v=zpPNX0me8Hk
+      Tirta PengPengPeng | #suaratirta MENJAWAB PERTANYAAN NETIZEN TENTANG MITOS DAN FAKTA KESEHATAN YANG BEREDAR!
+[169] VayOkC0rUMs [v2_extra | auto_expansion | Gaming Esports] kom30k=297 judol=0 obf=0 | https://www.youtube.com/watch?v=VayOkC0rUMs
+      Oura | GEDOR GH EVOS !! Langsung Kita Ajakin Makan Satu Evos !!
+[170] CZcjHE-Kv4w [v2_extra | auto_expansion | Gaming Esports] kom30k=82 judol=0 obf=0 | https://www.youtube.com/watch?v=CZcjHE-Kv4w
+      Donkey BAR BAR | NIATNYA NGETROLL JADI SPRTI TUTURUUU..KETEMUNYA NV SINGAPORE!!!JUEMB00TTT
+[171] Rx8ptipa1q0 [v2_extra | auto_expansion | Gaming Esports] kom30k=140 judol=109 obf=104 | https://www.youtube.com/watch?v=Rx8ptipa1q0
+      RRQ Skylar | SAVAGE DI BASE MUSUH DENGAN RENNER APATHY FROM SKYLAR !!
+[172] of_DAFt8HE8 [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=311 judol=0 obf=0 | https://www.youtube.com/watch?v=of_DAFt8HE8
+      Mamank Kuliner | MAKANAN DI RESTO INI ANEH SEMUA ! CHICKEN CORDON BLEUNYA GAK FRESH ?! - SAD FOOD
+[173] dhpTWe6J1mg [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=17 judol=0 obf=0 | https://www.youtube.com/watch?v=dhpTWe6J1mg
+      Ruang Bola | KENAPA STY DI PERSIJA LEBIH ATTACK DARIPADA TIMNAS, MALIK WILDAN:  BISA JUARA ASALKAN...
+[174] R5IkkCP9vFk [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=254 judol=10 obf=1 | https://www.youtube.com/watch?v=R5IkkCP9vFk
+      Nex Carlos | NANTANGIN TANBOY KUN LAGI, ADU CEPET MAKAN BAKMI!!
+[175] uXo5QfI4NNE [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=216 judol=86 obf=86 | https://www.youtube.com/watch?v=uXo5QfI4NNE
+      Mamank Kuliner | MAAF! GUE CUMA JUJUR SOAL BAKSO GACOAN INI! MENDING JUAL MIE AJA?!!
+[176] dwBSlOnaUF0 [v2_extra | auto_expansion | Politik & Debat Live] kom30k=297 judol=1 obf=1 | https://www.youtube.com/watch?v=dwBSlOnaUF0
+      tvOneNews  | Denny Indrayana: Saya Tidak Pernah Dengar UGM Sebut Ijazah Jokowi Asli | Catatan Demokrasi
+[177] cevmLj5Nf4U [v2_extra | auto_expansion | Umum / Snowball] kom30k=108 judol=0 obf=0 | https://www.youtube.com/watch?v=cevmLj5Nf4U
+      Doracimin | Ketika Dunia Terbalik - Animasi Doracimin
+[178] uHvosFCXYZs [v2_extra | auto_expansion | Gaming Esports] kom30k=314 judol=1 obf=1 | https://www.youtube.com/watch?v=uHvosFCXYZs
+      Jess No Limit | Top Global YSS Lawan Brandon Kent - Mobile Legends
+[179] bRaikjmZUkU [v2_extra | auto_expansion | Gaming Esports] kom30k=18 judol=0 obf=0 | https://www.youtube.com/watch?v=bRaikjmZUkU
+      Skylar | CLAUDE EL REHAT IZIN TAMPIL !!
+[180] hGxJEfGiHj0 [v2_extra | auto_expansion | Umum / Snowball] kom30k=70 judol=0 obf=0 | https://www.youtube.com/watch?v=hGxJEfGiHj0
+      Royyan Hidayatullah | Momen ARIEL NOAH & BCL Video Call😍
+[181] ZTcxpJ9Mb2w [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=297 judol=1 obf=1 | https://www.youtube.com/watch?v=ZTcxpJ9Mb2w
+      Tirta PengPengPeng | #ngopenk YANG ADA DI KEPALA, YANG ADA DI HATI: BINCANG BERSAMA dr. ANDREAS KURNIAWAN, Sp. KJ.
+[182] eKYJueuxL3k [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=74 judol=0 obf=0 | https://www.youtube.com/watch?v=eKYJueuxL3k
+      Ruang Publik | PERSIJA + PERSIB MENANG, A1 BUNG HARPA: EITS... SEPERTINYA IZIN GBK AMAN, TAPI..
+[183] yS3mgX4sKtE [v2_extra | auto_expansion | Umum / Snowball] kom30k=306 judol=1 obf=0 | https://www.youtube.com/watch?v=yS3mgX4sKtE
+      Npc707 | Gw Membuat Kebun Binatang Berisi Semua Hewan Di Minecraft Survival
+[184] l-TEfrTB3Pw [v2_extra | auto_expansion | Gaming Esports] kom30k=106 judol=77 obf=65 | https://www.youtube.com/watch?v=l-TEfrTB3Pw
+      RRQ Skylar | SAVAGE JANGAN DICARI, TAPI DIKEJAR
+[185] EkfzVjLD0us [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=79 judol=8 obf=5 | https://www.youtube.com/watch?v=EkfzVjLD0us
+      Justinus Lhaksana | 🔴 [LIVE] THE PANGERAN AND JUSTIN SHOW #45
+[186] KmH-SgI8CTw [v2_extra | auto_expansion | Sepak Bola & Podcast Olahraga] kom30k=14 judol=0 obf=0 | https://www.youtube.com/watch?v=KmH-SgI8CTw
+      Ruang Bola | CARA GILA TOLIC UBAH PERSIB, MALIK WILDAN: JUARA PASTI, SALAH SATU DARI 4 KOMPETISI..
+[187] rpmzfBA1ygk [v2_extra | auto_expansion | Gaming Esports] kom30k=525 judol=190 obf=135 | https://www.youtube.com/watch?v=rpmzfBA1ygk
+      RRQ Skylar | NABRAK JURAGAN, TAPI SEMUA GERAKAN BISA KEBACA!
+[188] K4QcXJQ9jN0 [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=59 judol=31 obf=31 | https://www.youtube.com/watch?v=K4QcXJQ9jN0
+      Mamank Kuliner | GAK ADA OTAK! AYCE 15 RIBUAN ?! KAYAK APAAN EMANG?!
+[189] 9C6KhnBxw1o [v2_extra | auto_expansion | Gaming Esports] kom30k=61 judol=0 obf=0 | https://www.youtube.com/watch?v=9C6KhnBxw1o
+      Oura | Charity Match M1 VS M4!! WWW.OURASTORE.COM
+[190] v5P7aULXrRU [v2_extra | auto_expansion | Umum / Snowball] kom30k=307 judol=3 obf=1 | https://www.youtube.com/watch?v=v5P7aULXrRU
+      Doracimin | Kompilasi Dunia Isekai - Animasi Doracimin
+[191] rSndaPh12Og [v2_extra | auto_expansion | Gaming Esports] kom30k=268 judol=0 obf=0 | https://www.youtube.com/watch?v=rSndaPh12Og
+      Donkey BAR BAR | COMBO DONKEY X EMPEROR IS BACK!! PAKAI HERO YANG JARANG DIPICK DIRANKED TETEP OP!!! FT. B1AW4K BATAM
+[192] RS80sgugAcY [v2_extra | auto_expansion | Kuliner & Hiburan Umum] kom30k=412 judol=75 obf=51 | https://www.youtube.com/watch?v=RS80sgugAcY
+      tanboy kun | MUKBANG DI REPUBLIK SEAFOOD NEX CARLOS!!
+
+----------------------------------------------------------------------------------------
+BAGIAN 6: SAMPEL VERBATIM KOMENTAR (OBFUSKASI, HARD NEGATIVE, & DUPLIKAT BOT)
+----------------------------------------------------------------------------------------
+[J-01] UgwFmqQgYKiDhT1SrSd4AaABAg | hU25pUHusWY | Sepak Bola & Podcast Olahraga | obf=['unicode_styling', 'space_split', 'camelcase_merge', 'leetspeak'] | situs=['RUNGK4D']
+       Link: https://www.youtube.com/watch?v=hU25pUHusWY | Channel: Tirta PengPengPeng
+       Verbatim: '“Gua tau lu pada rungk4d di tempat lain! Gua saranin lu m4in disiniＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ.. jangan boong kalo kaga menang❤😎'
+[J-02] UgwBD2RBvZmQC5ySTjV4AaABAg | g2BKzEfZ0f8 | Umum / Snowball | obf=['unicode_styling', 'homoglyph', 'space_split'] | situs=['AERO88', 'DEPO50']
+       Link: https://www.youtube.com/watch?v=g2BKzEfZ0f8 | Channel: Gudang Waifu
+       Verbatim: 'de po 50, jadi 5 juta di 𝘼𝐸ЯО88'
+[J-03] Ugw39hxN4Dw0kPbbKQ54AaABAg | 3hHWZArseh4 | Gaming Esports | obf=['unicode_styling', 'space_split', 'leetspeak'] | situs=['PULAUWIN']
+       Link: https://www.youtube.com/watch?v=3hHWZArseh4 | Channel: Oura
+       Verbatim: '05:35 ⚡️Ｐ ＵＬ 4 Ｕ Ｗ 1 Ｎ ⚡️ tempat ngadu nasib wkwkw'
+[J-04] Ugw3YGOoqeLihmKE2tB4AaABAg | I7mYPdq23sY | Sepak Bola & Podcast Olahraga | obf=['unicode_styling', 'space_split', 'leetspeak'] | situs=['ONLINE138']
+       Link: https://www.youtube.com/watch?v=I7mYPdq23sY | Channel: OFFSIDE DUO
+       Verbatim: 'Gua sampai kebeli motor impian gua di #𝗢𝗡𝗟𝗜𝗡𝗘 𝟭𝟯𝟴 F1ZR ful modif 🗿, pdhal depo 700k jadi 22jt itupun hoki 😋'
+[J-05] UgwwBlHMkkAnyQHHKBN4AaABAg | QEO_eK7bH1M | Sepak Bola & Podcast Olahraga | obf=['unicode_styling', 'homoglyph', 'camelcase_merge'] | situs=['PULAU777']
+       Link: https://www.youtube.com/watch?v=QEO_eK7bH1M | Channel: Indosiar
+       Verbatim: 'Gacir? Udah pasti di ρüℓAυ777.'
+[J-06] UgwyuoBwpr5t3kWOV8x4AaABAg | _dmuFhISokI | Sepak Bola & Podcast Olahraga | obf=['unicode_styling', 'space_split', 'camelcase_merge'] | situs=['PULAU777']
+       Link: https://www.youtube.com/watch?v=_dmuFhISokI | Channel: Gianluigich
+       Verbatim: '💎 Saatnya chill barengＰＵＬＡＵ  7 7 7 !'
+[J-07] Ugy0ubqIJXC4qroXfhJ4AaABAg | GnQtP4Gz6-8 | Sepak Bola & Podcast Olahraga | obf=['unicode_styling', 'space_split', 'camelcase_merge'] | situs=['RUNGK4D']
+       Link: https://www.youtube.com/watch?v=GnQtP4Gz6-8 | Channel: Justinus Lhaksana
+       Verbatim: 'Gua cuman mau kasi info tapi lu jgn kaget kalo emang bener menyalaＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ.. solusi tepat untuk kaum rungk4d❤😎'
+[J-08] UgxyhuzLmZJ0gHa75Rp4AaABAg | mWlg_xGkqRU | Umum / Snowball | obf=['unicode_styling', 'space_split', 'camelcase_merge'] | situs=[]
+       Link: https://www.youtube.com/watch?v=mWlg_xGkqRU | Channel: Doracimin
+       Verbatim: 'TerbuktiＢＡＮ Ｔ ＥＮ ＧＨ Ｏ ＫＩ..Member baru pasti jepe❤'
+[J-09] Ugw0SgtUMaoT1RE6SeN4AaABAg | _dmuFhISokI | Sepak Bola & Podcast Olahraga | obf=['space_split', 'camelcase_merge'] | situs=['PULAU777', 'JPDIPULAU777']
+       Link: https://www.youtube.com/watch?v=_dmuFhISokI | Channel: Gianluigich
+       Verbatim: 'Aku pertama nyoba langsung jp diPulau777😚'
+[J-10] UgwHHXzrMnxGl3kk96N4AaABAg | l-TEfrTB3Pw | Gaming Esports | obf=['unicode_styling', 'camelcase_merge'] | situs=['PULAU777', 'LAU777']
+       Link: https://www.youtube.com/watch?v=l-TEfrTB3Pw | Channel: RRQ Skylar
+       Verbatim: '06:00 TIMOTHY RONALD Main di ＰⓤＬＡＵ777, serunya tak terkalahkan!'
+[J-11] Ugwjx_eKHA4pIgoP8WB4AaABAg | 5nROzifc_fQ | Umum / Snowball | obf=['space_split', 'camelcase_merge'] | situs=['NPC707', 'KKNPC707']
+       Link: https://www.youtube.com/watch?v=5nROzifc_fQ | Channel: Npc707
+       Verbatim: 'kasian sama KK npc707 aku udah ikutin kkk dari awal ngonten dan map-nya gak ada lagi tapi untung di upload di YouTube bisa dilihat lagi😢'
+[J-12] Ugx3ygYpv0E2naRMwLR4AaABAg | sMnU51EBA6Q | Kuliner & Hiburan Umum | obf=['unicode_styling', 'space_split'] | situs=['RKAH99', 'BERKAH99']
+       Link: https://www.youtube.com/watch?v=sMnU51EBA6Q | Channel: Mamank Kuliner
+       Verbatim: 'Ini sih definisi konten berkualitas! 𝗕𝗘 𝗥𝗞𝗔𝗛𝟵𝟵'
+[J-13] Ugx6ORUw8M4ivFNGsGB4AaABAg | sMnU51EBA6Q | Kuliner & Hiburan Umum | obf=['unicode_styling', 'space_split'] | situs=['IAP46', 'SIAP46']
+       Link: https://www.youtube.com/watch?v=sMnU51EBA6Q | Channel: Mamank Kuliner
+       Verbatim: '06:05 Semua video ⭐ 𝗦 𝗜𝗔𝗣𝟰𝟲 ⭐ tuh berkelas'
+[J-14] UgxGQ8ZtevosdZaRJNt4AaABAg | mdYSeki5d9U | Gaming Esports | obf=['unicode_styling', 'space_split'] | situs=['MANDALIKA77', 'SUPERHOKI']
+       Link: https://www.youtube.com/watch?v=mdYSeki5d9U | Channel: Jonathan Liandi
+       Verbatim: 'Terimakasih Ｍandalika77 memang super hoki keren terpercaya dan nyata'
+[J-15] UgxkDwmPHlo4_OlAO4p4AaABAg.AdJHUCa4FOJAdJpaUrQ5Fa | dnlXu-6Ny3s | Sepak Bola & Podcast Olahraga | obf=['space_split', 'camelcase_merge'] | situs=['FREIBURG30', 'VIGO13']
+       Link: https://www.youtube.com/watch?v=dnlXu-6Ny3s | Channel: OFFSIDE DUO
+       Verbatim: 'Bundesliga vs La Liga (2025/2026): UEFA Champions League, League Phase:\nBorussia Dortmund 4 - 1 Athletic Club\n(League Phase, 2 October 2025)\nBorussia Dortmund 4 - 0 Villarreal CF\n(League Phase, 25 November 2025)\nFC Barcelona 2 - 1 Eintracht Frankfurt\n(League Phase, 26 November 2025)\nAtlético de Madrid 5 - 1 Eintracht\nFrankfurt (League Phase, 10 December\n2025)\nBayer Leverkusen 3 - 0 Villarreal CF\n(League Phase, 28 January 2026)\nUEFA Champions League, Quarter-finals:\nReal Madrid 1-2 FC Bayern München\n(Quarter-finals, Leg 1, 7 April 2026)\nFC Bayern München 4 - 3 Real Madrid\n(Quarter-finals, Leg 2, 15 April 2026)\nUEFA Europa League, Quarter-finals:\nsC Freiburg 3- 0 RC Celta de Vigd\n(Quarter-finals, Leg 1, 9 April 2026)\nRC Celta de Vigo 1- 3 SC Freiburg\n(Quarter-finals, Leg 2, 16 April 2026)\nFunny how people call the Bundesliga a\n"farmers\' league."🤫\nBundesliga clubs went 7 wins, O draws, 2\nlosses against La Liga clubs in European\ncompetition this season, outscoring\nthem 25-13\nThat\'s a 7-2 record against La Liga in\nEurope this season.\nBundesliga teams didn\'t just beat weak\nLa Liga sides. The results came across\ndifferent levels of the table: 7th-placed\nFreiburg beat 6th-placed Celta,\nôth-placed Leverkusen beat 3rd-placec\nVillarreal, 2nd-placed Dortmund beat\n3rd-placed Villarreal, and 1st-placed\nBayern beat 2nd-placed Real Madrid\nMeanwhile, La Liga\'s wins came\nexclusively against the same\n8th-placed Bundesliga side, Eintracht\nFrankfurt.\nImagine Villarreal getting absolutely\ndemolished fucked by a Bundesliga\nteam last season and still finishing 3rd\nin La Liga rank. That says a lot about\nhow "pussy" La Liga is compared to the\nBundesliga🤣\nThat "farmers\' league" you said win 7/9\ngames at official European Competition\nsince October 2025 - April 2026🤫'
+
+--- Sampel Hard Negatives Non-Judol yang Dipertahankan di Kurasi 30k ---
+[HN-01] Slang 'gacor' bola/gaming | UgwYityQyqEdXX6VSyl4AaABAg | 7j9f6VoiaRU | Gaming Esports
+        Verbatim: 'Gacor bg Ler'
+[HN-02] Entitas sah 'Sport77' | UgxYnyElqlwMFF8qeEl4AaABAg | P16Jfcb4IQ8 | Sepak Bola & Podcast Olahraga
+        Verbatim: 'Sebenarnya Kochi emang saranin pelatih Belanda,tp bukan Kluivert jg waktu itu jg dia kaget kenapa JD Kluivert itu d ungkapkan d versus sport77'
+[HN-03] Klub bola 'Dewa United' | UgxIXibu3itlxP4RKUt4AaABAg | HLoKYOC0PlE | Sepak Bola & Podcast Olahraga
+        Verbatim: 'Dewa united sama Persija itu satu kesatuan loh satu kepemilikan,, dan masalah shaen patynama sudah pasti ke garudayaksa !!!'
+[HN-04] Parodi 'Salat24434' / anti-judol | UgyOA0o-JK2_dGKsipl4AaABAg | g2BKzEfZ0f8 | Umum / Snowball
+        Verbatim: 'Pengen kaya? Ayo usaha dan jangan lupa ke masjid untuk Ｓａｌａｔ２４４３４'
+[HN-05] Font gaya user normal | UgxVRdWcvRrC9-KoXyV4AaABAg | 13u5NlbCUa4 | Gaming Esports
+        Verbatim: 'Hari ini hoki, besok harus lebih hoki lagi ᴘᴜʟᴀᴜᴡɪɴ ⚡'
+[HN-06] Reply ZWSP \u200b + @username | UgxxpJwUjxt71lQ3t2t4AaABAg.AGlXUElnggrAGluvR26xIV | 3hHWZArseh4 | Gaming Esports
+        Verbatim: '\u200b\xa0@AnakOrang11\xa0dari m1 nanti terus'
+
+--- Sampel Duplikat Teks Identik Lintas comment_id yang Dipertahankan ---
+[DUP-01] Muncul 15 baris identik | contoh: UgwnOIfxQCws6y979NN4AaABAg@13u5NlbCUa4, Ugy8jmIpSBqt8kRCwZ94AaABAg@13u5NlbCUa4, UgwJ81jbJm-kmGnSdjh4AaABAg@Feh8K8AYT-8
+         Verbatim: 'Malam ini aku bersyukur banget ketemuPULAU 7 7 7.'
+[DUP-02] Muncul 14 baris identik | contoh: UgxAM0rlUgvHugZ-1Pt4AaABAg@13u5NlbCUa4, UgxIjhb_AuB-B5yJKQ94AaABAg@13u5NlbCUa4, UgyQMuvHPKDxc6H3YKt4AaABAg@Feh8K8AYT-8
+         Verbatim: 'Emang GAmpangMenang MainDiPuLau 777....'
+[DUP-03] Muncul 13 baris identik | contoh: UgxheVyB_9gNCrP20DV4AaABAg@13u5NlbCUa4, UgwFQGVIfKZrao58zEh4AaABAg@13u5NlbCUa4, Ugx8MuNpshTC8vHYCsh4AaABAg@13u5NlbCUa4
+         Verbatim: 'Aku Juga Abiss wd main DiPulau777,Bang'
+[DUP-04] Muncul 13 baris identik | contoh: UgwOR3D1g0WFu_pjn9x4AaABAg@13u5NlbCUa4, Ugw4B-_nrRXA813yubB4AaABAg@13u5NlbCUa4, UgyA0PvtomCQA0n58M94AaABAg@13u5NlbCUa4
+         Verbatim: 'MantappPulau777,2hari gua menang tross😭'
+[DUP-05] Muncul 12 baris identik | contoh: UgzJh0e0pWgAczEKn2l4AaABAg@Rx8ptipa1q0, UgxhcYa7BZphwLqSzDJ4AaABAg@Rx8ptipa1q0, UgxpLVrT8HZ4z8NbbA94AaABAg@Rx8ptipa1q0
+         Verbatim: '? 𝗥𝗼𝗺𝗪𝗶𝗻𝟲𝟲 🚩nggak nyangka hasilnya bisa sebesar ini luar biasa😬'
+
+----------------------------------------------------------------------------------------
+AKHIR LAPORAN V2
+----------------------------------------------------------------------------------------

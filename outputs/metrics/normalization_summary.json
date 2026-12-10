@@ -1,0 +1,18 @@
+{
+  "source": "C:\\Zero's Project\\Pemteks_UAS Project\\data\\raw\\raw_youtube_comments_v2_extra.csv",
+  "output_csv": "C:\\Zero's Project\\Pemteks_UAS Project\\data\\interim\\dataset_normalized_4layer.csv",
+  "total_input_rows": 49437,
+  "dropped_empty_rows": 19,
+  "normalized_rows": 49418,
+  "obfuscated_rows": 2487,
+  "obfuscation_type_counts": {
+    "camelcase_merge": 693,
+    "combining_marks": 97,
+    "homoglyph": 50,
+    "leetspeak": 165,
+    "separator_split": 15,
+    "space_split": 594,
+    "unicode_styling": 1391
+  },
+  "generated_at": "2026-12-10T05:00:28.388146+00:00"
+}

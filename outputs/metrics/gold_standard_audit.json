@@ -1,0 +1,73 @@
+{
+  "total_rows": 5000,
+  "labeled_rows": 5000,
+  "missing_gold_label_count": 0,
+  "unresolved_disagreement_count": 0,
+  "consensus_overrides_applied": 10,
+  "needs_discussion_count": 51,
+  "is_complete": true,
+  "label_distribution": {
+    "0": 3373,
+    "1": 1627,
+    "missing": 0
+  },
+  "bucket_breakdown": {
+    "normal_stratified": {
+      "total": 2500,
+      "0": 2497,
+      "1": 3,
+      "missing": 0
+    },
+    "judol_candidate_unique": {
+      "total": 1500,
+      "0": 151,
+      "1": 1349,
+      "missing": 0
+    },
+    "hard_negative": {
+      "total": 1000,
+      "0": 725,
+      "1": 275,
+      "missing": 0
+    }
+  },
+  "domain_breakdown": {
+    "Gaming Esports": 1608,
+    "Kuliner & Hiburan Umum": 805,
+    "Politik & Debat Live": 495,
+    "Sepak Bola & Podcast Olahraga": 1139,
+    "Umum / Snowball": 953
+  },
+  "annotator_counts": {
+    "ariq": 1467,
+    "ariq;renaldo": 290,
+    "consensus": 10,
+    "najwan": 1766,
+    "renaldo": 1467
+  },
+  "unique_normalized_group_keys": 4675,
+  "llm_vs_gold_agreement": {
+    "n_compared": 5000,
+    "agreement_count": 4956,
+    "agreement_rate": 0.9912
+  },
+  "kappa_summary": {
+    "kappa": 0.9307575128098601,
+    "n_overlap": 300,
+    "n_disagreements": 10,
+    "confusion_matrix": [
+      [
+        174,
+        7
+      ],
+      [
+        3,
+        116
+      ]
+    ],
+    "meets_target_085": true
+  },
+  "sample_missing_comment_ids": [],
+  "sample_unresolved_disagreement_ids": [],
+  "generated_at": "2026-12-10T05:24:15.465072+00:00"
+}

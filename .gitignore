@@ -1,0 +1,36 @@
+# Python environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & notebook caches
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS & temporary artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.env
+
+# Large model checkpoints (>100 MB, e.g., IndoBERT / FastText binaries) & smoke outputs
+# Note: outputs/models/ directory is intentionally kept empty in Git; models are generated on GPU execution.
+outputs/_smoke_test/
+outputs/models/**
+!outputs/models/.gitkeep
+
+# Intermediate LLM prelabeling JSONL checkpoint
+data/interim/prelabeling_checkpoint.jsonl
+
+# Explicitly kept tracked (do NOT ignore):
+# - data/raw/
+# - data/processed/gold_standard_labeled.csv
+# - data/processed/cv_splits_seed42.csv
+# - data/interim/label_studio/exported/
+# - data/interim/label_studio/consensus_overrides.csv
+# - outputs/metrics/
+# - outputs/figures/
+# - notebooks/, src/, tests/, app/, scripts/, docs/

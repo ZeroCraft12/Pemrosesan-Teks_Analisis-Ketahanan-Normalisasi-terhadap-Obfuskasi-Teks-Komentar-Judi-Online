@@ -1,0 +1,1213 @@
+========================================================================================
+LAPORAN LENGKAP SCRAPING DATASET RAW KOMENTAR YOUTUBE
+========================================================================================
+Waktu Pembuatan Laporan : 2026-11-23 06:18:23 WIB
+Judul Resmi Proyek      : Analisis Ketahanan Normalisasi Morfologi-Unicode terhadap
+                          Obfuskasi Teks Komentar Judi Daring: Komparasi TF-IDF
+                          N-Gram, FastText-BiLSTM, dan IndoBERT
+Mata Kuliah             : Pemrosesan Teks (Kode: 4920202030, Gasal 2026/2027)
+Program Studi / Instansi: S1 Sains Data, Universitas Negeri Surabaya (UNESA)
+Random Seed Terkunci    : 42
+Status Eksekusi         : completed (berhenti otomatis karena dual quota terpenuhi)
+Mode Integritas Raw     : 100% Uncleaned, Append-Only (True)
+
+File & Artefak Proyek:
+  1. Skrip Scraper       : c:\Zero's Project\Pemteks_UAS Project\src\01_scrape_youtube_raw.py
+  2. Dataset Komentar Raw: c:\Zero's Project\Pemteks_UAS Project\data\raw\raw_youtube_comments.csv
+  3. Log Video Sumber    : c:\Zero's Project\Pemteks_UAS Project\data\raw\source_videos_log.csv
+  4. Checkpoint Resume   : c:\Zero's Project\Pemteks_UAS Project\data\raw\scraping_checkpoint.json
+  5. Ringkasan JSON      : c:\Zero's Project\Pemteks_UAS Project\outputs\metrics\scraping_summary.json
+  6. Workbook Excel      : c:\Zero's Project\Pemteks_UAS Project\outputs\metrics\scraping_summary_report.xlsx
+  7. Suite Pengujian     : c:\Zero's Project\Pemteks_UAS Project\tests\test_scraper_monitor.py (60/60 test lulus)
+
+Aturan Integritas Data yang Diterapkan:
+  - Seluruh komentar yang ditarik disimpan utuh apa adanya di kolom `raw_text`
+    (tanpa pembersihan, normalisasi, atau pembuangan komentar non-judol).
+  - Deduplikasi ketat hanya berbasis `comment_id` unik; teks identik dari akun bot
+    atau `comment_id` berbeda tetap dipertahankan utuh.
+  - Penyimpanan CSV menggunakan encoding `utf-8-sig` (UTF-8 dengan BOM tunggal)
+    agar karakter Unicode kompleks, emoji, Sirilik/Yunani, dan ZWSP tetap utuh.
+  - Mekanisme checkpoint per video dan jeda sopan (2 sampai 5 detik antar video)
+    dengan `youtube-comment-downloader` sebagai pengambil utama dan `yt-dlp` fallback.
+
+========================================================================================
+BAGIAN 2: JENIS DATA (COMMENT SECTION VS LIVE CHAT) & STATISTIK KORPUS MENTAH
+========================================================================================
+Klasifikasi Kanal Interaksi yang Di-scrape:
+  - Jenis Data Diambil : KOLOM KOMENTAR YOUTUBE (YouTube Comment Section), mencakup
+                         komentar utama (Top-Level Comment) dan balasan (Reply).
+  - Urutan Pengambilan : Terbaru (Newest / SORT_BY_RECENT), batas 1.500 komentar/video.
+  - BUKAN Live Chat    : Skrip TIDAK mengambil Live Chat Replay stream saat siaran.
+                         Untuk video berlabel LIVE / arsip siaran langsung (misal
+                         Narasi Newsroom `qlFdJIFXXc8` atau MPL Indonesia), data yang
+                         diambil tetap berasal dari kolom komentar publik di bawah
+                         video arsip (VOD) tersebut.
+
+Statistik Korpus Mentah (Dihitung Langsung dari raw_youtube_comments.csv):
+  - Total Baris / comment_id Unik  : 31.629
+    * Top-Level Comment (is_reply=False) : 23.659 (74,80%)
+    * Reply Comment     (is_reply=True)  : 7.970 (25,20%)
+  - Teks Mentah Unik (`raw_text`)        : 29.785
+  - Duplikat Teks Lintas `comment_id`    : 1.844 baris (dipertahankan utuh)
+  - Baris Mengandung ZWSP (`\u200b`)      : 1.752
+  - Baris Mengandung Invisible Char Lain : 1.792
+  - Komentar Sangat Pendek (1-5 kar.)    : 1.193
+  - Baris Mengandung Non-ASCII / Emoji   : 12.681
+  - Komentar dengan Likes > 0            : 8.211 (maks likes: 1.200, rata-rata: 2,53)
+
+Distribusi Panjang Teks Mentah (`raw_text`):
+  - Panjang Karakter : min=0, Q1=24,0, median=46,0, rata-rata=72,28, Q3=83,0, P95=213,0, maks=5.383
+  - Jumlah Kata      : min=0, Q1=4,0, median=8,0, rata-rata=11,80, Q3=14,0, P95=34,0, maks=821
+
+========================================================================================
+BAGIAN 3: ESTIMASI MONITOR INTERNAL (IN-MEMORY), BREAKDOWN SUMBER & DOMAIN
+========================================================================================
+Catatan Penting: In-memory monitor hanya menghitung estimasi untuk penghentian kuota
+otomatis dan penemuan snowball. Kolom `raw_text` pada CSV tidak pernah diubah.
+
+  - Total Video Di-scrape       : 106 (target batas aman maks 120 video)
+  - Video Dilewati / Gagal      : 22
+  - Estimasi Kandidat Judol     : 1.520 (4,81% dari total komentar; target >= 1.500 terpenuhi)
+  - Estimasi Judol Terobfuskasi : 1.336 (4,22% dari total; 87,89% dari kandidat judol)
+
+Rincian Teknik Obfuskasi yang Terdeteksi (satu komentar bisa memakai > 1 teknik):
+  - unicode_styling    : 1.083
+  - space_split        : 300
+  - camelcase_merge    : 175
+  - leetspeak          : 80
+  - combining_marks    : 29
+  - homoglyph          : 28
+  - separator_split    : 1
+
+Breakdown Berdasarkan Sumber Penemuan (`discovery_source`):
+  - seed            : video=17   | komentar=4.029   | est_judol=443   | est_obf=414
+  - auto_expansion  : video=89   | komentar=27.600  | est_judol=1.077 | est_obf=922
+
+Breakdown Berdasarkan Kategori Domain (`domain_category`):
+  - Gaming Esports                 : video=46  | komentar=5.430  | est_judol=524  | est_obf=482
+  - Sepak Bola & Podcast Olahraga  : video=23  | komentar=9.388  | est_judol=616  | est_obf=603
+  - Politik & Debat Live           : video=6   | komentar=6.334  | est_judol=64   | est_obf=3
+  - Kuliner & Hiburan Umum         : video=8   | komentar=3.825  | est_judol=191  | est_obf=154
+  - Umum / Snowball                : video=23  | komentar=6.652  | est_judol=125  | est_obf=94
+
+Top 20 Nama Situs Judol Aktif yang Terdeteksi Dinamis:
+  PULAUWIN (522), SIAP46 (247), PULAU777 (205), MONA4D (74), BERKAH99 (70), ALEXIS17 (33), PROBET855 (31), DEWADORA (28), KYT4D (28), GARUDAHOKI (24), AERO88 (16), JPDIPULAU777 (16), TEMUPULAU777 (15), LAU777 (13), TIMO4D (13), BANDARPULAU (10), AGUSTOTO (9), MANDALIKA77 (8), PULAU77 (7), DORA77 (5)
+
+========================================================================================
+BAGIAN 4: DAFTAR LENGKAP 106 VIDEO SUMBER (JUDUL, LINK, JENIS DATA & METRIK)
+========================================================================================
+Keterangan: Seluruh 17 URL seed berada pada nomor 1 sampai 17, dilanjutkan 89 video
+hasil auto_expansion (nomor 18 sampai 106). Nilai Judol & Obfuskasi dihitung ulang
+langsung dari CSV mentah menggunakan Monitor v2.
+
+[001] Video ID       : 3hHWZArseh4 (seed | Gaming Esports)
+      Judul Sumber   : Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=3hHWZArseh4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-04-11 | Views: 517.741 | Scraped At: 2026-11-22T16:54:19+00:00
+      Hasil Komentar : Total=377 (Top-Level=306, Reply=71) | Est. Judol=45 | Est. Obfuskasi=33
+----------------------------------------------------------------------------------------
+[002] Video ID       : y5DaCw0yzgI (seed | Gaming Esports)
+      Judul Sumber   : Saking Emosi Gara-Gara Orang Ini Gw Sampe Hapus Mobile Legends!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=y5DaCw0yzgI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-01-10 | Views: 72.350 | Scraped At: 2026-11-22T16:54:32+00:00
+      Hasil Komentar : Total=84 (Top-Level=72, Reply=12) | Est. Judol=25 | Est. Obfuskasi=25
+----------------------------------------------------------------------------------------
+[003] Video ID       : 13u5NlbCUa4 (seed | Gaming Esports)
+      Judul Sumber   : WOMBO COMBO EVOS!! ALBERT The baby alien, the destroyer from EVOS!! EVOS VS AE MATCH 3!!
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=13u5NlbCUa4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-18 | Views: 134.991 | Scraped At: 2026-11-22T16:54:43+00:00
+      Hasil Komentar : Total=130 (Top-Level=124, Reply=6) | Est. Judol=75 | Est. Obfuskasi=74
+----------------------------------------------------------------------------------------
+[004] Video ID       : Feh8K8AYT-8 (seed | Gaming Esports)
+      Judul Sumber   : Duet Miya Oura Sama Franco Jangkric!! Tarik Pliker Pasti Mati - Tapepama!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=Feh8K8AYT-8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-03 | Views: 80.157 | Scraped At: 2026-11-22T16:54:53+00:00
+      Hasil Komentar : Total=64 (Top-Level=63, Reply=1) | Est. Judol=40 | Est. Obfuskasi=38
+----------------------------------------------------------------------------------------
+[005] Video ID       : gvPc-oXXXOU (seed | Gaming Esports)
+      Judul Sumber   : Game Paling Bikin Emosi!! DONKEY Sampe NANGIS Gara2 Ego nya KESENTIL!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=gvPc-oXXXOU
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-09-07 | Views: 96.773 | Scraped At: 2026-11-22T16:55:03+00:00
+      Hasil Komentar : Total=55 (Top-Level=52, Reply=3) | Est. Judol=35 | Est. Obfuskasi=26
+----------------------------------------------------------------------------------------
+[006] Video ID       : 8uHRP57Fd8E (seed | Gaming Esports)
+      Judul Sumber   : PUBG MOBILE FLASH SAMA RYZEN VS ROSEMARY  !! BELAJAR LEBIH BAIK 0.1 % PER HARI !!! LETS GOOO
+      Channel        : Donkey BAR BAR
+      Link Sumber    : https://www.youtube.com/watch?v=8uHRP57Fd8E
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-22 | Views: 15.987 | Scraped At: 2026-11-22T16:55:11+00:00
+      Hasil Komentar : Total=23 (Top-Level=23, Reply=0) | Est. Judol=22 | Est. Obfuskasi=22
+----------------------------------------------------------------------------------------
+[007] Video ID       : WCSW1IzvqIA (seed | Gaming Esports)
+      Judul Sumber   : MAIN PUBG MOBILE FLASH   !! BELAJAR LEBIH BAIK 0.1 % PER HARI !!! LETS GOOO
+      Channel        : Donkey BAR BAR
+      Link Sumber    : https://www.youtube.com/watch?v=WCSW1IzvqIA
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 18.328 | Scraped At: 2026-11-22T16:55:20+00:00
+      Hasil Komentar : Total=2 (Top-Level=2, Reply=0) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[008] Video ID       : TTu4yz7tDYY (seed | Gaming Esports)
+      Judul Sumber   : REACTION AKMJ LUKE EXE | GOKIL BANGET AKMJ!!
+      Channel        : LUKE
+      Link Sumber    : https://www.youtube.com/watch?v=TTu4yz7tDYY
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-12-16 | Views: 507.072 | Scraped At: 2026-11-22T16:55:31+00:00
+      Hasil Komentar : Total=170 (Top-Level=153, Reply=17) | Est. Judol=2 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[009] Video ID       : XZsmHiU-v4c (seed | Gaming Esports)
+      Judul Sumber   : CONTEKAN CEPAT JAGO MLBB - Kursus #KakakKelasMLBB
+      Channel        : Skylar
+      Link Sumber    : https://www.youtube.com/watch?v=XZsmHiU-v4c
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-08-06 | Views: 49.346 | Scraped At: 2026-11-22T16:55:41+00:00
+      Hasil Komentar : Total=175 (Top-Level=168, Reply=7) | Est. Judol=6 | Est. Obfuskasi=6
+----------------------------------------------------------------------------------------
+[010] Video ID       : IdiDaY7Ty6Y (seed | Gaming Esports)
+      Judul Sumber   : MLBB Bahasa Bayi versi Anak Sekolahan - Kursus #KakakKelasMLBB
+      Channel        : Skylar
+      Link Sumber    : https://www.youtube.com/watch?v=IdiDaY7Ty6Y
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-08-03 | Views: 29.620 | Scraped At: 2026-11-22T16:55:54+00:00
+      Hasil Komentar : Total=131 (Top-Level=108, Reply=23) | Est. Judol=25 | Est. Obfuskasi=25
+----------------------------------------------------------------------------------------
+[011] Video ID       : goG0w9UQNkI (seed | Gaming Esports)
+      Judul Sumber   : REVIEW FULL SKIN STREET FIGHTER!!
+      Channel        : Skylar
+      Link Sumber    : https://www.youtube.com/watch?v=goG0w9UQNkI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-07-09 | Views: 28.901 | Scraped At: 2026-11-22T16:56:04+00:00
+      Hasil Komentar : Total=23 (Top-Level=21, Reply=2) | Est. Judol=2 | Est. Obfuskasi=2
+----------------------------------------------------------------------------------------
+[012] Video ID       : 7j9f6VoiaRU (seed | Gaming Esports)
+      Judul Sumber   : GARA GARA ORANG INI, HARITH SKYLAR JADI LICIN DAN JAGO !!
+      Channel        : RRQ Skylar
+      Link Sumber    : https://www.youtube.com/watch?v=7j9f6VoiaRU
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-02-09 | Views: 230.494 | Scraped At: 2026-11-22T16:56:22+00:00
+      Hasil Komentar : Total=160 (Top-Level=118, Reply=42) | Est. Judol=30 | Est. Obfuskasi=29
+----------------------------------------------------------------------------------------
+[013] Video ID       : aeDfVx9TgJQ (seed | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : #tirtabola SATU MEJA LAGI MENGANALISIS LIGA INGGRIS BARENG COACH JUSTIN!
+      Channel        : Tirta PengPengPeng
+      Link Sumber    : https://www.youtube.com/watch?v=aeDfVx9TgJQ
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 585.070 | Scraped At: 2026-11-22T16:56:53+00:00
+      Hasil Komentar : Total=468 (Top-Level=356, Reply=112) | Est. Judol=17 | Est. Obfuskasi=17
+----------------------------------------------------------------------------------------
+[014] Video ID       : HLoKYOC0PlE (seed | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : MUSUH PERSIB = CAPEK & JADWAL RUWET, BUNG HARPA: IGOR TOLIC ROTASI SQUAD TAPI di LIGA INI...
+      Channel        : Ruang Bola
+      Link Sumber    : https://www.youtube.com/watch?v=HLoKYOC0PlE
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-18 | Views: 106.929 | Scraped At: 2026-11-22T16:57:05+00:00
+      Hasil Komentar : Total=156 (Top-Level=151, Reply=5) | Est. Judol=49 | Est. Obfuskasi=47
+----------------------------------------------------------------------------------------
+[015] Video ID       : _dmuFhISokI (seed | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Fans Timnas Berasa Majikan?! Coach Justin: Kalah Kok Pemain Harus Minta Maaf? | Amanya Podcast
+      Channel        : Gianluigich
+      Link Sumber    : https://www.youtube.com/watch?v=_dmuFhISokI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-22 | Views: 138.844 | Scraped At: 2026-11-22T16:57:25+00:00
+      Hasil Komentar : Total=219 (Top-Level=133, Reply=86) | Est. Judol=10 | Est. Obfuskasi=10
+----------------------------------------------------------------------------------------
+[016] Video ID       : qlFdJIFXXc8 (seed | Politik & Debat Live)
+      Judul Sumber   : [LIVE] Debat Perdana Pilkada Jakarta 2024 | Live Connect
+      Channel        : Narasi Newsroom
+      Link Sumber    : https://www.youtube.com/watch?v=qlFdJIFXXc8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat) [VOD Live Stream - diambil Comment Section]
+      Tgl Publikasi  : 2024-10-06 | Views: 546.395 | Scraped At: 2026-11-22T16:58:57+00:00
+      Hasil Komentar : Total=1.500 (Top-Level=1.057, Reply=443) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[017] Video ID       : sMnU51EBA6Q (seed | Kuliner & Hiburan Umum)
+      Judul Sumber   : BURGER MENTERI PENDIDIKAN?! PAKE PHOTO AI BIKIN MERINDING!
+      Channel        : Mamank Kuliner
+      Link Sumber    : https://www.youtube.com/watch?v=sMnU51EBA6Q
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-03 | Views: 446.293 | Scraped At: 2026-11-22T16:59:24+00:00
+      Hasil Komentar : Total=292 (Top-Level=233, Reply=59) | Est. Judol=59 | Est. Obfuskasi=58
+----------------------------------------------------------------------------------------
+[018] Video ID       : XS7feisRncM (auto_expansion | Gaming Esports)
+      Judul Sumber   : Kasih Challenge Abang Abangan Mobile Legend Denda 100K!!  - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=XS7feisRncM
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 44.831 | Scraped At: 2026-11-22T17:00:37+00:00
+      Hasil Komentar : Total=13 (Top-Level=12, Reply=1) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[019] Video ID       : G3GxF7daTng (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Persebaya Surabaya vs Java United FC - Highlights | BRI Super League 2026/27
+      Channel        : Indosiar
+      Link Sumber    : https://www.youtube.com/watch?v=G3GxF7daTng
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 149.338 | Scraped At: 2026-11-22T17:01:06+00:00
+      Hasil Komentar : Total=178 (Top-Level=143, Reply=35) | Est. Judol=63 | Est. Obfuskasi=63
+----------------------------------------------------------------------------------------
+[020] Video ID       : 8Od-1Afu7g8 (auto_expansion | Gaming Esports)
+      Judul Sumber   : KAGURA LEMON Mau Di Troll DEANKT Pake Saber Biar Winratenya Turun!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=8Od-1Afu7g8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-19 | Views: 139.928 | Scraped At: 2026-11-22T17:01:24+00:00
+      Hasil Komentar : Total=66 (Top-Level=59, Reply=7) | Est. Judol=21 | Est. Obfuskasi=21
+----------------------------------------------------------------------------------------
+[021] Video ID       : Ym-lc-hRBLg (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Dewa United Banten FC vs Persita - Highlights | BRI Super League 2026/27
+      Channel        : Indosiar
+      Link Sumber    : https://www.youtube.com/watch?v=Ym-lc-hRBLg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-20 | Views: 249.131 | Scraped At: 2026-11-22T17:01:43+00:00
+      Hasil Komentar : Total=186 (Top-Level=135, Reply=51) | Est. Judol=44 | Est. Obfuskasi=44
+----------------------------------------------------------------------------------------
+[022] Video ID       : kM99uBssHvQ (auto_expansion | Politik & Debat Live)
+      Judul Sumber   : Fakta Mengejutkan dari Judi Online, Ada yang Mengatur? | Fakta tvOne
+      Channel        : tvOneNews 
+      Link Sumber    : https://www.youtube.com/watch?v=kM99uBssHvQ
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2024-04-30 | Views: 1.404.640 | Scraped At: 2026-11-22T17:04:24+00:00
+      Hasil Komentar : Total=1.378 (Top-Level=1.038, Reply=340) | Est. Judol=62 | Est. Obfuskasi=2
+----------------------------------------------------------------------------------------
+[023] Video ID       : DrN9ePVoQxI (auto_expansion | Gaming Esports)
+      Judul Sumber   : Pake Skin Kagura Legend Berasa Kayak Pake Cheat LAG!! Bikin Pusing Musuh!!  - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=DrN9ePVoQxI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-18 | Views: 30.185 | Scraped At: 2026-11-22T17:04:31+00:00
+      Hasil Komentar : Total=19 (Top-Level=18, Reply=1) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[024] Video ID       : Za1cSG7NXpo (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : PSM Makassar vs Persija - Highlights | BRI Super League 2026/27
+      Channel        : Indosiar
+      Link Sumber    : https://www.youtube.com/watch?v=Za1cSG7NXpo
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 230.320 | Scraped At: 2026-11-22T17:05:09+00:00
+      Hasil Komentar : Total=489 (Top-Level=300, Reply=189) | Est. Judol=87 | Est. Obfuskasi=87
+----------------------------------------------------------------------------------------
+[025] Video ID       : AdDmzNQJhMo (auto_expansion | Umum / Snowball)
+      Judul Sumber   : 6 TAHUN HIDUP DI DALAM MOBIL
+      Channel        : JAJAGO KELILING INDONESIA
+      Link Sumber    : https://www.youtube.com/watch?v=AdDmzNQJhMo
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-22 | Views: 95.902 | Scraped At: 2026-11-22T17:05:32+00:00
+      Hasil Komentar : Total=171 (Top-Level=125, Reply=46) | Est. Judol=23 | Est. Obfuskasi=23
+----------------------------------------------------------------------------------------
+[026] Video ID       : gqjB_BwODS4 (auto_expansion | Gaming Esports)
+      Judul Sumber   : Game Paling Memalukan Di Depan Sir JOSE, INGYIN, KEZI!! Kena END TURTLE!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=gqjB_BwODS4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-17 | Views: 26.539 | Scraped At: 2026-11-22T17:05:51+00:00
+      Hasil Komentar : Total=31 (Top-Level=28, Reply=3) | Est. Judol=14 | Est. Obfuskasi=14
+----------------------------------------------------------------------------------------
+[027] Video ID       : 5rOhhFoI9vE (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : PSS Sleman FC vs Arema FC - Highlights | BRI Super League 2026/27
+      Channel        : Indosiar
+      Link Sumber    : https://www.youtube.com/watch?v=5rOhhFoI9vE
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-20 | Views: 170.404 | Scraped At: 2026-11-22T17:06:17+00:00
+      Hasil Komentar : Total=217 (Top-Level=165, Reply=52) | Est. Judol=43 | Est. Obfuskasi=42
+----------------------------------------------------------------------------------------
+[028] Video ID       : ptorUD_e36g (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Jatuh Pulau Terasing Bareng Wanita Cantik,Badai Hiu Mengancam—Pria Miskin Dapat Kuat Super!
+      Channel        : ZHANGYUE Drama Bahasa Indonesia
+      Link Sumber    : https://www.youtube.com/watch?v=ptorUD_e36g
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-11-06 | Views: 269.742 | Scraped At: 2026-11-22T17:06:25+00:00
+      Hasil Komentar : Total=75 (Top-Level=73, Reply=2) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[029] Video ID       : 8P3Vh3YjbPs (auto_expansion | Gaming Esports)
+      Judul Sumber   : Di challenge INGYIN sama Kezi Kalau Menang Bikin Brazilian Dance!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=8P3Vh3YjbPs
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-14 | Views: 30.964 | Scraped At: 2026-11-22T17:06:30+00:00
+      Hasil Komentar : Total=23 (Top-Level=21, Reply=2) | Est. Judol=4 | Est. Obfuskasi=4
+----------------------------------------------------------------------------------------
+[030] Video ID       : S4zOQHYaKD8 (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : PSM Makassar vs Persija Jakarta |Highlight | Pekan 10
+      Channel        : Liga1Match
+      Link Sumber    : https://www.youtube.com/watch?v=S4zOQHYaKD8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 215.504 | Scraped At: 2026-11-22T17:06:59+00:00
+      Hasil Komentar : Total=477 (Top-Level=210, Reply=267) | Est. Judol=5 | Est. Obfuskasi=5
+----------------------------------------------------------------------------------------
+[031] Video ID       : WRXEhG-5CaE (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Eps 20 - PULAU MISTERIUS DI MALUKU UTARA
+      Channel        : JAJAGO KELILING INDONESIA
+      Link Sumber    : https://www.youtube.com/watch?v=WRXEhG-5CaE
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-07-09 | Views: 464.268 | Scraped At: 2026-11-22T17:07:52+00:00
+      Hasil Komentar : Total=559 (Top-Level=327, Reply=232) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[032] Video ID       : MSwtdIb5DJ0 (auto_expansion | Gaming Esports)
+      Judul Sumber   : Popol Di Buff!! Sekarang Kupanya Bisa Dinaikin!! - MOBILE LEGENDS
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=MSwtdIb5DJ0
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-12 | Views: 83.554 | Scraped At: 2026-11-22T17:08:00+00:00
+      Hasil Komentar : Total=28 (Top-Level=26, Reply=2) | Est. Judol=3 | Est. Obfuskasi=3
+----------------------------------------------------------------------------------------
+[033] Video ID       : JkiZYjpZYIY (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Persik Kediri vs PSIM Yogyakarta | Highlight | Pekan 10
+      Channel        : Liga1Match
+      Link Sumber    : https://www.youtube.com/watch?v=JkiZYjpZYIY
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 74.926 | Scraped At: 2026-11-22T17:08:08+00:00
+      Hasil Komentar : Total=46 (Top-Level=25, Reply=21) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[034] Video ID       : VCXMmrFcfMI (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Depresi Karena Judi Online, Pria ini Hancurkan Sejumlah HP Usai Kalah Bermain
+      Channel        : Bangka Pos Official
+      Link Sumber    : https://www.youtube.com/watch?v=VCXMmrFcfMI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2023-09-23 | Views: 183.007 | Scraped At: 2026-11-22T17:08:28+00:00
+      Hasil Komentar : Total=344 (Top-Level=221, Reply=123) | Est. Judol=21 | Est. Obfuskasi=2
+----------------------------------------------------------------------------------------
+[035] Video ID       : WNH5Vq-QWbg (auto_expansion | Gaming Esports)
+      Judul Sumber   : Bawak Kemenangan Buat Sir Jose Langsung Kita Di Kasih Nomor WA!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=WNH5Vq-QWbg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-11 | Views: 20.986 | Scraped At: 2026-11-22T17:08:34+00:00
+      Hasil Komentar : Total=14 (Top-Level=12, Reply=2) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[036] Video ID       : -xsxobjJ2Fs (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Real Madrid 2-1 Celta Vigo | LaLiga 26/27 Match Highlights
+      Channel        : beIN SPORTS Indonesia
+      Link Sumber    : https://www.youtube.com/watch?v=-xsxobjJ2Fs
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 719.520 | Scraped At: 2026-11-22T17:09:09+00:00
+      Hasil Komentar : Total=607 (Top-Level=453, Reply=154) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[037] Video ID       : 7CXoJKeFScQ (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Kenapa Orang Indonesia Numpuk di Jawa? Ternyata Bukan Gara-Gara Jakarta
+      Channel        : Geser Dikit
+      Link Sumber    : https://www.youtube.com/watch?v=7CXoJKeFScQ
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-01 | Views: 255.441 | Scraped At: 2026-11-22T17:09:17+00:00
+      Hasil Komentar : Total=99 (Top-Level=88, Reply=11) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[038] Video ID       : vERA5gT7YA8 (auto_expansion | Gaming Esports)
+      Judul Sumber   : Baru Main Sama Sir Jose Langsung Kita Troll Pake BRUNO SKIN NEYMAR!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=vERA5gT7YA8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-10 | Views: 33.555 | Scraped At: 2026-11-22T17:09:22+00:00
+      Hasil Komentar : Total=17 (Top-Level=14, Reply=3) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[039] Video ID       : CDZnG7srNE4 (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Persib Bandung vs Bali United FC | Highlight | Pekan 10
+      Channel        : Liga1Match
+      Link Sumber    : https://www.youtube.com/watch?v=CDZnG7srNE4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-22 | Views: 60.819 | Scraped At: 2026-11-22T17:09:49+00:00
+      Hasil Komentar : Total=579 (Top-Level=443, Reply=136) | Est. Judol=64 | Est. Obfuskasi=62
+----------------------------------------------------------------------------------------
+[040] Video ID       : xh-CKl6RRpY (auto_expansion | Umum / Snowball)
+      Judul Sumber   : WARKOP DKI - SABAR DULU DONG (1989) FULL HD
+      Channel        : Kristen Protestan
+      Link Sumber    : https://www.youtube.com/watch?v=xh-CKl6RRpY
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-03-25 | Views: 2.492.679 | Scraped At: 2026-11-22T17:10:07+00:00
+      Hasil Komentar : Total=331 (Top-Level=279, Reply=52) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[041] Video ID       : 4uGIQjREDEc (auto_expansion | Gaming Esports)
+      Judul Sumber   : Ngajarin Jankric Main GLOO GLOO Pake Kaki!! Sampe Ketawa sendiri dia!! - Mobile Legends
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=4uGIQjREDEc
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-09 | Views: 26.619 | Scraped At: 2026-11-22T17:10:13+00:00
+      Hasil Komentar : Total=9 (Top-Level=9, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[042] Video ID       : jwL9mlv9snM (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : HIGHLIGHT MATCH | PERSEBAYA 4 - 3 WESTERN AUSTRALIA | INTERNATIONAL FRIENDLY MATCH
+      Channel        : Official Persebaya
+      Link Sumber    : https://www.youtube.com/watch?v=jwL9mlv9snM
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-15 | Views: 151.732 | Scraped At: 2026-11-22T17:10:28+00:00
+      Hasil Komentar : Total=228 (Top-Level=170, Reply=58) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[043] Video ID       : noWcZTDrGn8 (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Orang Indonesia mencoba tinggal di Jepang
+      Channel        : JAJAGO KELILING INDONESIA
+      Link Sumber    : https://www.youtube.com/watch?v=noWcZTDrGn8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-11 | Views: 978.640 | Scraped At: 2026-11-22T17:11:39+00:00
+      Hasil Komentar : Total=549 (Top-Level=270, Reply=279) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[044] Video ID       : kw-JFvWPN5Q (auto_expansion | Gaming Esports)
+      Judul Sumber   : CONGRATULATION BIGETRON BACK TO BACK CHAMPIONS
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=kw-JFvWPN5Q
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-08 | Views: 71.031 | Scraped At: 2026-11-22T17:11:45+00:00
+      Hasil Komentar : Total=18 (Top-Level=12, Reply=6) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[045] Video ID       : v089UwWDcoQ (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Hasil Liga 1 Hari Ini - PSM vs Persija - Klasemen BRI Super League 2026 Terbaru
+      Channel        : Hasil Liga
+      Link Sumber    : https://www.youtube.com/watch?v=v089UwWDcoQ
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 44.584 | Scraped At: 2026-11-22T17:11:55+00:00
+      Hasil Komentar : Total=74 (Top-Level=36, Reply=38) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[046] Video ID       : 75utIjkocf8 (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Pulau ini TERSEMBUNYI selama Puluhan Tahun : TAWALE! | eps 27
+      Channel        : JAJAGO KELILING INDONESIA
+      Link Sumber    : https://www.youtube.com/watch?v=75utIjkocf8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-08-27 | Views: 285.094 | Scraped At: 2026-11-22T17:12:36+00:00
+      Hasil Komentar : Total=296 (Top-Level=151, Reply=145) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[047] Video ID       : FJscJWYlCq4 (auto_expansion | Gaming Esports)
+      Judul Sumber   : LETSGO KOMPEKAN 500 AKAN KU KEJAR!! WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=FJscJWYlCq4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 231.742 | Scraped At: 2026-11-22T17:12:43+00:00
+      Hasil Komentar : Total=16 (Top-Level=11, Reply=5) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[048] Video ID       : 3fU9b4A80pk (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : 🔵 PERSIB MENANG DENGAN CARA GILA‼️ Hasil Akhir Persib bandung vs Bali united BRI super league??
+      Channel        : TOTAL PERSIB - Berita Persib Bandung
+      Link Sumber    : https://www.youtube.com/watch?v=3fU9b4A80pk
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-22 | Views: 18.285 | Scraped At: 2026-11-22T17:12:50+00:00
+      Hasil Komentar : Total=12 (Top-Level=12, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[049] Video ID       : yZww8V2l6dg (auto_expansion | Umum / Snowball)
+      Judul Sumber   : LAGU  : BERKAH 99
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=yZww8V2l6dg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2021-03-07 | Views: 177 | Scraped At: 2026-11-22T17:12:55+00:00
+      Hasil Komentar : Total=3 (Top-Level=2, Reply=1) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[050] Video ID       : RFRZet5kAEo (auto_expansion | Gaming Esports)
+      Judul Sumber   : KITA KOMPEKAN 500!! WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=RFRZet5kAEo
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-20 | Views: 128.914 | Scraped At: 2026-11-22T17:13:00+00:00
+      Hasil Komentar : Total=6 (Top-Level=6, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[051] Video ID       : KPjpmUAW1Es (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Dewa United Banten FC VS PERSIJA - Highlights | BRI Super League 2026/27
+      Channel        : Indosiar
+      Link Sumber    : https://www.youtube.com/watch?v=KPjpmUAW1Es
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-31 | Views: 742.493 | Scraped At: 2026-11-22T17:13:55+00:00
+      Hasil Komentar : Total=1.472 (Top-Level=1.066, Reply=406) | Est. Judol=135 | Est. Obfuskasi=134
+----------------------------------------------------------------------------------------
+[052] Video ID       : aPBH3S2yIpo (auto_expansion | Umum / Snowball)
+      Judul Sumber   : LAGU TERBARU....!!! Datang pulang pergi#berkah99#
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=aPBH3S2yIpo
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-01-21 | Views: 527 | Scraped At: 2026-11-22T17:14:01+00:00
+      Hasil Komentar : Total=6 (Top-Level=4, Reply=2) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[053] Video ID       : cGqkSK0ARek (auto_expansion | Gaming Esports)
+      Judul Sumber   : TIBA TIBA MAGE ARENA!! WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=cGqkSK0ARek
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-20 | Views: 99.482 | Scraped At: 2026-11-22T17:14:08+00:00
+      Hasil Komentar : Total=2 (Top-Level=2, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[054] Video ID       : mrBEYrWYpW8 (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Persib 6-0 Shan United | Shopee Cup 2026/27 | Match Highlights
+      Channel        : ASEAN United FC
+      Link Sumber    : https://www.youtube.com/watch?v=mrBEYrWYpW8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-19 | Views: 339.946 | Scraped At: 2026-11-22T17:14:36+00:00
+      Hasil Komentar : Total=499 (Top-Level=230, Reply=269) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[055] Video ID       : 8k-I1cCMah4 (auto_expansion | Kuliner & Hiburan Umum)
+      Judul Sumber   : KETEMU NASI SAMBEL YANG ENAK, MURAH DAN BANYAK MENU LAUKNYA-WARUNG BERKAH 99 Kuliner Surabaya
+      Channel        : Kulineran Nusantara
+      Link Sumber    : https://www.youtube.com/watch?v=8k-I1cCMah4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2023-07-01 | Views: 487 | Scraped At: 2026-11-22T17:14:42+00:00
+      Hasil Komentar : Total=12 (Top-Level=6, Reply=6) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[056] Video ID       : upD1Nt-BcVg (auto_expansion | Gaming Esports)
+      Judul Sumber   : TIBA TIBA CALL OF DUTY 4 PART 2 !!! WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=upD1Nt-BcVg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-19 | Views: 165.980 | Scraped At: 2026-11-22T17:14:48+00:00
+      Hasil Komentar : Total=15 (Top-Level=14, Reply=1) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[057] Video ID       : QEO_eK7bH1M (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Susah Move On! 40 Gol Terbaik Musim Ini | BRI Liga 1 2024/2025
+      Channel        : Indosiar
+      Link Sumber    : https://www.youtube.com/watch?v=QEO_eK7bH1M
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-06-05 | Views: 698.155 | Scraped At: 2026-11-22T17:15:03+00:00
+      Hasil Komentar : Total=251 (Top-Level=225, Reply=26) | Est. Judol=43 | Est. Obfuskasi=38
+----------------------------------------------------------------------------------------
+[058] Video ID       : _FEbxuU2XcI (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Horor : Makhluk Penghuni Gedung || ngeriiiiiii...!!!! berkah99
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=_FEbxuU2XcI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-03-05 | Views: 136 | Scraped At: 2026-11-22T17:15:07+00:00
+      Hasil Komentar : Total=0 (Top-Level=0, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[059] Video ID       : rRUzF-ZZC_c (auto_expansion | Gaming Esports)
+      Judul Sumber   : PUSH 500 TIPIS SEBELUM MARATON CODMW4!! WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=rRUzF-ZZC_c
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-19 | Views: 169.103 | Scraped At: 2026-11-22T17:15:12+00:00
+      Hasil Komentar : Total=10 (Top-Level=6, Reply=4) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[060] Video ID       : WgeOVmmdmHo (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Persib Bandung 2 - 1 Bali United - Highlights Goals - BRI Super League 2026
+      Channel        : Football Madness
+      Link Sumber    : https://www.youtube.com/watch?v=WgeOVmmdmHo
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-22 | Views: 23.842 | Scraped At: 2026-11-22T17:15:19+00:00
+      Hasil Komentar : Total=22 (Top-Level=10, Reply=12) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[061] Video ID       : PnMVX6os9Yg (auto_expansion | Umum / Snowball)
+      Judul Sumber   : HOROR : KISAH MISTIS // Berkah99
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=PnMVX6os9Yg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-05-05 | Views: 50 | Scraped At: 2026-11-22T17:15:23+00:00
+      Hasil Komentar : Total=0 (Top-Level=0, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[062] Video ID       : Pdzwbe8Ug34 (auto_expansion | Gaming Esports)
+      Judul Sumber   : DIKIT LAGI 500 LAE!!! WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=Pdzwbe8Ug34
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-18 | Views: 228.671 | Scraped At: 2026-11-22T17:15:30+00:00
+      Hasil Komentar : Total=39 (Top-Level=25, Reply=14) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[063] Video ID       : j9903Dx-U0I (auto_expansion | Gaming Esports)
+      Judul Sumber   : FOKUS SOLO RANK LAGI MENUJU BINTANG 500
+      Channel        : Jeje Adriel
+      Link Sumber    : https://www.youtube.com/watch?v=j9903Dx-U0I
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-16 | Views: 92.457 | Scraped At: 2026-11-22T17:15:36+00:00
+      Hasil Komentar : Total=6 (Top-Level=6, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[064] Video ID       : oHMsOLNqxDA (auto_expansion | Kuliner & Hiburan Umum)
+      Judul Sumber   : vlog taman iring witu bersama iwan arka -barsel berkah99
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=oHMsOLNqxDA
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2020-02-02 | Views: 179 | Scraped At: 2026-11-22T17:15:42+00:00
+      Hasil Komentar : Total=1 (Top-Level=1, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[065] Video ID       : yNEBtxkYPDY (auto_expansion | Gaming Esports)
+      Judul Sumber   : SINI ABGKU MC GOGO X FAIRY TAIL!!  #MCGG #MCGGSeason8 #S8grandmagicclash #fairytail #MCGGIDCreators
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=yNEBtxkYPDY
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-18 | Views: 90.029 | Scraped At: 2026-11-22T17:15:48+00:00
+      Hasil Komentar : Total=4 (Top-Level=4, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[066] Video ID       : AZurqYyL9BI (auto_expansion | Gaming Esports)
+      Judul Sumber   : SOLO RANK IS DIFFERENT WHEN YOU MASTER DYRROTH - GLOBAL 1 EXP LANE GUIDE!
+      Channel        : iNGAME
+      Link Sumber    : https://www.youtube.com/watch?v=AZurqYyL9BI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-21 | Views: 198.187 | Scraped At: 2026-11-22T17:16:03+00:00
+      Hasil Komentar : Total=153 (Top-Level=101, Reply=52) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[067] Video ID       : MoDVm0cLfnM (auto_expansion | Umum / Snowball)
+      Judul Sumber   : STUDIO BARU #berkah99#
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=MoDVm0cLfnM
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-01-30 | Views: 89 | Scraped At: 2026-11-22T17:16:08+00:00
+      Hasil Komentar : Total=1 (Top-Level=1, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[068] Video ID       : HFSuEKR1b0w (auto_expansion | Gaming Esports)
+      Judul Sumber   : letskuy push lama lae!! www.ourastore.com
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=HFSuEKR1b0w
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-17 | Views: 363.429 | Scraped At: 2026-11-22T17:16:14+00:00
+      Hasil Komentar : Total=7 (Top-Level=6, Reply=1) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[069] Video ID       : nRDkkpScTF4 (auto_expansion | Gaming Esports)
+      Judul Sumber   : 🔴 LIVE | MPL ID S18 | GRAND FINALS | Bahasa Indonesia
+      Channel        : MPL Indonesia
+      Link Sumber    : https://www.youtube.com/watch?v=nRDkkpScTF4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat) [VOD Live Stream - diambil Comment Section]
+      Tgl Publikasi  : 2026-11-08 | Views: 9.176.310 | Scraped At: 2026-11-22T17:16:37+00:00
+      Hasil Komentar : Total=385 (Top-Level=235, Reply=150) | Est. Judol=2 | Est. Obfuskasi=2
+----------------------------------------------------------------------------------------
+[070] Video ID       : bTVT93KYmhI (auto_expansion | Umum / Snowball)
+      Judul Sumber   : ANAK KE EMPAT TELAH LAHIR #berkah99#
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=bTVT93KYmhI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-02-11 | Views: 98 | Scraped At: 2026-11-22T17:16:42+00:00
+      Hasil Komentar : Total=0 (Top-Level=0, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[071] Video ID       : vRqxmC-JQio (auto_expansion | Gaming Esports)
+      Judul Sumber   : TIBA TIBA CALL OF DUTY 4 WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=vRqxmC-JQio
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-15 | Views: 232.339 | Scraped At: 2026-11-22T17:16:49+00:00
+      Hasil Komentar : Total=11 (Top-Level=11, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[072] Video ID       : d-gspYZnJxA (auto_expansion | Gaming Esports)
+      Judul Sumber   : MPL PH S16 - PLAYOFFS DAY 2 - ONIC VS TLPH GAME 1
+      Channel        : MPL Philippines
+      Link Sumber    : https://www.youtube.com/watch?v=d-gspYZnJxA
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-10-23 | Views: 768.553 | Scraped At: 2026-11-22T17:16:58+00:00
+      Hasil Komentar : Total=116 (Top-Level=95, Reply=21) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[073] Video ID       : J2GuXhSht7E (auto_expansion | Umum / Snowball)
+      Judul Sumber   : KISAH KOMEDI HOROR : JULAK MERAH
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=J2GuXhSht7E
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-08-30 | Views: 82 | Scraped At: 2026-11-22T17:17:03+00:00
+      Hasil Komentar : Total=0 (Top-Level=0, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[074] Video ID       : dcCMAq8uu18 (auto_expansion | Gaming Esports)
+      Judul Sumber   : PUSH TIPIS 500!! MALAM CODMW4!!!! WWW.OURASTORE.COM
+      Channel        : Oura
+      Link Sumber    : https://www.youtube.com/watch?v=dcCMAq8uu18
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-15 | Views: 199.132 | Scraped At: 2026-11-22T17:17:10+00:00
+      Hasil Komentar : Total=36 (Top-Level=33, Reply=3) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[075] Video ID       : u7dLw-qpMMM (auto_expansion | Gaming Esports)
+      Judul Sumber   : 🔴 LIVE | MPL ID S17 | Playoffs Grand Finals | Bahasa Indonesia
+      Channel        : MPL Indonesia
+      Link Sumber    : https://www.youtube.com/watch?v=u7dLw-qpMMM
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat) [VOD Live Stream - diambil Comment Section]
+      Tgl Publikasi  : 2026-06-14 | Views: 9.494.419 | Scraped At: 2026-11-22T17:18:05+00:00
+      Hasil Komentar : Total=1.203 (Top-Level=821, Reply=382) | Est. Judol=4 | Est. Obfuskasi=4
+----------------------------------------------------------------------------------------
+[076] Video ID       : UchjV4snpLE (auto_expansion | Umum / Snowball)
+      Judul Sumber   : IKAN NIKAH : BERKAH99
+      Channel        : BERKAH 99
+      Link Sumber    : https://www.youtube.com/watch?v=UchjV4snpLE
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2021-11-18 | Views: 263 | Scraped At: 2026-11-22T17:18:13+00:00
+      Hasil Komentar : Total=3 (Top-Level=3, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[077] Video ID       : cpX4GgPGmcE (auto_expansion | Gaming Esports)
+      Judul Sumber   : RRQ DI END MINION !!! DEMONKITE KE INDONESIA KALAH RETRI TRUS !! RRQ VS EVOS MATCH 2 MPL !!
+      Channel        : Donkey BAR BAR
+      Link Sumber    : https://www.youtube.com/watch?v=cpX4GgPGmcE
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-08-14 | Views: 12.398 | Scraped At: 2026-11-22T17:18:20+00:00
+      Hasil Komentar : Total=84 (Top-Level=76, Reply=8) | Est. Judol=3 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[078] Video ID       : L6oGha6absw (auto_expansion | Gaming Esports)
+      Judul Sumber   : PATCH BARU PUSH 500 BINTANG IMMORTAL | WINSTREAK 8
+      Channel        : Jeje Adriel
+      Link Sumber    : https://www.youtube.com/watch?v=L6oGha6absw
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-11 | Views: 72.050 | Scraped At: 2026-11-22T17:18:24+00:00
+      Hasil Komentar : Total=4 (Top-Level=4, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[079] Video ID       : g2BKzEfZ0f8 (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Komentar Promosi Judol Merusak Channel Youtuber
+      Channel        : Gudang Waifu
+      Link Sumber    : https://www.youtube.com/watch?v=g2BKzEfZ0f8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-01-11 | Views: 43.444 | Scraped At: 2026-11-22T17:18:56+00:00
+      Hasil Komentar : Total=549 (Top-Level=272, Reply=277) | Est. Judol=31 | Est. Obfuskasi=20
+----------------------------------------------------------------------------------------
+[080] Video ID       : BDCbkIzuuoM (auto_expansion | Gaming Esports)
+      Judul Sumber   : EVOS VS RRQ EL CLASICO PEMBUKA MPL !! - Mobile Legends Indonesia
+      Channel        : Donkey BAR BAR
+      Link Sumber    : https://www.youtube.com/watch?v=BDCbkIzuuoM
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-08-14 | Views: 8.851 | Scraped At: 2026-11-22T17:19:02+00:00
+      Hasil Komentar : Total=20 (Top-Level=20, Reply=0) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[081] Video ID       : _zu2c5CAkKg (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Penipuan TERBESAR dalam Sejarah Indonesia
+      Channel        : Jex Reynard
+      Link Sumber    : https://www.youtube.com/watch?v=_zu2c5CAkKg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-05-27 | Views: 1.154.896 | Scraped At: 2026-11-22T17:39:51+00:00
+      Hasil Komentar : Total=1.500 (Top-Level=1.020, Reply=480) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[082] Video ID       : P16Jfcb4IQ8 (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Mending Cadangan di Eropa! Coach Justin Bongkar Kenapa Pemain Kita Susah Berkembang | Amanya Podcast
+      Channel        : Gianluigich
+      Link Sumber    : https://www.youtube.com/watch?v=P16Jfcb4IQ8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-09-22 | Views: 177.496 | Scraped At: 2026-11-22T17:40:10+00:00
+      Hasil Komentar : Total=186 (Top-Level=112, Reply=74) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[083] Video ID       : y-j0uwW4spA (auto_expansion | Umum / Snowball)
+      Judul Sumber   : It Took Me 1 Year to Perfect This Pizza Dough
+      Channel        : Giovanni Siracusa
+      Link Sumber    : https://www.youtube.com/watch?v=y-j0uwW4spA
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 77.127 | Scraped At: 2026-11-22T17:40:42+00:00
+      Hasil Komentar : Total=256 (Top-Level=154, Reply=102) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[084] Video ID       : 53aj3yM7mMw (auto_expansion | Politik & Debat Live)
+      Judul Sumber   : Rocky Gerung Bicara Suasana Batin Presiden Prabowo Soal Narasi Makar | Catatan Demokrasi
+      Channel        : tvOneNews 
+      Link Sumber    : https://www.youtube.com/watch?v=53aj3yM7mMw
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-17 | Views: 2.546.099 | Scraped At: 2026-11-22T17:41:32+00:00
+      Hasil Komentar : Total=1.215 (Top-Level=963, Reply=252) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[085] Video ID       : vscBC3NM_ps (auto_expansion | Kuliner & Hiburan Umum)
+      Judul Sumber   : TAKJIL RATING TERBURUK ! BURGERNYA KECUT BANGET & PHOTO PRODUKNYA NIPU BANGET ?! - SAD FOOD
+      Channel        : Mamank Kuliner
+      Link Sumber    : https://www.youtube.com/watch?v=vscBC3NM_ps
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-03-10 | Views: 423.569 | Scraped At: 2026-11-22T17:42:16+00:00
+      Hasil Komentar : Total=1.291 (Top-Level=1.043, Reply=248) | Est. Judol=57 | Est. Obfuskasi=52
+----------------------------------------------------------------------------------------
+[086] Video ID       : KBbkIDuyHu0 (auto_expansion | Umum / Snowball)
+      Judul Sumber   : PELIHARAANNYA ORANG KAYA ITU MEMANG BEDA, WANITA NIH BOSS!! ||  Raja Film KOREA
+      Channel        : Raja Anomali
+      Link Sumber    : https://www.youtube.com/watch?v=KBbkIDuyHu0
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-02-24 | Views: 1.686.003 | Scraped At: 2026-11-22T17:42:28+00:00
+      Hasil Komentar : Total=113 (Top-Level=88, Reply=25) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[087] Video ID       : hgMRPYRalUc (auto_expansion | Gaming Esports)
+      Judul Sumber   : VLOG | JUARA ATAU HANYA EKSPETASI BELAKA? | MPL ID PLAYOFFS SEASON 18 JOURNEY
+      Channel        : Team Liquid ID
+      Link Sumber    : https://www.youtube.com/watch?v=hgMRPYRalUc
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-13 | Views: 30.298 | Scraped At: 2026-11-22T17:42:40+00:00
+      Hasil Komentar : Total=120 (Top-Level=96, Reply=24) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[088] Video ID       : K0kxihEHwGw (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Dunia Sulap Part 5
+      Channel        : Doracimin
+      Link Sumber    : https://www.youtube.com/watch?v=K0kxihEHwGw
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-04-26 | Views: 2.012.744 | Scraped At: 2026-11-22T17:43:17+00:00
+      Hasil Komentar : Total=1.001 (Top-Level=823, Reply=178) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[089] Video ID       : vXV3V44iHGo (auto_expansion | Gaming Esports)
+      Judul Sumber   : DIGOCEK META MINTA FOTO, LANGSUNG KITA KASIH PAHAM !!
+      Channel        : RRQ Skylar
+      Link Sumber    : https://www.youtube.com/watch?v=vXV3V44iHGo
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-07-09 | Views: 105.699 | Scraped At: 2026-11-22T17:43:40+00:00
+      Hasil Komentar : Total=384 (Top-Level=289, Reply=95) | Est. Judol=95 | Est. Obfuskasi=88
+----------------------------------------------------------------------------------------
+[090] Video ID       : TGM9pJ6IJkI (auto_expansion | Gaming Esports)
+      Judul Sumber   : AKU MENCOBA GAME VIRAL TENTANG PASAR INDONESIA DI ROBLOX.... Pasar Hutan
+      Channel        : Windah Basudara
+      Link Sumber    : https://www.youtube.com/watch?v=TGM9pJ6IJkI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-15 | Views: 967.208 | Scraped At: 2026-11-22T17:43:56+00:00
+      Hasil Komentar : Total=316 (Top-Level=266, Reply=50) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[091] Video ID       : LWcI9QOU_Ns (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Persija VS Persib - Highlights | BRI Super League 2026/27
+      Channel        : Indosiar
+      Link Sumber    : https://www.youtube.com/watch?v=LWcI9QOU_Ns
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-09-12 | Views: 1.146.654 | Scraped At: 2026-11-22T17:44:41+00:00
+      Hasil Komentar : Total=1.361 (Top-Level=1.031, Reply=330) | Est. Judol=21 | Est. Obfuskasi=21
+----------------------------------------------------------------------------------------
+[092] Video ID       : Oq7CPZKLvBY (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : Warga Lokal #27 : TIMNAS INDONESIA LOLOS DRAMATIS KE FINAL! UJIAN TERBESAR HERDMAN MENANTI
+      Channel        : Justinus Lhaksana
+      Link Sumber    : https://www.youtube.com/watch?v=Oq7CPZKLvBY
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-01 | Views: 597.039 | Scraped At: 2026-11-22T17:45:23+00:00
+      Hasil Komentar : Total=871 (Top-Level=597, Reply=274) | Est. Judol=31 | Est. Obfuskasi=29
+----------------------------------------------------------------------------------------
+[093] Video ID       : _lJ161VWFU8 (auto_expansion | Politik & Debat Live)
+      Judul Sumber   : Blak-blakan! Rocky Gerung Ngaku Tahu Dalang Penyadapan Presiden | Catatan Demokrasi
+      Channel        : tvOneNews 
+      Link Sumber    : https://www.youtube.com/watch?v=_lJ161VWFU8
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-17 | Views: 636.455 | Scraped At: 2026-11-22T17:45:46+00:00
+      Hasil Komentar : Total=558 (Top-Level=437, Reply=121) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[094] Video ID       : fGVJ0PfkiwI (auto_expansion | Kuliner & Hiburan Umum)
+      Judul Sumber   : PENIPU ?! BELI KEBAB DIKIRIM ROTI  TAWAR ! VIRAL DI TWITTER ! - SAD FOOD
+      Channel        : Mamank Kuliner
+      Link Sumber    : https://www.youtube.com/watch?v=fGVJ0PfkiwI
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2024-08-08 | Views: 1.377.016 | Scraped At: 2026-11-22T17:46:41+00:00
+      Hasil Komentar : Total=1.500 (Top-Level=1.280, Reply=220) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[095] Video ID       : cafRhnMfy6A (auto_expansion | Kuliner & Hiburan Umum)
+      Judul Sumber   : VIRAL DI THREADS! KONSUMEN BELI BAKMI DI SINI ADA TAI TIKUSNYA!!
+      Channel        : Mamank Kuliner
+      Link Sumber    : https://www.youtube.com/watch?v=cafRhnMfy6A
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-19 | Views: 129.256 | Scraped At: 2026-11-22T17:46:51+00:00
+      Hasil Komentar : Total=118 (Top-Level=96, Reply=22) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[096] Video ID       : W0GPXCIJCPs (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Sekolah Diliburkan Karena Demo !! - Animasi Doracimin
+      Channel        : Doracimin
+      Link Sumber    : https://www.youtube.com/watch?v=W0GPXCIJCPs
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-09-07 | Views: 812.020 | Scraped At: 2026-11-22T17:47:13+00:00
+      Hasil Komentar : Total=417 (Top-Level=376, Reply=41) | Est. Judol=48 | Est. Obfuskasi=47
+----------------------------------------------------------------------------------------
+[097] Video ID       : 8N2OsQfoPpg (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : GAMBARAN SURGA ITU KELIRU?! Guru Gembul Bongkar Kontradiksi Surga dan Neraka | Amanya Guru
+      Channel        : Gianluigich
+      Link Sumber    : https://www.youtube.com/watch?v=8N2OsQfoPpg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-21 | Views: 68.142 | Scraped At: 2026-11-22T17:47:33+00:00
+      Hasil Komentar : Total=297 (Top-Level=154, Reply=143) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[098] Video ID       : Em5fVi55CdE (auto_expansion | Politik & Debat Live)
+      Judul Sumber   : Susno Duadji: Jejak Elektroniknya Lengkap, Harusnya Penyelidikan Makar Cepat | Catatan Demokrasi
+      Channel        : tvOneNews 
+      Link Sumber    : https://www.youtube.com/watch?v=Em5fVi55CdE
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-17 | Views: 121.230 | Scraped At: 2026-11-22T17:47:51+00:00
+      Hasil Komentar : Total=183 (Top-Level=159, Reply=24) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[099] Video ID       : E7qXd4HVdYU (auto_expansion | Gaming Esports)
+      Judul Sumber   : BANGLER, REQUEST BEATRIX 1 HIT DONG 🤓 !
+      Channel        : RRQ Skylar
+      Link Sumber    : https://www.youtube.com/watch?v=E7qXd4HVdYU
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-07-08 | Views: 98.067 | Scraped At: 2026-11-22T17:48:01+00:00
+      Hasil Komentar : Total=121 (Top-Level=111, Reply=10) | Est. Judol=67 | Est. Obfuskasi=61
+----------------------------------------------------------------------------------------
+[100] Video ID       : Jr5R7R8VD_4 (auto_expansion | Gaming Esports)
+      Judul Sumber   : BTRP BERKUNJUNG KERUMAH @AlshadAhmad! KENALAN SAMA HEWAN2 DAN MASUK KE KANDANG HARIMAU?!
+      Channel        : LUKE
+      Link Sumber    : https://www.youtube.com/watch?v=Jr5R7R8VD_4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-01-05 | Views: 302.852 | Scraped At: 2026-11-22T17:48:14+00:00
+      Hasil Komentar : Total=171 (Top-Level=151, Reply=20) | Est. Judol=3 | Est. Obfuskasi=3
+----------------------------------------------------------------------------------------
+[101] Video ID       : 6SiaZF0PB4w (auto_expansion | Gaming Esports)
+      Judul Sumber   : ATUN BERMAIN ROBLOX DIDALAM GAME ROBLOX !! KOK BISA ?? Feat @sapipurba Roblox
+      Channel        : BANGJBLOX
+      Link Sumber    : https://www.youtube.com/watch?v=6SiaZF0PB4w
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-30 | Views: 702.340 | Scraped At: 2026-11-22T17:48:37+00:00
+      Hasil Komentar : Total=569 (Top-Level=515, Reply=54) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[102] Video ID       : VM888P0aVIQ (auto_expansion | Umum / Snowball)
+      Judul Sumber   : Di Abad Pertengahan
+      Channel        : Doracimin
+      Link Sumber    : https://www.youtube.com/watch?v=VM888P0aVIQ
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2022-06-22 | Views: 840.570 | Scraped At: 2026-11-22T17:48:59+00:00
+      Hasil Komentar : Total=379 (Top-Level=329, Reply=50) | Est. Judol=1 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[103] Video ID       : elwVu8yEJGs (auto_expansion | Sepak Bola & Podcast Olahraga)
+      Judul Sumber   : OFFSIDE DUO #348 : MASA DEPAN TIMNAS INDONESIA CERAH FANS BOLA NGEBET KE AMRIK, PANDJI MALAH KE INDO
+      Channel        : OFFSIDE DUO
+      Link Sumber    : https://www.youtube.com/watch?v=elwVu8yEJGs
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-06-13 | Views: 285.497 | Scraped At: 2026-11-22T17:49:26+00:00
+      Hasil Komentar : Total=493 (Top-Level=292, Reply=201) | Est. Judol=0 | Est. Obfuskasi=0
+----------------------------------------------------------------------------------------
+[104] Video ID       : eHxMsphUzQg (auto_expansion | Kuliner & Hiburan Umum)
+      Judul Sumber   : ALEX ALBON MAKAN INDOMIE CHILI OIL DI WARKOP! HARGANYA 39 RIBU?!!!
+      Channel        : Mamank Kuliner
+      Link Sumber    : https://www.youtube.com/watch?v=eHxMsphUzQg
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-11-17 | Views: 306.487 | Scraped At: 2026-11-22T17:49:41+00:00
+      Hasil Komentar : Total=238 (Top-Level=216, Reply=22) | Est. Judol=40 | Est. Obfuskasi=40
+----------------------------------------------------------------------------------------
+[105] Video ID       : Vk4qFO16am4 (auto_expansion | Politik & Debat Live)
+      Judul Sumber   : DEBAT SERU! Refly Harun vs Dedek Prayudi, Soal Gibran Tidak Memenuhi Syarat | Catatan Demokrasi
+      Channel        : tvOneNews 
+      Link Sumber    : https://www.youtube.com/watch?v=Vk4qFO16am4
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2026-10-07 | Views: 1.542.508 | Scraped At: 2026-11-22T17:50:19+00:00
+      Hasil Komentar : Total=1.500 (Top-Level=1.465, Reply=35) | Est. Judol=2 | Est. Obfuskasi=1
+----------------------------------------------------------------------------------------
+[106] Video ID       : BbD02R_Rs0k (auto_expansion | Kuliner & Hiburan Umum)
+      Judul Sumber   : PANGSIT PEDAS RATING TERBURUK ! INI PEDAS HANYA ILUSI X SAD FOOD !!
+      Channel        : Mamank Kuliner
+      Link Sumber    : https://www.youtube.com/watch?v=BbD02R_Rs0k
+      Jenis Data     : YouTube Comment Section (Top-Level & Reply; bukan Live Chat)
+      Tgl Publikasi  : 2025-08-25 | Views: 313.176 | Scraped At: 2026-11-22T17:50:43+00:00
+      Hasil Komentar : Total=373 (Top-Level=285, Reply=88) | Est. Judol=34 | Est. Obfuskasi=3
+----------------------------------------------------------------------------------------
+
+========================================================================================
+BAGIAN 5: LOG 22 VIDEO KANDIDAT YANG DILEWATI / GAGAL
+========================================================================================
+Video di bawah ini dilewati oleh filter otomatis Phase 2 (Shorts < 60 detik,
+komentar di bawah batas minimum, views snowball rendah, atau video tidak tersedia):
+
+  01. MPE2RX4xaLs | https://www.youtube.com/watch?v=MPE2RX4xaLs | Umum / Snowball | alasan=short_duration_25s | waktu=2026-11-22T17:01:13+00:00
+  02. tSCwcBdvd68 | https://www.youtube.com/watch?v=tSCwcBdvd68 | Kuliner & Hiburan Umum | alasan=low_comment_count_69 | waktu=2026-11-22T17:38:56+00:00
+  03. XKof2dHb-RI | https://www.youtube.com/watch?v=XKof2dHb-RI | Politik & Debat Live | alasan=low_comment_count_17 | waktu=2026-11-22T17:39:57+00:00
+  04. VFOfbdv6GZg | https://www.youtube.com/watch?v=VFOfbdv6GZg | Sepak Bola & Podcast Olahraga | alasan=low_comment_count_23 | waktu=2026-11-22T17:40:47+00:00
+  05. TSzNgXftJoA | https://www.youtube.com/watch?v=TSzNgXftJoA | Sepak Bola & Podcast Olahraga | alasan=low_comment_count_12 | waktu=2026-11-22T17:41:37+00:00
+  06. VvLTnSzJT44 | https://www.youtube.com/watch?v=VvLTnSzJT44 | Sepak Bola & Podcast Olahraga | alasan=snowball_low_views_17 | waktu=2026-11-22T17:44:01+00:00
+  07. gQyDQV4VS2s | https://www.youtube.com/watch?v=gQyDQV4VS2s | Umum / Snowball | alasan=short_duration_14s | waktu=2026-11-22T17:44:45+00:00
+  08. 8CyIpRF-IWY | https://www.youtube.com/watch?v=8CyIpRF-IWY | Gaming Esports | alasan=low_comment_count_64 | waktu=2026-11-22T17:44:47+00:00
+  09. cm7kVv7cbkU | https://www.youtube.com/watch?v=cm7kVv7cbkU | Umum / Snowball | alasan=short_duration_42s | waktu=2026-11-22T17:45:27+00:00
+  10. 1orQsEQwqok | https://www.youtube.com/watch?v=1orQsEQwqok | Umum / Snowball | alasan=snowball_low_views_632 | waktu=2026-11-22T17:45:51+00:00
+  11. QXdiu7EfjTU | https://www.youtube.com/watch?v=QXdiu7EfjTU | Umum / Snowball | alasan=snowball_low_views_536 | waktu=2026-11-22T17:46:55+00:00
+  12. 6OTL1SkaW2Q | https://www.youtube.com/watch?v=6OTL1SkaW2Q | Politik & Debat Live | alasan=low_comment_count_24 | waktu=2026-11-22T17:46:57+00:00
+  13. d10SJoZu90Q | https://www.youtube.com/watch?v=d10SJoZu90Q | Gaming Esports | alasan=low_comment_count_72 | waktu=2026-11-22T17:46:58+00:00
+  14. VDwsA7PyHJg | https://www.youtube.com/watch?v=VDwsA7PyHJg | Umum / Snowball | alasan=snowball_low_views_16 | waktu=2026-11-22T17:47:39+00:00
+  15. xd2JyRVVUyY | https://www.youtube.com/watch?v=xd2JyRVVUyY | Sepak Bola & Podcast Olahraga | alasan=low_comment_count_27 | waktu=2026-11-22T17:47:40+00:00
+  16. a7uO2y9e3Lo | https://www.youtube.com/watch?v=a7uO2y9e3Lo | Umum / Snowball | alasan=snowball_low_views_442 | waktu=2026-11-22T17:47:41+00:00
+  17. B97xB5ZH6BE | https://www.youtube.com/watch?v=B97xB5ZH6BE | Sepak Bola & Podcast Olahraga | alasan=low_comment_count_57 | waktu=2026-11-22T17:47:43+00:00
+  18. GtaK1Q-4HJo | https://www.youtube.com/watch?v=GtaK1Q-4HJo | Umum / Snowball | alasan=short_duration_17s | waktu=2026-11-22T17:47:55+00:00
+  19. XMYM6sbEGZY | https://www.youtube.com/watch?v=XMYM6sbEGZY | Umum / Snowball | alasan=unavailable_or_no_metadata | waktu=2026-11-22T17:48:06+00:00
+  20. zjNL7TnTkYg | https://www.youtube.com/watch?v=zjNL7TnTkYg | Sepak Bola & Podcast Olahraga | alasan=snowball_low_views_12 | waktu=2026-11-22T17:49:32+00:00
+  21. wlmOZgMIRX8 | https://www.youtube.com/watch?v=wlmOZgMIRX8 | Umum / Snowball | alasan=snowball_low_views_52 | waktu=2026-11-22T17:50:25+00:00
+  22. CV91URiBG74 | https://www.youtube.com/watch?v=CV91URiBG74 | Politik & Debat Live | alasan=low_comment_count_8 | waktu=2026-11-22T17:50:26+00:00
+
+========================================================================================
+BAGIAN 6: SAMPEL TULISAN KOMENTAR MENTAH (VERBATIM DARI CSV)
+========================================================================================
+
+--- 6A. 15 Sampel Komentar Terindikasi Judol & Terobfuskasi ---
+
+[J-01] comment_id   : UgwBD2RBvZmQC5ySTjV4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : g2BKzEfZ0f8 | Gudang Waifu | Komentar Promosi Judol Merusak Channel Youtuber
+       Link Video   : https://www.youtube.com/watch?v=g2BKzEfZ0f8
+       Author/Waktu : @Seidelsunaryo-n8t | 1 tahun yang lalu | Likes: 1
+       Monitor Tags : obf=[unicode_styling+homoglyph+space_split] | situs=[AERO88, DEPO50]
+       Tulisan Mentah (Verbatim): de po 50, jadi 5 juta di 𝘼𝐸ЯО88
+
+[J-02] comment_id   : Ugw39hxN4Dw0kPbbKQ54AaABAg | Jenis: Top-Level Comment
+       Sumber Video : 3hHWZArseh4 | Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=3hHWZArseh4
+       Author/Waktu : @AkhileshKumar-om4xi | 1 tahun yang lalu | Likes: 212
+       Monitor Tags : obf=[unicode_styling+space_split+leetspeak] | situs=[PULAUWIN]
+       Tulisan Mentah (Verbatim): 05:35 ⚡️Ｐ ＵＬ 4 Ｕ Ｗ 1 Ｎ ⚡️ tempat ngadu nasib wkwkw
+
+[J-03] comment_id   : UgwwBlHMkkAnyQHHKBN4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : QEO_eK7bH1M | Indosiar | Susah Move On! 40 Gol Terbaik Musim Ini | BRI Liga 1 2024/2025
+       Link Video   : https://www.youtube.com/watch?v=QEO_eK7bH1M
+       Author/Waktu : @sunitasarode2631 | 1 tahun yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+homoglyph+camelcase_merge] | situs=[PULAU777]
+       Tulisan Mentah (Verbatim): Gacir? Udah pasti di ρüℓAυ777.
+
+[J-04] comment_id   : UgwyuoBwpr5t3kWOV8x4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : _dmuFhISokI | Gianluigich | Fans Timnas Berasa Majikan?! Coach Justin: Kalah Kok Pemain Harus Minta Maaf? | Amanya Podcast
+       Link Video   : https://www.youtube.com/watch?v=_dmuFhISokI
+       Author/Waktu : @ClarkVítek | 4 minggu yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+space_split+camelcase_merge] | situs=[PULAU777]
+       Tulisan Mentah (Verbatim): 💎 Saatnya chill barengＰＵＬＡＵ  7 7 7 !
+
+[J-05] comment_id   : Ugw0SgtUMaoT1RE6SeN4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : _dmuFhISokI | Gianluigich | Fans Timnas Berasa Majikan?! Coach Justin: Kalah Kok Pemain Harus Minta Maaf? | Amanya Podcast
+       Link Video   : https://www.youtube.com/watch?v=_dmuFhISokI
+       Author/Waktu : @TorresLautaroBenjamin | 4 minggu yang lalu | Likes: 0
+       Monitor Tags : obf=[space_split+camelcase_merge] | situs=[PULAU777, JPDIPULAU777]
+       Tulisan Mentah (Verbatim): Aku pertama nyoba langsung jp diPulau777😚
+
+[J-06] comment_id   : UgwQrmzYpC7-6UEBhY54AaABAg | Jenis: Top-Level Comment
+       Sumber Video : CDZnG7srNE4 | Liga1Match | Persib Bandung vs Bali United FC | Highlight | Pekan 10
+       Link Video   : https://www.youtube.com/watch?v=CDZnG7srNE4
+       Author/Waktu : @GiselaLancaster | 2 jam yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+camelcase_merge] | situs=[PULAU777, LAU777]
+       Tulisan Mentah (Verbatim): 💥 Bikin hari makin berwarna barengＰⓤＬＡＵ777!
+
+[J-07] comment_id   : Ugx3ygYpv0E2naRMwLR4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : sMnU51EBA6Q | Mamank Kuliner | BURGER MENTERI PENDIDIKAN?! PAKE PHOTO AI BIKIN MERINDING!
+       Link Video   : https://www.youtube.com/watch?v=sMnU51EBA6Q
+       Author/Waktu : @AlexanderKernahan-w3j | 1 bulan yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+space_split] | situs=[RKAH99, BERKAH99]
+       Tulisan Mentah (Verbatim): Ini sih definisi konten berkualitas! 𝗕𝗘 𝗥𝗞𝗔𝗛𝟵𝟵
+
+[J-08] comment_id   : Ugx6ORUw8M4ivFNGsGB4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : sMnU51EBA6Q | Mamank Kuliner | BURGER MENTERI PENDIDIKAN?! PAKE PHOTO AI BIKIN MERINDING!
+       Link Video   : https://www.youtube.com/watch?v=sMnU51EBA6Q
+       Author/Waktu : @MilesArmstrong-c5o | 1 bulan yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+space_split] | situs=[IAP46, SIAP46]
+       Tulisan Mentah (Verbatim): 06:05 Semua video ⭐ 𝗦 𝗜𝗔𝗣𝟰𝟲 ⭐ tuh berkelas
+
+[J-09] comment_id   : Ugxu-wQfu_ddGM5kFgN4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : sMnU51EBA6Q | Mamank Kuliner | BURGER MENTERI PENDIDIKAN?! PAKE PHOTO AI BIKIN MERINDING!
+       Link Video   : https://www.youtube.com/watch?v=sMnU51EBA6Q
+       Author/Waktu : @LianeMoriarty-b7i | 1 bulan yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+space_split] | situs=[BERKAH99, EKBERKAH99]
+       Tulisan Mentah (Verbatim): Gua Yang Habis Wd 43Jt Bil ek😂🤣🙈 𝗕𝗘𝗥𝗞𝗔𝗛𝟵𝟵
+
+[J-10] comment_id   : UgyUQZ9A0-_CtDd1PTd4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : sMnU51EBA6Q | Mamank Kuliner | BURGER MENTERI PENDIDIKAN?! PAKE PHOTO AI BIKIN MERINDING!
+       Link Video   : https://www.youtube.com/watch?v=sMnU51EBA6Q
+       Author/Waktu : @MiaBrooker-k4f | 1 bulan yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+space_split] | situs=[ERKAH99, BERKAH99]
+       Tulisan Mentah (Verbatim): 14:15 Wajib viral ini!𝗕 𝗘𝗥𝗞𝗔𝗛𝟵𝟵
+
+[J-11] comment_id   : Ugycv6qJychCuqbPFyN4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : 3hHWZArseh4 | Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=3hHWZArseh4
+       Author/Waktu : @AnmolGaming189 | 1 tahun yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+separator_split] | situs=[PULAUWIN]
+       Tulisan Mentah (Verbatim): member setia 𝐏/𝐔/𝐋/𝐀/𝐔/𝐖/𝐈/𝐍 absen
+
+[J-12] comment_id   : Ugy4Z3WRHRN9XW5q6-p4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : 3hHWZArseh4 | Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=3hHWZArseh4
+       Author/Waktu : @Ksvfamily-74 | 1 tahun yang lalu | Likes: 0
+       Monitor Tags : obf=[combining_marks] | situs=[PULAUWIN]
+       Tulisan Mentah (Verbatim): Gak ribet, tinggal login dan langsung bisa nikmatin serunya P͟͟U͟͟L͟͟A͟͟U͟͟W͟͟I͟͟N͟͟.
+
+[J-13] comment_id   : UgzWSBnAGaihV_Hzrsd4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : 3hHWZArseh4 | Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=3hHWZArseh4
+       Author/Waktu : @kanhasa3737h | 1 tahun yang lalu | Likes: 0
+       Monitor Tags : obf=[combining_marks] | situs=[PULAUWIN]
+       Tulisan Mentah (Verbatim): Kadang gak sadar udah sejam lebih di P͟͟U͟͟L͟͟A͟͟U͟͟W͟͟I͟͟N͟͟.
+
+[J-14] comment_id   : UgxvFndcnuvbpUHx3JF4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : y5DaCw0yzgI | Oura | Saking Emosi Gara-Gara Orang Ini Gw Sampe Hapus Mobile Legends!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=y5DaCw0yzgI
+       Author/Waktu : @JstreetBnh | 1 tahun yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling] | situs=[DEWADORA]
+       Tulisan Mentah (Verbatim): D𝐸𝐖𝐴𝐃𝙊𝐑𝘈 aku main santai, malah hoki terus
+
+[J-15] comment_id   : Ugwfd0nd7MZmXKM9I5x4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : 8uHRP57Fd8E | Donkey BAR BAR | PUBG MOBILE FLASH SAMA RYZEN VS ROSEMARY  !! BELAJAR LEBIH BAIK 0.1 % PER HARI !!! LETS GOOO
+       Link Video   : https://www.youtube.com/watch?v=8uHRP57Fd8E
+       Author/Waktu : @EronAnuk | 57 menit yang lalu | Likes: 0
+       Monitor Tags : obf=[unicode_styling+leetspeak] | situs=[MONA4D]
+       Tulisan Mentah (Verbatim): BJIRR ❤️ 𝑴0𝑵𝑨4𝑫 ❤︎ LAGI 😭😭 siapa yg pegang marketingnya dah
+
+--- 6B. 10 Sampel Komentar Non-Judol & Kasus Ambiguitas Kontekstual (Semantic Hijacking) ---
+
+[N-01] Kategori Uji : Slang Bola/Gaming Sah ('gacor' non-judol)
+       comment_id   : UgyaKAeOyjx31yilD9t4AaABAg.AcGyrhLPj5WAcHnGegOlRu | Jenis: Reply
+       Sumber Video : _dmuFhISokI | Gianluigich | Fans Timnas Berasa Majikan?! Coach Justin: Kalah Kok Pemain Harus Minta Maaf? | Amanya Podcast
+       Link Video   : https://www.youtube.com/watch?v=_dmuFhISokI
+       Author/Waktu : @PuguhSantoso-j2c | 4 minggu yang lalu | Likes: 2
+       Tulisan Mentah (Multi-baris Verbatim):
+       <<<
+         ​@arifinardhia
+         
+         
+         Cocok orang2 ms lalu.....lagian sty udah habis GK gacor..ditimnas
+       >>>
+       Representasi Escaped    : '\u200b@arifinardhia\n\n\nCocok orang2 ms lalu.....lagian sty udah habis GK gacor..ditimnas'
+
+[N-02] Kategori Uji : Konteks Olahraga/Kompetisi ('menang' non-judol)
+       comment_id   : UgyEWa9Ni_Iupbf5n8B4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : 3hHWZArseh4 | Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=3hHWZArseh4
+       Author/Waktu : @inmar_eglin1758 | 1 tahun yang lalu | Likes: 0
+       Tulisan Mentah (Verbatim): Kata kata motivasi (kalo kita kuat pasti kita menang)💪🙏🙏
+
+[N-03] Kategori Uji : Whitelist Entitas Sah ('Sport77')
+       comment_id   : UgxYnyElqlwMFF8qeEl4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : P16Jfcb4IQ8 | Gianluigich | Mending Cadangan di Eropa! Coach Justin Bongkar Kenapa Pemain Kita Susah Berkembang | Amanya Podcast
+       Link Video   : https://www.youtube.com/watch?v=P16Jfcb4IQ8
+       Author/Waktu : @saipulprimbodo4348 | 1 bulan yang lalu | Likes: 2
+       Tulisan Mentah (Verbatim): Sebenarnya Kochi emang saranin pelatih Belanda,tp bukan Kluivert jg waktu itu jg dia kaget kenapa JD Kluivert itu d ungkapkan d versus sport77
+
+[N-04] Kategori Uji : Whitelist Klub Sepak Bola ('Dewa United')
+       comment_id   : UgxIXibu3itlxP4RKUt4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : HLoKYOC0PlE | Ruang Bola | MUSUH PERSIB = CAPEK & JADWAL RUWET, BUNG HARPA: IGOR TOLIC ROTASI SQUAD TAPI di LIGA INI...
+       Link Video   : https://www.youtube.com/watch?v=HLoKYOC0PlE
+       Author/Waktu : @endanghidayat8333 | 2 hari yang lalu | Likes: 0
+       Tulisan Mentah (Verbatim): Dewa united sama Persija itu satu kesatuan loh satu kepemilikan,, dan masalah shaen patynama sudah pasti ke garudayaksa !!!
+
+[N-05] Kategori Uji : Komentar Parodi / Anti-Spam ('Salat24434' / kritik bot judol)
+       comment_id   : Ugxp42RifNaOcY_hnG14AaABAg | Jenis: Top-Level Comment
+       Sumber Video : g2BKzEfZ0f8 | Gudang Waifu | Komentar Promosi Judol Merusak Channel Youtuber
+       Link Video   : https://www.youtube.com/watch?v=g2BKzEfZ0f8
+       Author/Waktu : @bnyk_bacot | 1 tahun yang lalu | Likes: 3
+       Tulisan Mentah (Verbatim): Makin banyak jir bot judolnya
+
+[N-06] Kategori Uji : Reply YouTube Bawaan dengan ZWSP (\u200b) & @username
+       comment_id   : UgxxpJwUjxt71lQ3t2t4AaABAg.AGlXUElnggrAGluvR26xIV | Jenis: Reply
+       Sumber Video : 3hHWZArseh4 | Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=3hHWZArseh4
+       Author/Waktu : @SUKILIAR-r5f | 1 tahun yang lalu | Likes: 0
+       Tulisan Mentah (Verbatim): ​ @AnakOrang11 dari m1 nanti terus
+       Representasi Escaped    : '\u200b\xa0@AnakOrang11\xa0dari m1 nanti terus'
+
+[N-07] Kategori Uji : Komentar Anti-Judi / Edukasi Publik
+       comment_id   : UgyUHxEf5Z1TYZvu_Ml4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : y5DaCw0yzgI | Oura | Saking Emosi Gara-Gara Orang Ini Gw Sampe Hapus Mobile Legends!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=y5DaCw0yzgI
+       Author/Waktu : @amrinlucky328 | 1 tahun yang lalu | Likes: 16
+       Tulisan Mentah (Verbatim): BERENTI BERJUDI STOP DEPOSIT TATAP LAH MASA DEPAN
+
+[N-08] Kategori Uji : Font Gaya Pengguna Normal (Non-Judol)
+       comment_id   : Ugwhr3SNpR_CHM8d-PZ4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : ptorUD_e36g | ZHANGYUE Drama Bahasa Indonesia | Jatuh Pulau Terasing Bareng Wanita Cantik,Badai Hiu Mengancam—Pria Miskin Dapat Kuat Super!
+       Link Video   : https://www.youtube.com/watch?v=ptorUD_e36g
+       Author/Waktu : @AndryfinAndon | 1 tahun yang lalu | Likes: 0
+       Tulisan Mentah (Verbatim): 𝑷𝒓𝒊𝒂 𝒃𝒐𝒅𝒐𝒉 𝒃𝒂𝒏𝒔𝒂𝒕 𝒑𝒆𝒅𝒖𝒍𝒊 𝒃𝒂𝒏𝒈𝒆𝒕 𝒂𝒎𝒂 𝒐𝒓𝒂𝒏𝒈 𝒚𝒈 𝒋𝒂𝒉𝒂𝒕 .𝒉𝒂𝒑𝒖𝒔 𝒄𝒂𝒏𝒅𝒆𝒍 𝒊𝒏𝒊 𝒏𝒈𝒂 𝒍𝒂𝒚𝒂𝒌 𝒂𝒏𝒋𝒊𝒏𝒈 𝒃𝒂𝒈𝒆𝒕
+
+[N-09] Kategori Uji : Komentar Normal Domain Kuliner/Politik dengan Emoji
+       comment_id   : Ugzwte-xFapRrq6S3-Z4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : qlFdJIFXXc8 | Narasi Newsroom | [LIVE] Debat Perdana Pilkada Jakarta 2024 | Live Connect
+       Link Video   : https://www.youtube.com/watch?v=qlFdJIFXXc8
+       Author/Waktu : @vit_jo | 5 bulan yang lalu | Likes: 0
+       Tulisan Mentah (Verbatim): Top banget Jendral Dharma 👍👍
+
+[N-10] Kategori Uji : Komentar Sangat Pendek / Reaksi Singkat (Uncleaned)
+       comment_id   : UgwH0H-9eDm6UWi0NhV4AaABAg | Jenis: Top-Level Comment
+       Sumber Video : 3hHWZArseh4 | Oura | Akhirnya Bisa Reuni Lagi Full Roster EVOS M1 Setelah Bertahun2!! - Mobile Legends
+       Link Video   : https://www.youtube.com/watch?v=3hHWZArseh4
+       Author/Waktu : @daudyalbersaula. | 9 bulan yang lalu | Likes: 0
+       Tulisan Mentah (Verbatim): Gelo"
+
+--- 6C. 5 Contoh Teks Duplikat Identik Lintas comment_id & Akun Berbeda (Dipertahankan Utuh) ---
+
+[D-01] Kemunculan   : 15 baris | 15 akun berbeda | 5 video
+       Contoh ID    : UgwnOIfxQCws6y979NN4AaABAg@13u5NlbCUa4 (@HughesGuido); Ugy8jmIpSBqt8kRCwZ94AaABAg@13u5NlbCUa4 (@PriceLouise-s7j); UgwJ81jbJm-kmGnSdjh4AaABAg@Feh8K8AYT-8 (@FosterMaurício-h7d)
+       Tulisan Mentah (Verbatim): Malam ini aku bersyukur banget ketemuPULAU 7 7 7.
+
+[D-02] Kemunculan   : 13 baris | 13 akun berbeda | 6 video
+       Contoh ID    : UgxheVyB_9gNCrP20DV4AaABAg@13u5NlbCUa4 (@ScottJulie-n3d); UgwFQGVIfKZrao58zEh4AaABAg@13u5NlbCUa4 (@FosterJanaína); Ugx8MuNpshTC8vHYCsh4AaABAg@13u5NlbCUa4 (@GonzalezMaria-g6t)
+       Tulisan Mentah (Verbatim): Aku Juga Abiss wd main DiPulau777,Bang
+
+[D-03] Kemunculan   : 13 baris | 13 akun berbeda | 6 video
+       Contoh ID    : UgxAM0rlUgvHugZ-1Pt4AaABAg@13u5NlbCUa4 (@TorresAlya-r4h); UgxIjhb_AuB-B5yJKQ94AaABAg@13u5NlbCUa4 (@SmithAlicja); UgyQMuvHPKDxc6H3YKt4AaABAg@Feh8K8AYT-8 (@Mendoza서진-t2f)
+       Tulisan Mentah (Verbatim): Emang GAmpangMenang MainDiPuLau 777....
+
+[D-04] Kemunculan   : 13 baris | 13 akun berbeda | 4 video
+       Contoh ID    : UgwOR3D1g0WFu_pjn9x4AaABAg@13u5NlbCUa4 (@HernandezSigrid); Ugw4B-_nrRXA813yubB4AaABAg@13u5NlbCUa4 (@EvansJonathan-i4r); UgyA0PvtomCQA0n58M94AaABAg@13u5NlbCUa4 (@Lewis欣怡)
+       Tulisan Mentah (Verbatim): MantappPulau777,2hari gua menang tross😭
+
+[D-05] Kemunculan   : 11 baris | 11 akun berbeda | 4 video
+       Contoh ID    : Ugze4DPnx_2Z4QQWYXZ4AaABAg@13u5NlbCUa4 (@CampbellMateoValentin); UgzKCBfq2W1SsJq94dB4AaABAg@13u5NlbCUa4 (@ThomasCharlotte-r3i); UgwIjHnfWfgs8pQKSv54AaABAg@Feh8K8AYT-8 (@Cruz-o9f)
+       Tulisan Mentah (Verbatim): Aku Juga Abiss Menang main DiPulau777, Bang
+
+========================================================================================
+BAGIAN 7: SKEMA KOLOM FILE RAW & CATATAN TAHAP SELANJUTNYA
+========================================================================================
+1. Skema `data/raw/raw_youtube_comments.csv` (11 kolom, encoding utf-8-sig):
+   comment_id, video_id, video_url, channel_name, domain_category, author_name,
+   published_time_text, likes_count, is_reply, raw_text, scraped_at
+
+2. Skema `data/raw/source_videos_log.csv` (12 kolom, encoding utf-8-sig):
+   video_id, video_url, video_title, channel_name, domain_category, discovery_source,
+   publish_date, view_count, comments_scraped, estimated_judol_hits,
+   estimated_unicode_obfuscation_hits, scraped_at
+
+3. Catatan Pipeline Selanjutnya (sesuai konteks_project.md & rules.md):
+   - File di dalam folder `data/raw/` bersifat IMMUTABLE (tidak boleh ditimpa/diedit).
+   - Tahap berikutnya: membangun modul normalisasi 4 lapis (`src/02_normalization_pipeline.py`),
+     pre-labeling LLM Zero-Shot + sampling terstratifikasi (`src/03_prelabeling_llm.py`),
+     dan validasi manual di Label Studio untuk menyusun Gold Standard Dataset.
+========================================================================================
+AKHIR LAPORAN
+========================================================================================

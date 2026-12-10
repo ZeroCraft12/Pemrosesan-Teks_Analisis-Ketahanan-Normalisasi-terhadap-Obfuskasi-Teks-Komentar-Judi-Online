@@ -1,0 +1,17 @@
+<View>
+  <Header value="Komentar YouTube (Teks Mentah Asli)" />
+  <Text name="comment_text" value="$raw_text" />
+  <View style="display:flex; flex-wrap:wrap; gap:16px; margin-top:8px; font-size:0.9em; color:#444;">
+    <Text name="meta_domain" value="Domain: $domain_category" />
+    <Text name="meta_bucket" value="Bucket: $sampling_bucket" />
+    <Text name="meta_confidence" value="LLM Confidence: $llm_confidence" />
+    <Text name="meta_reason" value="LLM Reason: $llm_reason" />
+  </View>
+  <Choices name="label" toName="comment_text" choice="single" showInLine="true" required="true">
+    <Choice value="Judol (1)" hotkey="1" />
+    <Choice value="Non-Judol (0)" hotkey="0" />
+  </Choices>
+  <Choices name="needs_discussion" toName="comment_text" choice="multiple">
+    <Choice value="Needs_Discussion" />
+  </Choices>
+</View>

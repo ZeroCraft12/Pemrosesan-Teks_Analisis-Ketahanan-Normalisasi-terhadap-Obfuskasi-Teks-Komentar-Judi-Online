@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-03T04:03:46+00:00",
+  "seed": 42,
+  "model_version": "gemini-3.5-flash-lite",
+  "total_rows": 5000,
+  "bucket_counts": {
+    "normal_stratified": 2500,
+    "judol_candidate_unique": 1500,
+    "hard_negative": 1000
+  },
+  "kappa_subset_count": 300,
+  "kappa_bucket_counts": {
+    "hard_negative": 100,
+    "judol_candidate_unique": 100,
+    "normal_stratified": 100
+  },
+  "member_task_counts": {
+    "tasks_member1_fathan.json": 1175,
+    "tasks_member2_najwan.json": 1175,
+    "tasks_member3_renaldo.json": 1175,
+    "tasks_member4_ariq.json": 1175
+  },
+  "llm_label_distribution": {
+    "0": 3375,
+    "1": 1625,
+    "positive_rate": 0.325
+  },
+  "llm_confidence_stats": {
+    "min": 0.7,
+    "max": 1.0,
+    "mean": 0.988728,
+    "median": 1.0,
+    "below_0_7": 0,
+    "below_0_8": 13
+  },
+  "monitor_vs_llm_agreement": {
+    "total": 5000,
+    "agree_count": 4573,
+    "disagree_count": 427,
+    "agreement_rate": 0.9146,
+    "cohen_kappa": 0.801395,
+    "confusion_counts": {
+      "monitor_0_llm_0": 3224,
+      "monitor_0_llm_1": 276,
+      "monitor_1_llm_0": 151,
+      "monitor_1_llm_1": 1349
+    }
+  },
+  "conflict_cases": [
+    {
+      "comment_id": "Ugw4hP_BDamjooz8AOl4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Komentar ejekan sepak bola yang sah.",
+      "raw_text": "Makan tuh total kebobol botak 5 0 😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂"
+    },
+    {
+      "comment_id": "Ugw5jZl6uKNMYFBfW7N4AaABAg",
+      "domain_category": "Umum / Snowball",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Plesetan kata 'gacor' dikaitkan dengan ibadah salat (SHOLAT5WAKTU), tidak mempromosikan situs judi.",
+      "raw_text": "Aku SHOLAT5WAKTU pahala ku gacir!!!"
+    },
+    {
+      "comment_id": "Ugw9zz6L-AYtHDMmcQZ4AaABAg.AFUXeHc-VhcAFUZ_rAH4uu",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Komentar bernada candaan atau respons terhadap nama yang mirip situs judi, bukan promosi.",
+      "raw_text": "Akira99 kek situs judol aja jir"
+    },
+    {
+      "comment_id": "UgwM4HCliXaw0H9QhrR4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Komentar opini politik.",
+      "raw_text": "Kata Prof Gema 7/ 8 juta orang akan turun ke jalan apabila Gibran diganti. Buktinya apa sekarang🤢🤢🤢 Awalnya suka sekarang kok jadi kelihatan TERMULnya😂😂😂"
+    },
+    {
+      "comment_id": "UgwPw7deoewadrIjPDl4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Diskusi atau penyebutan nama situs yang disamarkan, namun dalam konteks membahas spammer judi, bukan promosi langsung.",
+      "raw_text": "Ini tuh kayak versi soft dari P U L A U W I N."
+    },
+    {
+      "comment_id": "UgwZ29FpuAgTtJg8w5Z4AaABAg",
+      "domain_category": "Gaming Esports",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Komentar diskusi hasil pertandingan olahraga.",
+      "raw_text": "Katanya mau dibantai kmren. Kok kalah 2 0"
+    },
+    {
+      "comment_id": "UgwhQQdgYK5TiwRFSNd4AaABAg.Acxqp4dQSQxAczg6b0VyFZ",
+      "domain_category": "Gaming Esports",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Balasan komentar antar penonton yang normal.",
+      "raw_text": "​@HypnotyseWarlordloh ? masa gitu aja gapaham sih? serius iq lu 78? pantes lah ya"
+    },
+    {
+      "comment_id": "UgwiZEVJA39Jmw_lJpl4AaABAg.9s9E3yeNQX19sBuahBbYi9",
+      "domain_category": "Gaming Esports",
+      "sampling_bucket": "judol_candidate_unique",
+      "monitor_est_judol": 1,
+      "llm_label": 0,
+      "llm_confidence": 1.0,
+      "llm_reason": "Komentar tersebut menggunakan slang 'rungkad' dalam konteks olahraga/sepak bola yang sah tanpa mempromosikan situs judi online.",
+      "raw_text": "Mana tuh yg bilang rungkad???  2-1 kok rungkadddd... 😂😂😂"
+    },
+    {
+      "comment_id": "Ugw-x9WHu9kRoLqaB814AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "hard_negative",
+      "monitor_est_judol": 0,
+      "llm_label": 1,
+      "llm_confidence": 1.0,
+      "llm_reason": "Komentar mempromosikan situs judi GARUDA HOKI menggunakan huruf berjarak dan istilah slot 'jepe'.",
+      "raw_text": "Terpopuler ＧＡ Ｒ Ｕ ＤＡ ＨＯ ＫＩ..Member baru pasti jepee🔥😎"
+    },
+    {
+      "comment_id": "Ugw72rq9SMTyPv9cg6R4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "hard_negative",
+      "monitor_est_judol": 0,
+      "llm_label": 1,
+      "llm_confidence": 1.0,
+      "llm_reason": "Secara eksplisit menyelipkan merek situs judi BERKAH 99 dengan font khusus.",
+      "raw_text": "7:18 𝘽𝙀𝙍𝙆𝘼𝙃 99 kayak pelarian paling nyaman 🐯"
+    },
+    {
+      "comment_id": "Ugw7Jnn5Y_gfqMKqJlR4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "hard_negative",
+      "monitor_est_judol": 0,
+      "llm_label": 1,
+      "llm_confidence": 1.0,
+      "llm_reason": "Promosi situs/slot judi terselubung dengan kata 'jepee' dan nama situs yang disamarkan spasinya.",
+      "raw_text": "TerpopulerＢＡＮ Ｔ ＥＮ ＧＨ Ｏ ＫＩMember baru pasti jepee🔥"
+    },
+    {
+      "comment_id": "Ugw7e8M_UrHhAfj3TfR4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "hard_negative",
+      "monitor_est_judol": 0,
+      "llm_label": 1,
+      "llm_confidence": 1.0,
+      "llm_reason": "Testimoni palsu yang menyelipkan promosi situs judi BERKAH 99.",
+      "raw_text": "0:10 ngopi sambil buka 𝘽𝙀𝙍𝙆𝘼𝙃 99 itu wajib 👍🏻"
+    },
+    {
+      "comment_id": "Ugw8PMV1ZwB3bV6xGbF4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "hard_negative",
+      "monitor_est_judol": 0,
+      "llm_label": 1,
+      "llm_confidence": 1.0,
+      "llm_reason": "Promosi situs judi online BERKAH 99.",
+      "raw_text": "3:10 Dijamin happy temen nongkrong terbaik 𝘽𝙀𝙍𝙆𝘼𝙃 99 🤩"
+    },
+    {
+      "comment_id": "UgwBk8dHU4XzvBAqdx54AaABAg",
+      "domain_category": "Kuliner & Hiburan Umum",
+      "sampling_bucket": "hard_negative",
+      "monitor_est_judol": 0,
+      "llm_label": 1,
+      "llm_confidence": 1.0,
+      "llm_reason": "Menggunakan leetspeak untuk menyamarkan promosi situs toto dan judi online (P4J4K.T0T0 GACOR).",
+      "raw_text": "P 4 J 4 K.T0T0 GACOR BUANGET CUY"
+    },
+    {
+      "comment_id": "UgwCFCodYE1_OWvtISR4AaABAg",
+      "domain_category": "Sepak Bola & Podcast Olahraga",
+      "sampling_bucket": "hard_negative",
+      "monitor_est_judol": 0,
+      "llm_label": 1,
+      "llm_confidence": 1.0,
+      "llm_reason": "Testimoni palsu/pujian hoki yang menyisipkan merek situs judi PULAUWIN.",
+      "raw_text": "Hari ini hoki, besok harus lebih hoki lagi ᴘᴜʟᴀᴜᴡɪɴ ⚡"
+    }
+  ]
+}

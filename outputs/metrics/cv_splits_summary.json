@@ -1,0 +1,153 @@
+{
+  "seed": 42,
+  "n_splits": 5,
+  "total_rows": 5000,
+  "unique_groups": 4675,
+  "group_leakage_count": 0,
+  "overall_label_distribution": {
+    "0": 3373,
+    "1": 1627
+  },
+  "overall_domain_distribution": {
+    "Gaming Esports": 1608,
+    "Kuliner & Hiburan Umum": 805,
+    "Politik & Debat Live": 495,
+    "Sepak Bola & Podcast Olahraga": 1139,
+    "Umum / Snowball": 953
+  },
+  "overall_bucket_distribution": {
+    "hard_negative": 1000,
+    "judol_candidate_unique": 1500,
+    "normal_stratified": 2500
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "val_rows": 1000,
+      "train_rows": 4000,
+      "unique_val_groups": 916,
+      "unique_train_groups": 3759,
+      "group_overlap_count": 0,
+      "label_distribution": {
+        "0": 675,
+        "1": 325
+      },
+      "positive_rate": 0.325,
+      "domain_distribution": {
+        "Gaming Esports": 314,
+        "Kuliner & Hiburan Umum": 142,
+        "Politik & Debat Live": 100,
+        "Sepak Bola & Podcast Olahraga": 231,
+        "Umum / Snowball": 213
+      },
+      "sampling_bucket_distribution": {
+        "hard_negative": 197,
+        "judol_candidate_unique": 289,
+        "normal_stratified": 514
+      }
+    },
+    {
+      "fold": 1,
+      "val_rows": 1001,
+      "train_rows": 3999,
+      "unique_val_groups": 940,
+      "unique_train_groups": 3735,
+      "group_overlap_count": 0,
+      "label_distribution": {
+        "0": 675,
+        "1": 326
+      },
+      "positive_rate": 0.3256743256743257,
+      "domain_distribution": {
+        "Gaming Esports": 342,
+        "Kuliner & Hiburan Umum": 164,
+        "Politik & Debat Live": 95,
+        "Sepak Bola & Podcast Olahraga": 220,
+        "Umum / Snowball": 180
+      },
+      "sampling_bucket_distribution": {
+        "hard_negative": 196,
+        "judol_candidate_unique": 303,
+        "normal_stratified": 502
+      }
+    },
+    {
+      "fold": 2,
+      "val_rows": 999,
+      "train_rows": 4001,
+      "unique_val_groups": 939,
+      "unique_train_groups": 3736,
+      "group_overlap_count": 0,
+      "label_distribution": {
+        "0": 674,
+        "1": 325
+      },
+      "positive_rate": 0.3253253253253253,
+      "domain_distribution": {
+        "Gaming Esports": 343,
+        "Kuliner & Hiburan Umum": 163,
+        "Politik & Debat Live": 96,
+        "Sepak Bola & Podcast Olahraga": 216,
+        "Umum / Snowball": 181
+      },
+      "sampling_bucket_distribution": {
+        "hard_negative": 188,
+        "judol_candidate_unique": 299,
+        "normal_stratified": 512
+      }
+    },
+    {
+      "fold": 3,
+      "val_rows": 1000,
+      "train_rows": 4000,
+      "unique_val_groups": 940,
+      "unique_train_groups": 3735,
+      "group_overlap_count": 0,
+      "label_distribution": {
+        "0": 675,
+        "1": 325
+      },
+      "positive_rate": 0.325,
+      "domain_distribution": {
+        "Gaming Esports": 294,
+        "Kuliner & Hiburan Umum": 166,
+        "Politik & Debat Live": 102,
+        "Sepak Bola & Podcast Olahraga": 253,
+        "Umum / Snowball": 185
+      },
+      "sampling_bucket_distribution": {
+        "hard_negative": 217,
+        "judol_candidate_unique": 302,
+        "normal_stratified": 481
+      }
+    },
+    {
+      "fold": 4,
+      "val_rows": 1000,
+      "train_rows": 4000,
+      "unique_val_groups": 940,
+      "unique_train_groups": 3735,
+      "group_overlap_count": 0,
+      "label_distribution": {
+        "0": 674,
+        "1": 326
+      },
+      "positive_rate": 0.326,
+      "domain_distribution": {
+        "Gaming Esports": 315,
+        "Kuliner & Hiburan Umum": 170,
+        "Politik & Debat Live": 102,
+        "Sepak Bola & Podcast Olahraga": 219,
+        "Umum / Snowball": 194
+      },
+      "sampling_bucket_distribution": {
+        "hard_negative": 202,
+        "judol_candidate_unique": 307,
+        "normal_stratified": 491
+      }
+    }
+  ],
+  "gold_csv": "C:\\Zero's Project\\Pemteks_UAS Project\\data\\processed\\gold_standard_labeled.csv",
+  "splits_csv": "C:\\Zero's Project\\Pemteks_UAS Project\\data\\processed\\cv_splits_seed42.csv",
+  "generated_at": "2026-12-10T05:30:28.166631+00:00"
+}
