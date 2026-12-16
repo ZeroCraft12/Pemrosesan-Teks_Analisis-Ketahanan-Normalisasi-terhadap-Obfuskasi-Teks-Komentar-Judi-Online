@@ -89,7 +89,21 @@ Sumber: `outputs/metrics/scraping_summary_v2.json`
 | 3 | 1.000 | 4.000 | 940 | 3.735 | 675 / 325 | 0,3250 | 0 |
 | 4 | 1.000 | 4.000 | 940 | 3.735 | 674 / 326 | 0,3260 | 0 |
 
-> **Status Eksekusi Model GPU:** Pelatihan penuh (`src/05`–`07`), analisis hilir (`src/08`), grafik 300 DPI (`outputs/figures/`), dan benchmark inferensi terisolasi (`src/09`) disiapkan untuk dijalankan pada mesin GPU / Google Colab menggunakan skrip `scripts/run_all_on_gpu.ps1` atau `scripts/run_all_on_gpu.sh`. Bobot model berukuran besar (`outputs/models/**`) dikecualikan dari Git (`.gitignore`).
+### 5. Ringkasan Hasil Eksperimen Utama (Matriks Ablasi $2 \times 3$ — 5-Fold CV)
+Sumber: `outputs/metrics/ablation_summary_table.csv` (seluruh eksperimen GPU, grafik 300 DPI, analisis hilir, uji eksternal, dan eksekusi master notebook telah selesai dijalankan; bobot model `outputs/models/**` dikecualikan dari Git via `.gitignore`).
+
+| Model | Varian | MCC (Mean ± SD) | F1-Pos (Mean ± SD) | PR-AUC (Mean ± SD) | $\Delta$MCC | $\Delta$F1 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **TF-IDF + Linear SVM** | Raw Minimal | `0,8887 ± 0,0164` | `0,9241 ± 0,0113` | `0,9741 ± 0,0086` | — | — |
+| **TF-IDF + Linear SVM** | **4-Layer Normalized** | **`0,9406 ± 0,0081`** | **`0,9597 ± 0,0055`** | **`0,9899 ± 0,0029`** | **`+0,0519`** | **`+0,0356`** |
+| **TF-IDF + MLP** | Raw Minimal | `0,8657 ± 0,0142` | `0,9084 ± 0,0103` | `0,9678 ± 0,0071` | — | — |
+| **TF-IDF + MLP** | **4-Layer Normalized** | **`0,9142 ± 0,0098`** | **`0,9418 ± 0,0064`** | **`0,9825 ± 0,0038`** | **`+0,0485`** | **`+0,0334`** |
+| **FastText + Bi-LSTM** | Raw Minimal | `0,8784 ± 0,0202` | `0,9166 ± 0,0138` | `0,9677 ± 0,0060` | — | — |
+| **FastText + Bi-LSTM** | **4-Layer Normalized** | **`0,9291 ± 0,0175`** | **`0,9514 ± 0,0125`** | **`0,9822 ± 0,0074`** | **`+0,0507`** | **`+0,0348`** |
+| **IndoBERT (`base-p1`)** | Raw Minimal | `0,9130 ± 0,0193` | `0,9411 ± 0,0134` | `0,9794 ± 0,0121` | — | — |
+| **IndoBERT (`base-p1`)** | **4-Layer Normalized** | **`0,9539 ± 0,0128`** | **`0,9687 ± 0,0089`** | **`0,9917 ± 0,0023`** | **`+0,0409`** | **`+0,0276`** |
+
+* Pada **IndoBERT**, rasio token `[UNK]` turun dari **`6,900%`** (*Raw*) menjadi **`0,003%`** (*Normalized*).
 
 ---
 
@@ -106,9 +120,11 @@ Pemteks_UAS Project/
 │   └── demo_moderator.py                  # Prototipe Streamlit demo normalisasi & moderasi real-time
 ├── scripts/
 │   ├── run_all_on_gpu.ps1                 # Runner end-to-end GPU (Windows PowerShell)
-│   └── run_all_on_gpu.sh                  # Runner end-to-end GPU (Linux / macOS / WSL / Git Bash)
+│   ├── run_all_on_gpu.sh                  # Runner end-to-end GPU (Linux / macOS / WSL / Git Bash)
+│   ├── build_final_report.py              # Generator Laporan Akhir (.docx & .pdf) dari metrik terverifikasi
+│   └── build_presentation_html.py         # Generator materi pendamping presentasi HTML
 ├── notebooks/
-│   └── Main_Pipeline_Pemteks_Judol.ipynb  # Master Notebook terpadu (Bagian 0 - Bagian 9)
+│   └── Main_Pipeline_Pemteks_Judol.ipynb  # Master Notebook terpadu (Bagian 0 - Bagian 9, tereksekusi)
 ├── src/
 │   ├── 01_scrape_youtube_raw.py           # Akuisisi komentar YouTube Gelombang 1 + monitor regex/unicode
 │   ├── 01b_scrape_and_curate_v2.py        # Akuisisi Gelombang 2 + ringkasan korpus terkurasi
@@ -135,41 +151,20 @@ Pemteks_UAS Project/
 ├── data/
 │   ├── raw/                               # 100% READ-ONLY (v1 & v2_extra CSV + logs)
 │   ├── interim/                           # Dataset ternormalisasi, hasil LLM & paket Label Studio (+ exported/)
-│   └── processed/                         # gold_standard_labeled.csv & cv_splits_seed42.csv
+│   └── processed/                         # gold_standard_labeled.csv, cv_splits_seed42.csv & external_test_set.csv
 ├── outputs/
 │   ├── metrics/                           # Audit JSON, CV summary, OOF CSV, eval JSON, benchmark JSON
-│   ├── figures/                           # Grafik 300 DPI & pyLDAvis HTML (dihasilkan saat run GPU)
+│   ├── figures/                           # Grafik 300 DPI & pyLDAvis HTML
+│   ├── reports/                           # verified_references.json & verified_references.md
 │   └── models/                            # Bobot terlatih (diabaikan di .gitignore agar repo <100 MB)
-└── docs/                                  # Proposal & panduan anotasi tim
+└── docs/                                  # Laporan Akhir (DOCX/PDF), slide presentasi, proposal & panduan anotasi
 ```
 
 ---
 
 ## Panduan Operasional & Reproduksi
 
-### 1. Push Awal ke GitHub (Dari Mesin Lokal Ini — PowerShell 5.1)
-
-Pastikan Anda berada di root direktori proyek (`c:\Zero's Project\Pemteks_UAS Project`):
-
-```powershell
-# 1. Inisialisasi repositori Git & set branch utama ke main
-git init
-git branch -M main
-
-# 2. Periksa status file yang akan di-track
-# Pastikan .venv/, outputs/models/, outputs/_smoke_test/, dan prelabeling_checkpoint.jsonl tidak ikut masuk
-git status
-
-# 3. Stage, commit, hubungkan remote resmi, dan push ke GitHub
-git add .
-git commit -m "Initial commit: 4-layer normalization, gold standard 5k, CV splits, modular pipeline & master notebook"
-git remote add origin https://github.com/ZeroCraft12/Pemrosesan-Teks_Analisis-Ketahanan-Normalisasi-terhadap-Obfuskasi-Teks-Komentar-Judi-Online.git
-git push -u origin main
-```
-
----
-
-### 2. Setup & Eksekusi Penuh di Mesin GPU (Laptop Rekan / Server CUDA)
+### 1. Setup & Eksekusi Penuh di Mesin GPU (Laptop / Server CUDA / Colab)
 
 > **Catatan Penting:** Mesin lokal pengembangan menggunakan `.venv` ringan (CPU/unit test). Pada mesin GPU, instal **PyTorch versi CUDA terlebih dahulu** sebelum `pip install -r requirements.txt`.
 
@@ -237,7 +232,7 @@ git push origin main
 
 ---
 
-### 3. Menjalankan Unit Test (`pytest`) & Demo Moderasi Streamlit
+### 2. Menjalankan Unit Test (`pytest`) & Demo Moderasi Streamlit
 
 #### A. Menjalankan Automated Test Suite
 Pada lingkungan lokal ringan tanpa `torch`/`transformers`/`gensim`/`streamlit`, pengujian yang membutuhkan paket GPU/opsional akan otomatis dilewati (`skipif`) sementara seluruh logika inti tetap terverifikasi:
