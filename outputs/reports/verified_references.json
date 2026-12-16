@@ -1,0 +1,439 @@
+{
+  "verified_at": "2026-12-14T01:31:00+07:00",
+  "source_proposal": "docs/Proposal_Ide_Project_Text_Processing.pdf",
+  "primary_verifier": "Consensus MCP search (Free plan, page_size=5, no filters)",
+  "raw_consensus_snapshot": "C:\\Users\\Fathan\\.gemini\\antigravity\\brain\\5cb4bd51-c687-4537-bdbb-53668d704bca\\scratch\\consensus_raw_results.json",
+  "secondary_metadata_checks": [
+    "CrossRef REST API (api.crossref.org)",
+    "ACL Anthology BibTeX (aclanthology.org)",
+    "arXiv API (export.arxiv.org)"
+  ],
+  "total_checked": 10,
+  "valid_count": 10,
+  "invalid_count": 0,
+  "metadata_corrected_count": 6,
+  "new_references_added": 0,
+  "trailing_notice_verbatim": "Upgrade to Consensus Pro to include more data like study design and key takeaways for every result.: https://consensus.app/pricing/?utm_source=unknown",
+  "references": [
+    {
+      "index": 1,
+      "citation_key": "Ammar et al., 2025",
+      "in_text_parenthetical": "(Ammar et al., 2025)",
+      "in_text_narrative": "Ammar et al. (2025)",
+      "status": "VALID",
+      "needs_citation_correction": true,
+      "proposal_citation": "Ammar, M. Z., Putra, R. E., & Yamasari, Y. (2025). Deep Learning-Based Detection of Online Gambling Promotion Spam in Indonesian YouTube Comments. Journal of Applied Informatics and Computing (JAIC), 9(6), 3632–3641. https://doi.org/10.30871/jaic.v9i6.9380",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:01adbbf8-592b-40d5-a580-bc735e18eafe",
+        "title": "Deep Learning-Based Detection of Online Gambling Promotion Spam in Indonesian YouTube Comments",
+        "authors": "Muhammad Zhafran Ammar et al.",
+        "year": 2025,
+        "venue": "Journal of Applied Informatics and Computing",
+        "citations": 8,
+        "url": "https://consensus.app/papers/details/w:01adbbf8-592b-40d5-a580-bc735e18eafe/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Deep+Learning-Based+Detection+of+Online+Gambling+Promotion+Spam+in+Indonesian+YouTube+Comments+Ammar&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Muhammad Zhafran Ammar",
+          "Ricky Eka Putra",
+          "Yuni Yamasari"
+        ],
+        "authors_apa": "Ammar, M. Z., Putra, R. E., & Yamasari, Y.",
+        "year": 2025,
+        "title": "Deep Learning-Based Detection of Online Gambling Promotion Spam in Indonesian YouTube Comments",
+        "venue": "Journal of Applied Informatics and Computing (JAIC)",
+        "volume": "9",
+        "issue": "6",
+        "pages": "3632–3641",
+        "doi": "10.30871/jaic.v9i6.11240",
+        "doi_url": "https://doi.org/10.30871/jaic.v9i6.11240"
+      },
+      "proposal_discrepancies": [
+        "Proposal listed invalid/non-existent DOI 10.30871/jaic.v9i6.9380 (HTTP 404 on doi.org and CrossRef); verified CrossRef & doi.org handle for this paper is 10.30871/jaic.v9i6.11240."
+      ],
+      "corrected_apa_citation": "Ammar, M. Z., Putra, R. E., & Yamasari, Y. (2025). Deep Learning-Based Detection of Online Gambling Promotion Spam in Indonesian YouTube Comments. Journal of Applied Informatics and Computing (JAIC), 9(6), 3632–3641. https://doi.org/10.30871/jaic.v9i6.11240",
+      "reason": "Exact title, author, year, and journal match returned at rank 1 in Consensus; DOI corrected via CrossRef."
+    },
+    {
+      "index": 2,
+      "citation_key": "Anderson et al., 2026",
+      "in_text_parenthetical": "(Anderson et al., 2026)",
+      "in_text_narrative": "Anderson et al. (2026)",
+      "status": "VALID",
+      "needs_citation_correction": true,
+      "proposal_citation": "Anderson, H., Pranoto, V. E., Winata, V. R., & Lucky, H. (2026). Detecting Online Gambling Promotion in Youtube Comments Using Transformer-Based Models. In 2026 International Seminar on Intelligent Business and Edge-Computing Research (ISIBER) (pp. 1–6). IEEE. https://doi.org/10.1109/ISIBER68248.2026.11469786",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:6422531e-7799-4905-a5bb-64daa124682e",
+        "title": "Detecting Online Gambling Promotion in Youtube Comments Using Transformer-Based Models",
+        "authors": "Howan Anderson et al.",
+        "year": 2026,
+        "venue": "International Seminar on Intelligent Business and Edge-Computing Research (ISIBER)",
+        "citations": 1,
+        "url": "https://consensus.app/papers/details/w:6422531e-7799-4905-a5bb-64daa124682e/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Detecting+Online+Gambling+Promotion+in+Youtube+Comments+Using+Transformer-Based+Models+Anderson&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Howan Anderson",
+          "Valina Evelyn Pranoto",
+          "Vanechka Radja Winata",
+          "Henry Lucky"
+        ],
+        "authors_apa": "Anderson, H., Pranoto, V. E., Winata, V. R., & Lucky, H.",
+        "year": 2026,
+        "title": "Detecting Online Gambling Promotion in Youtube Comments Using Transformer-Based Models",
+        "venue": "2026 International Seminar on Intelligent Business and Edge-Computing Research (ISIBER)",
+        "volume": null,
+        "issue": null,
+        "pages": "692–697",
+        "doi": "10.1109/ISIBER68248.2026.11469786",
+        "doi_url": "https://doi.org/10.1109/ISIBER68248.2026.11469786"
+      },
+      "proposal_discrepancies": [
+        "Proposal listed placeholder pages pp. 1–6; verified CrossRef page range is 692–697."
+      ],
+      "corrected_apa_citation": "Anderson, H., Pranoto, V. E., Winata, V. R., & Lucky, H. (2026). Detecting Online Gambling Promotion in Youtube Comments Using Transformer-Based Models. In 2026 International Seminar on Intelligent Business and Edge-Computing Research (ISIBER) (pp. 692–697). IEEE. https://doi.org/10.1109/ISIBER68248.2026.11469786",
+      "reason": "Exact title, author, year, venue, and DOI match returned at rank 1 in Consensus and CrossRef; page range corrected from 1–6 to 692–697."
+    },
+    {
+      "index": 3,
+      "citation_key": "Bitton et al., 2022",
+      "in_text_parenthetical": "(Bitton et al., 2022)",
+      "in_text_narrative": "Bitton et al. (2022)",
+      "status": "VALID",
+      "needs_citation_correction": true,
+      "proposal_citation": "Bitton, J., Pavlova, M., & Evtimov, I. (2022). Adversarial Text Normalization. In Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies: Industry Track (NAACL 2022) (pp. 256–265). Association for Computational Linguistics. https://doi.org/10.18653/v1/2022.naacl-industry.30",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:3adb63d2-fc07-4629-a717-7d84ea7da8b4",
+        "title": "Adversarial Text Normalization",
+        "authors": "Joanna Bitton et al.",
+        "year": 2022,
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+        "citations": 9,
+        "url": "https://consensus.app/papers/details/w:3adb63d2-fc07-4629-a717-7d84ea7da8b4/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Adversarial+Text+Normalization+Bitton&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Joanna Bitton",
+          "Maya Pavlova",
+          "Ivan Evtimov"
+        ],
+        "authors_apa": "Bitton, J., Pavlova, M., & Evtimov, I.",
+        "year": 2022,
+        "title": "Adversarial Text Normalization",
+        "venue": "Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies: Industry Track",
+        "volume": null,
+        "issue": null,
+        "pages": "268–279",
+        "doi": "10.18653/v1/2022.naacl-industry.30",
+        "doi_url": "https://doi.org/10.18653/v1/2022.naacl-industry.30",
+        "acl_anthology_id": "2022.naacl-industry.30"
+      },
+      "proposal_discrepancies": [
+        "Proposal listed pages pp. 256–265; verified ACL Anthology page range is 268–279."
+      ],
+      "corrected_apa_citation": "Bitton, J., Pavlova, M., & Evtimov, I. (2022). Adversarial Text Normalization. In Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies: Industry Track (pp. 268–279). Association for Computational Linguistics. https://doi.org/10.18653/v1/2022.naacl-industry.30",
+      "reason": "Exact title, authors, year, venue, and DOI match returned at rank 1 in Consensus and ACL Anthology; page range corrected from 256–265 to 268–279."
+    },
+    {
+      "index": 4,
+      "citation_key": "Boucher et al., 2022",
+      "in_text_parenthetical": "(Boucher et al., 2022)",
+      "in_text_narrative": "Boucher et al. (2022)",
+      "status": "VALID",
+      "needs_citation_correction": true,
+      "proposal_citation": "Boucher, N., Shumailov, I., Anderson, R., & Papernot, N. (2021). Bad Characters: Imperceptible NLP Attacks. In 2022 IEEE Symposium on Security and Privacy (SP) (pp. 1987–2004). IEEE. https://doi.org/10.1109/SP46214.2022.9833631",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:71d575a5-71da-4aff-9a60-6579cd62c084",
+        "title": "Bad Characters: Imperceptible NLP Attacks",
+        "authors": "Nicholas Boucher et al.",
+        "year": 2022,
+        "venue": "IEEE Symposium on Security and Privacy (S&P)",
+        "citations": 265,
+        "url": "https://consensus.app/papers/details/w:71d575a5-71da-4aff-9a60-6579cd62c084/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Bad+Characters%3A+Imperceptible+NLP+Attacks+Boucher&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Nicholas Boucher",
+          "Ilia Shumailov",
+          "Ross Anderson",
+          "Nicolas Papernot"
+        ],
+        "authors_apa": "Boucher, N., Shumailov, I., Anderson, R., & Papernot, N.",
+        "year": 2022,
+        "title": "Bad Characters: Imperceptible NLP Attacks",
+        "venue": "2022 IEEE Symposium on Security and Privacy (SP)",
+        "volume": null,
+        "issue": null,
+        "pages": "1987–2004",
+        "doi": "10.1109/SP46214.2022.9833641",
+        "doi_url": "https://doi.org/10.1109/SP46214.2022.9833641"
+      },
+      "proposal_discrepancies": [
+        "Proposal cited year (2021) (arXiv preprint year), whereas IEEE S&P proceedings year in Consensus and CrossRef is 2022 (use Boucher et al., 2022 in-text).",
+        "Proposal listed wrong DOI 10.1109/SP46214.2022.9833631 (which resolves to Staat et al., 'Anti-Tamper Radio: System-Level Tamper Detection for Computing Systems'); verified CrossRef DOI for this paper is 10.1109/SP46214.2022.9833641."
+      ],
+      "corrected_apa_citation": "Boucher, N., Shumailov, I., Anderson, R., & Papernot, N. (2022). Bad Characters: Imperceptible NLP Attacks. In 2022 IEEE Symposium on Security and Privacy (SP) (pp. 1987–2004). IEEE. https://doi.org/10.1109/SP46214.2022.9833641",
+      "reason": "Exact title, authors, venue, and pages match returned at rank 1 in Consensus; publication year corrected from 2021 to 2022 and DOI corrected via CrossRef."
+    },
+    {
+      "index": 5,
+      "citation_key": "Chiuseni et al., 2026",
+      "in_text_parenthetical": "(Chiuseni et al., 2026)",
+      "in_text_narrative": "Chiuseni et al. (2026)",
+      "status": "VALID",
+      "needs_citation_correction": false,
+      "proposal_citation": "Chiuseni, D., Bahizire, A., Hama, S., & Ndibwile, J. D. (2026). Adversarial Robustness in Smishing Detection: A Comparative Analysis of Adversarial Fragility in Classical vs. Transformer-Based Detection Systems. arXiv preprint arXiv:2608.12889.",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:45111e61-836f-4d39-af2c-1d135fed7214",
+        "title": "Adversarial Robustness in Smishing Detection: A Comparative Analysis of Adversarial Fragility in Classical vs. Transformer-Based Detection Systems",
+        "authors": "Denzel Chiuseni et al.",
+        "year": 2026,
+        "venue": "arXiv",
+        "citations": 0,
+        "url": "https://consensus.app/papers/details/w:45111e61-836f-4d39-af2c-1d135fed7214/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Adversarial+Robustness+in+Smishing+Detection+Chiuseni&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Denzel Chiuseni",
+          "Athanase Bahizire",
+          "Silva Hama",
+          "Jema David Ndibwile"
+        ],
+        "authors_apa": "Chiuseni, D., Bahizire, A., Hama, S., & Ndibwile, J. D.",
+        "year": 2026,
+        "title": "Adversarial Robustness in Smishing Detection: A Comparative Analysis of Adversarial Fragility in Classical vs. Transformer-Based Detection Systems",
+        "venue": "arXiv preprint arXiv:2608.12889",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "arxiv_id": "2608.12889",
+        "arxiv_url": "https://arxiv.org/abs/2608.12889"
+      },
+      "proposal_discrepancies": [],
+      "corrected_apa_citation": "Chiuseni, D., Bahizire, A., Hama, S., & Ndibwile, J. D. (2026). Adversarial Robustness in Smishing Detection: A Comparative Analysis of Adversarial Fragility in Classical vs. Transformer-Based Detection Systems. arXiv preprint arXiv:2608.12889. https://arxiv.org/abs/2608.12889",
+      "reason": "Exact title, authors, year, and arXiv preprint ID verified in Consensus and arXiv API."
+    },
+    {
+      "index": 6,
+      "citation_key": "Glenn et al., 2023",
+      "in_text_parenthetical": "(Glenn et al., 2023)",
+      "in_text_narrative": "Glenn et al. (2023)",
+      "status": "VALID",
+      "needs_citation_correction": false,
+      "proposal_citation": "Glenn, A., LaCasse, P., & Cox, B. (2023). Emotion classification of Indonesian Tweets using Bidirectional LSTM. Neural Computing and Applications, 35(13), 9567–9578. https://doi.org/10.1007/s00521-022-08186-1",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:f7a5e0ca-29e6-4041-bf65-d69249c514b3",
+        "title": "Emotion classification of Indonesian Tweets using Bidirectional LSTM",
+        "authors": "Aaron Glenn et al.",
+        "year": 2023,
+        "venue": "Neural Computing and Applications",
+        "citations": 65,
+        "url": "https://consensus.app/papers/details/w:f7a5e0ca-29e6-4041-bf65-d69249c514b3/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Emotion+classification+of+Indonesian+Tweets+using+Bidirectional+LSTM+Glenn&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Aaron Glenn",
+          "Phillip LaCasse",
+          "Bruce Cox"
+        ],
+        "authors_apa": "Glenn, A., LaCasse, P., & Cox, B.",
+        "year": 2023,
+        "title": "Emotion classification of Indonesian Tweets using Bidirectional LSTM",
+        "venue": "Neural Computing and Applications",
+        "volume": "35",
+        "issue": "13",
+        "pages": "9567–9578",
+        "doi": "10.1007/s00521-022-08186-1",
+        "doi_url": "https://doi.org/10.1007/s00521-022-08186-1"
+      },
+      "proposal_discrepancies": [],
+      "corrected_apa_citation": "Glenn, A., LaCasse, P., & Cox, B. (2023). Emotion classification of Indonesian Tweets using Bidirectional LSTM. Neural Computing and Applications, 35(13), 9567–9578. https://doi.org/10.1007/s00521-022-08186-1",
+      "reason": "Exact title, authors, year, journal, volume/issue, pages, and DOI verified in Consensus and CrossRef."
+    },
+    {
+      "index": 7,
+      "citation_key": "Koto et al., 2021",
+      "in_text_parenthetical": "(Koto et al., 2021)",
+      "in_text_narrative": "Koto et al. (2021)",
+      "status": "VALID",
+      "needs_citation_correction": false,
+      "proposal_citation": "Koto, F., Lau, J. H., & Baldwin, T. (2021). IndoBERTweet: A Pretrained Language Model for Indonesian Twitter with Effective Domain-Specific Vocabulary Initialization. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP 2021) (pp. 10660–10668). Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.emnlp-main.833",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:d32836af-9c4f-4f71-a6ac-5e6ac9e4ac36",
+        "title": "IndoBERTweet: A Pretrained Language Model for Indonesian Twitter with Effective Domain-Specific Vocabulary Initialization",
+        "authors": "Fajri Koto et al.",
+        "year": 2021,
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "citations": 320,
+        "url": "https://consensus.app/papers/details/w:d32836af-9c4f-4f71-a6ac-5e6ac9e4ac36/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=IndoBERTweet%3A+A+Pretrained+Language+Model+for+Indonesian+Twitter+Koto&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Fajri Koto",
+          "Jey Han Lau",
+          "Timothy Baldwin"
+        ],
+        "authors_apa": "Koto, F., Lau, J. H., & Baldwin, T.",
+        "year": 2021,
+        "title": "IndoBERTweet: A Pretrained Language Model for Indonesian Twitter with Effective Domain-Specific Vocabulary Initialization",
+        "venue": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+        "volume": null,
+        "issue": null,
+        "pages": "10660–10668",
+        "doi": "10.18653/v1/2021.emnlp-main.833",
+        "doi_url": "https://doi.org/10.18653/v1/2021.emnlp-main.833",
+        "acl_anthology_id": "2021.emnlp-main.833"
+      },
+      "proposal_discrepancies": [],
+      "corrected_apa_citation": "Koto, F., Lau, J. H., & Baldwin, T. (2021). IndoBERTweet: A Pretrained Language Model for Indonesian Twitter with Effective Domain-Specific Vocabulary Initialization. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (pp. 10660–10668). Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.emnlp-main.833",
+      "reason": "Exact title, authors, year, venue, pages, and DOI verified in Consensus, CrossRef, and ACL Anthology."
+    },
+    {
+      "index": 8,
+      "citation_key": "Mady et al., 2026",
+      "in_text_parenthetical": "(Mady et al., 2026)",
+      "in_text_narrative": "Mady et al. (2026)",
+      "status": "VALID",
+      "needs_citation_correction": true,
+      "proposal_citation": "Mady, M., Li, Y., Reschke, J., & Schuller, B. W. (2026). DeBERTa-ConPara: Attack-Aware and Deployment-Realistic Detection of AI-Generated Text. In Proceedings of the 30th International Conference on Computational Linguistics (COLING 2026) (pp. 1120–1132). Association for Computational Linguistics.",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:9af74161-3e60-4e8c-af3d-b5407dde438c",
+        "title": "DeBERTa-ConPara: Attack-Aware and Deployment-Realistic Detection of AI-Generated Text",
+        "authors": "Mohamed Mady et al.",
+        "year": 2026,
+        "venue": "International Joint Conference on Natural Language Processing and Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (IJCNLP-AACL)",
+        "citations": 2,
+        "url": "https://consensus.app/papers/details/w:9af74161-3e60-4e8c-af3d-b5407dde438c/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=DeBERTa-ConPara%3A+Attack-Aware+and+Deployment-Realistic+Detection+of+AI-Generated+Text+Mady&utm_source=unknown",
+        "related_rank_2_code_release": {
+          "title": "DeBERTa-ConPara: attack-aware and deployment-realistic detection of AI-generated text (code and released model)",
+          "url": "https://consensus.app/papers/details/w:9ab4b8c0-1aed-4931-8b36-bed25b5a665b/?utm_source=unknown",
+          "note": "Abstract states AACL-IJCNLP 2026, arXiv:2610.00883 (proposal had cited COLING 2026 pp. 1120-1132)"
+        }
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Mohamed Mady",
+          "Yupei Li",
+          "Johannes Reschke",
+          "Björn W. Schuller"
+        ],
+        "authors_apa": "Mady, M., Li, Y., Reschke, J., & Schuller, B. W.",
+        "year": 2026,
+        "title": "DeBERTa-ConPara: Attack-Aware and Deployment-Realistic Detection of AI-Generated Text",
+        "venue": "Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+        "volume": null,
+        "issue": null,
+        "pages": "1792–1824",
+        "doi": "10.18653/2026.aacl-long.82",
+        "doi_url": "https://doi.org/10.18653/2026.aacl-long.82",
+        "acl_anthology_id": "2026.aacl-long.82",
+        "arxiv_id": "2610.00883"
+      },
+      "proposal_discrepancies": [
+        "Proposal cited wrong conference COLING 2026; verified Consensus & ACL Anthology venue is IJCNLP-AACL 2026 (Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics, Volume 1: Long Papers).",
+        "Proposal cited wrong pages pp. 1120–1132; verified ACL Anthology page range is pp. 1792–1824.",
+        "Added verified ACL Anthology DOI https://doi.org/10.18653/2026.aacl-long.82 (note: ACL BibTeX lists 4th author as 'Schuller, Björn', arXiv:2610.00883 lists 'Björn W. Schuller')."
+      ],
+      "corrected_apa_citation": "Mady, M., Li, Y., Reschke, J., & Schuller, B. W. (2026). DeBERTa-ConPara: Attack-Aware and Deployment-Realistic Detection of AI-Generated Text. In Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 1792–1824). Association for Computational Linguistics. https://doi.org/10.18653/2026.aacl-long.82",
+      "reason": "Exact title, authors, and year match returned at rank 1 in Consensus; venue, page range, and DOI corrected from COLING 2026 (1120–1132) to IJCNLP-AACL 2026 (1792–1824) per Consensus and ACL Anthology."
+    },
+    {
+      "index": 9,
+      "citation_key": "Prakoso et al., 2025",
+      "in_text_parenthetical": "(Prakoso et al., 2025)",
+      "in_text_narrative": "Prakoso et al. (2025)",
+      "status": "VALID",
+      "needs_citation_correction": true,
+      "proposal_citation": "Prakoso, G. B., Doewes, A., & Anggrainingsih, R. (2025). Detecting Online Gambling Promotional Comments on YouTube Using Indonesian BERT and Multilingual BERT. In 2025 International Conference on Artificial Intelligence and Technological Solutions (ICAITech) (pp. 1–6). IEEE. https://doi.org/10.1109/ICAITech66481.2025.11387329",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:c42db89d-7333-4fa5-889c-6364647185b3",
+        "title": "Detecting Online Gambling Promotional Comments on YouTube Using Indonesian BERT and Multilingual BERT",
+        "authors": "Gita Bangun Prakoso et al.",
+        "year": 2025,
+        "venue": "International Conference on Artificial Intelligence and Technological Solutions (ICAITech)",
+        "citations": 2,
+        "url": "https://consensus.app/papers/details/w:c42db89d-7333-4fa5-889c-6364647185b3/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Detecting+Online+Gambling+Promotional+Comments+on+YouTube+Using+Indonesian+BERT+Prakoso&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Gita Bangun Prakoso",
+          "Afrizal Doewes",
+          "Rini Anggrainingsih"
+        ],
+        "authors_apa": "Prakoso, G. B., Doewes, A., & Anggrainingsih, R.",
+        "year": 2025,
+        "title": "Detecting Online Gambling Promotional Comments on YouTube Using Indonesian BERT and Multilingual BERT",
+        "venue": "2025 International Conference on Artificial Intelligence and Technological Solutions (ICAITech)",
+        "volume": null,
+        "issue": null,
+        "pages": "37–44",
+        "doi": "10.1109/ICAITech66481.2025.11387329",
+        "doi_url": "https://doi.org/10.1109/ICAITech66481.2025.11387329"
+      },
+      "proposal_discrepancies": [
+        "Proposal listed placeholder pages pp. 1–6; verified CrossRef page range is 37–44."
+      ],
+      "corrected_apa_citation": "Prakoso, G. B., Doewes, A., & Anggrainingsih, R. (2025). Detecting Online Gambling Promotional Comments on YouTube Using Indonesian BERT and Multilingual BERT. In 2025 International Conference on Artificial Intelligence and Technological Solutions (ICAITech) (pp. 37–44). IEEE. https://doi.org/10.1109/ICAITech66481.2025.11387329",
+      "reason": "Exact title, authors, year, venue, and DOI match returned at rank 1 in Consensus and CrossRef; page range corrected from 1–6 to 37–44."
+    },
+    {
+      "index": 10,
+      "citation_key": "Santosa et al., 2025",
+      "in_text_parenthetical": "(Santosa et al., 2025)",
+      "in_text_narrative": "Santosa et al. (2025)",
+      "status": "VALID",
+      "needs_citation_correction": false,
+      "proposal_citation": "Santosa, B., Saliano, A. J., Safira, R., Diana, D., & Priccilia, S. (2025). Comparative Analysis of AI Models for Detecting Online Gambling Promotion from Trending YouTube Shorts' Comments in Indonesia. In 2025 International Conference on Artificial Intelligence, Blockchain, Cloud Computing, and Data Analytics (ICoABCD) (pp. 1–6). IEEE. https://doi.org/10.1109/ICOABCD67551.2025.11470891",
+      "consensus_match": {
+        "rank": 1,
+        "id": "w:6b76aee9-3eee-40a8-956c-a34e294c7225",
+        "title": "Comparative Analysis of AI Models for Detecting Online Gambling Promotion From Trending Youtube Shorts' Comments in Indonesia",
+        "authors": "Bryan Santosa et al.",
+        "year": 2025,
+        "venue": "International Conference on Artificial Intelligence, Blockchain, Cloud Computing, and Data Analytics (ICoABCD)",
+        "citations": 2,
+        "url": "https://consensus.app/papers/details/w:6b76aee9-3eee-40a8-956c-a34e294c7225/?utm_source=unknown",
+        "search_url": "https://consensus.app/quick/?q=Comparative+Analysis+of+AI+Models+for+Detecting+Online+Gambling+Promotion+from+Trending+YouTube+Shorts+Comments+Santosa&utm_source=unknown"
+      },
+      "verified_metadata": {
+        "authors_full": [
+          "Bryan Santosa",
+          "Aliyah Jasmine Saliano",
+          "Risya Safira",
+          "Diana Diana",
+          "Shania Priccilia"
+        ],
+        "authors_apa": "Santosa, B., Saliano, A. J., Safira, R., Diana, D., & Priccilia, S.",
+        "year": 2025,
+        "title": "Comparative Analysis of AI Models for Detecting Online Gambling Promotion From Trending Youtube Shorts' Comments in Indonesia",
+        "venue": "2025 International Conference on Artificial Intelligence, Blockchain, Cloud Computing, and Data Analytics (ICoABCD)",
+        "volume": null,
+        "issue": null,
+        "pages": "1–6",
+        "doi": "10.1109/ICOABCD67551.2025.11470891",
+        "doi_url": "https://doi.org/10.1109/ICOABCD67551.2025.11470891"
+      },
+      "proposal_discrepancies": [],
+      "corrected_apa_citation": "Santosa, B., Saliano, A. J., Safira, R., Diana, D., & Priccilia, S. (2025). Comparative Analysis of AI Models for Detecting Online Gambling Promotion From Trending Youtube Shorts' Comments in Indonesia. In 2025 International Conference on Artificial Intelligence, Blockchain, Cloud Computing, and Data Analytics (ICoABCD) (pp. 1–6). IEEE. https://doi.org/10.1109/ICOABCD67551.2025.11470891",
+      "reason": "Exact title, authors, year, venue, pages, and DOI verified in Consensus and CrossRef."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.0.0">
+  <diagram id="flowchart-penelitian" name="Diagram Alir Penelitian">
+    <mxGraphModel dx="1660" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="710" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="n_start" value="&lt;b&gt;MULAI&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#185079;strokeColor=#185079;fontColor=#FFFFFF;fontFamily=Segoe UI;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="130" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_input" value="&lt;b style=&quot;font-size:15px;&quot;&gt;1. Input Data Komentar YouTube&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#334155;&quot;&gt;81.066 komentar (31.629 v1 + 49.437 v2)&lt;br&gt;199 video • 5 domain konten&lt;/span&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=22;fillColor=#EEF4F7;strokeColor=#185079;strokeWidth=2;fontColor=#18181B;fontFamily=Segoe UI;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="380" height="104" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_sample" value="&lt;b style=&quot;font-size:15px;&quot;&gt;2. Sampling + Pre-labeling LLM&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#334155;&quot;&gt;5.000 sampel (2.016 v1 + 2.984 v2)&lt;br&gt;Stratified + Hard Negatives (Zero-shot)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#185079;strokeWidth=2;fontColor=#18181B;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="640" y="20" width="370" height="104" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_audit" value="&lt;b style=&quot;font-size:15px;&quot;&gt;3. Audit Manual Label Studio&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#1E293B;&quot;&gt;Cohen's κ = 0,9308 (300 overlap)&lt;br&gt;Gold 5.000 (3.373 Aman / 1.627 Judol • 99,12% agreement)&lt;/span&gt;" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=22;flipV=1;fillColor=#DCEAF0;strokeColor=#185079;strokeWidth=2;fontColor=#18181B;fontFamily=Segoe UI;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="20" width="520" height="104" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_dec" value="&lt;b style=&quot;font-size:15px;&quot;&gt;Normalisasi&lt;br&gt;4 Lapis?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#185079;strokeWidth=2.2;fontColor=#185079;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="680" y="186" width="290" height="146" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_raw" value="&lt;b style=&quot;font-size:15px;&quot;&gt;4A. Jalur Raw Minimal (Baseline)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#334155;&quot;&gt;Kontrol spasi &amp;amp; karakter kontrol saja&lt;br&gt;Mempertahankan obfuskasi asli teks&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#54778B;strokeWidth=2;fontColor=#18181B;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="204" width="460" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_norm" value="&lt;b style=&quot;font-size:15px;&quot;&gt;4B. Normalisasi 4 Lapis + EDA 1&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#1E293B;&quot;&gt;L1 Unicode &amp;amp; NFKD → L2 Homoglyph → L3 Morfologi → L4 Profil&lt;br&gt;OOV Neural -47,2% • [UNK] IndoBERT 6,9001% → 0,0029%&lt;/span&gt;" style="shape=process;perimeter=rectanglePerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=18;backgroundOutline=1;fillColor=#DCEAF0;strokeColor=#185079;strokeWidth=2.2;fontColor=#18181B;fontFamily=Segoe UI;spacingLeft=22;spacingRight=22;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="204" width="540" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_train" value="&lt;b style=&quot;font-size:15px;&quot;&gt;5. Pemodelan 5-Fold StratifiedGroupKFold (4.675 Grup Unik, 0 Kebocoran) &amp;amp; 4 Model&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13.5px;color:#1E293B;&quot;&gt;TF-IDF + SVM  •  TF-IDF + MLP  •  FastText-BiLSTM  •  IndoBERT  |  Komparasi Ablasi 2 Varian (Raw vs Normalized)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#185079;strokeWidth=2.2;fontColor=#18181B;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="160" y="394" width="1330" height="104" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_eval" value="&lt;b style=&quot;font-size:15px;&quot;&gt;6. Evaluasi CV, Uji Eksternal (240), LDA/Clustering, Error Analysis &amp;amp; Benchmark Demo&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#334155;&quot;&gt;MCC &amp;amp; F1 5-Fold  •  Uji Lintas Platform (135 X + 105 TikTok)  •  7 Topik LDA + K-Means vs DBSCAN  •  Galat OOF 993→574  •  Latensi &amp;amp; Prototipe Streamlit&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF4F7;strokeColor=#185079;strokeWidth=2.2;fontColor=#18181B;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="160" y="564" width="1170" height="114" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_end" value="&lt;b&gt;SELESAI&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#185079;strokeColor=#185079;fontColor=#FFFFFF;fontFamily=Segoe UI;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="591" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;" edge="1" parent="1" source="n_start" target="n_input">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;" edge="1" parent="1" source="n_input" target="n_sample">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;" edge="1" parent="1" source="n_sample" target="n_audit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_audit" target="n_dec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="156"/>
+              <mxPoint x="825" y="156"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e5" value="&lt;b&gt;Tidak&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#54778B;strokeWidth=2.2;endArrow=block;endFill=1;fontColor=#DC2626;fontFamily=Segoe UI;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_dec" target="n_raw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="&lt;b&gt;Ya&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;fontColor=#0F766E;fontFamily=Segoe UI;fontSize=14;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_dec" target="n_norm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#54778B;strokeWidth=2.2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.18;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_raw" target="n_train">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="356"/>
+              <mxPoint x="399" y="356"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.82;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_norm" target="n_train">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1340" y="356"/>
+              <mxPoint x="1251" y="356"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.568;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_train" target="n_eval">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#185079;strokeWidth=2.2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_eval" target="n_end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
